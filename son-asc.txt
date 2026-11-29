@@ -21,7 +21,7 @@ Collecting pycparser (from cffi>=2.0.0->cryptography)
   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 104.1 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 114.5 MB/s  0:00:00
 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
 Downloading idna-3.20-py3-none-any.whl (69 kB)
@@ -33,7 +33,29 @@ Installing collected packages: urllib3, pyjwt, pycparser, idna, charset_normaliz
 
 Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-50.0.2 idna-3.20 pycparser-3.12 pyjwt-2.15.1 requests-2.34.2 urllib3-2.8.0
 • Uygulama kimliği: 6838212073
-• İnceleme geri çekildi 9a8a580f-199f-4bfa-9441-9c87c0327629
+• IAP durum: com.gulergamestudios.geceavcilari.story_all READY_TO_SUBMIT
+• IAP durum: com.gulergamestudios.geceavcilari.story_olum READY_TO_SUBMIT
+• IAP durum: com.gulergamestudios.geceavcilari.story_anlasma READY_TO_SUBMIT
+• IAP durum: com.gulergamestudios.geceavcilari.story_kayip READY_TO_SUBMIT
+• IAP durum: com.gulergamestudios.geceavcilari.story_muhur READY_TO_SUBMIT
+• Yapı 1.0.1 ( 10 )
+• Mağaza metni: tr
+• Ekran görüntüleri zaten yüklü: tr
+• Mağaza metni: en-US
+• Ekran görüntüleri zaten yüklü: en-US
+• İnceleme bilgileri: iletişim Büyük Yemin’den kopyalandı
+• Yapı sürüme bağlandı
+• GÖNDERİLDİ: sürüm 1.0.1 Apple incelemesine gitti
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_all This in-app purchase cannot be reviewed, please check associated errors.
+[{"id": "52958825-912f-4fd1-856c-7b2a4059fb20", "status": "409", "code": "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID", "title": "This in-app purchase is not in a valid state.", "detail": "This in-app purchase cannot be reviewed, please check associated errors.", "meta": {"associatedErrors": {"/v2/inAppPurchases/6840621885": [{"id": "791f5583-f8de-4b20-8229-74d61f9cfcb4", "status": "409", "code": "STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION", "title": "The first Non-Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."}]}}}]
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_olum This in-app purchase cannot be reviewed, please check associated errors.
+[{"id": "266a1f57-bde3-48ec-a56b-6e2f1292786e", "status": "409", "code": "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID", "title": "This in-app purchase is not in a valid state.", "detail": "This in-app purchase cannot be reviewed, please check associated errors.", "meta": {"associatedErrors": {"/v2/inAppPurchases/6840621921": [{"id": "f57436b5-e0b0-4364-9491-fd7204222249", "status": "409", "code": "STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION", "title": "The first Non-Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."}]}}}]
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_anlasma This in-app purchase cannot be reviewed, please check associated errors.
+[{"id": "4275c509-b01d-47e9-994c-44e8ccfd1305", "status": "409", "code": "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID", "title": "This in-app purchase is not in a valid state.", "detail": "This in-app purchase cannot be reviewed, please check associated errors.", "meta": {"associatedErrors": {"/v2/inAppPurchases/6840621898": [{"id": "81d81a15-08b8-468e-8030-69ab426d7938", "status": "409", "code": "STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION", "title": "The first Non-Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."}]}}}]
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_kayip This in-app purchase cannot be reviewed, please check associated errors.
+[{"id": "a96dd25a-1eee-4209-8ee5-d723991dd6d2", "status": "409", "code": "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID", "title": "This in-app purchase is not in a valid state.", "detail": "This in-app purchase cannot be reviewed, please check associated errors.", "meta": {"associatedErrors": {"/v2/inAppPurchases/6840621903": [{"id": "9cc8b45d-6052-4e0e-87a3-d88e55e880ea", "status": "409", "code": "STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION", "title": "The first Non-Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."}]}}}]
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_muhur This in-app purchase cannot be reviewed, please check associated errors.
+[{"id": "3cf2ef54-0e7e-4fb2-965e-6a5237ca9f6e", "status": "409", "code": "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID", "title": "This in-app purchase is not in a valid state.", "detail": "This in-app purchase cannot be reviewed, please check associated errors.", "meta": {"associatedErrors": {"/v2/inAppPurchases/6840621983": [{"id": "30769fb1-250e-4bc8-9f35-35c7133c4c6f", "status": "409", "code": "STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION", "title": "The first Non-Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."}]}}}]
 • Yaş: kumar(sim)= NONE kumar= False reklam= True korku= FREQUENT
 • Uygulama Gece Avcıları: Doğaüstü Av com.gulergamestudios.geceavcilari
 • Sürüm 1.0.1 WAITING_FOR_REVIEW AFTER_APPROVAL
@@ -41,38 +63,11 @@ Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cr
 • Yapı 10 VALID
 • Yapı 9 VALID
 • Yapı 4 VALID
-• İnceleme kaydı 9a8a580f-199f-4bfa-9441-9c87c0327629 CANCELING 2026-11-29T14:11:12.718Z
-•    öğe OWE4YTU4MGYtMTk5Zi00YmZhLTk0NDEtOWM4N2MwMzI3NjI5fDZ8ODk2NDE4MDEz READY_FOR_REVIEW
+• İnceleme kaydı 3c7efc68-e63b-472f-9ced-02a4f6f65688 WAITING_FOR_REVIEW 2026-11-29T14:13:50.635Z
+•    öğe M2M3ZWZjNjgtZTYzYi00NzJmLTljZWQtMDJhNGY2ZjY1Njg4fDZ8ODk2NDE4MDEz READY_FOR_REVIEW
+• İnceleme kaydı 9a8a580f-199f-4bfa-9441-9c87c0327629 COMPLETE 2026-11-29T14:11:12.718Z
+•    öğe OWE4YTU4MGYtMTk5Zi00YmZhLTk0NDEtOWM4N2MwMzI3NjI5fDZ8ODk2NDE4MDEz REMOVED
 • İnceleme kaydı b32eda6b-40d0-4e8d-bf0a-16a6c5c098a3 COMPLETE 2026-11-25T14:15:01.272Z
 •    öğe YjMyZWRhNmItNDBkMC00ZThkLWJmMGEtMTZhNmM1YzA5OGEzfDZ8ODk1OTEyMTA2 APPROVED
 • İnceleme kaydı 282d5348-fc40-47e8-bfe5-09970974ddce COMPLETE 2026-11-23T11:39:16.253Z
 •    öğe MjgyZDUzNDgtZmM0MC00N2U4LWJmZTUtMDk5NzA5NzRkZGNlfDZ8ODk1OTEyMTA2 REMOVED
-• IAP durum: com.gulergamestudios.geceavcilari.story_all READY_TO_SUBMIT
-• IAP durum: com.gulergamestudios.geceavcilari.story_olum READY_TO_SUBMIT
-• IAP durum: com.gulergamestudios.geceavcilari.story_anlasma READY_TO_SUBMIT
-• IAP durum: com.gulergamestudios.geceavcilari.story_kayip READY_TO_SUBMIT
-• IAP durum: com.gulergamestudios.geceavcilari.story_muhur READY_TO_SUBMIT
-com.gulergamestudios.geceavcilari.story_all {'name': 'All Stories', 'productId': 'com.gulergamestudios.geceavcilari.story_all', 'inAppPurchaseType': 'NON_CONSUMABLE', 'state': 'READY_TO_SUBMIT', 'reviewNote': 'Unlocks premium story content (Book of Legends on the Shelter screen) and removes ads. Restore purchases is available in the purchase sheet.', 'familySharable': False, 'contentHosting': False}
-com.gulergamestudios.geceavcilari.story_olum {'name': 'Shadow of the Reaper', 'productId': 'com.gulergamestudios.geceavcilari.story_olum', 'inAppPurchaseType': 'NON_CONSUMABLE', 'state': 'READY_TO_SUBMIT', 'reviewNote': 'Unlocks premium story content (Book of Legends on the Shelter screen) and removes ads. Restore purchases is available in the purchase sheet.', 'familySharable': False, 'contentHosting': False}
-com.gulergamestudios.geceavcilari.story_anlasma {'name': 'The Crossroads Deal', 'productId': 'com.gulergamestudios.geceavcilari.story_anlasma', 'inAppPurchaseType': 'NON_CONSUMABLE', 'state': 'READY_TO_SUBMIT', 'reviewNote': 'Unlocks premium story content (Book of Legends on the Shelter screen) and removes ads. Restore purchases is available in the purchase sheet.', 'familySharable': False, 'contentHosting': False}
-com.gulergamestudios.geceavcilari.story_kayip {'name': 'Lost Partner', 'productId': 'com.gulergamestudios.geceavcilari.story_kayip', 'inAppPurchaseType': 'NON_CONSUMABLE', 'state': 'READY_TO_SUBMIT', 'reviewNote': 'Unlocks premium story content (Book of Legends on the Shelter screen) and removes ads. Restore purchases is available in the purchase sheet.', 'familySharable': False, 'contentHosting': False}
-com.gulergamestudios.geceavcilari.story_muhur {'name': 'The Seals Are Breaking', 'productId': 'com.gulergamestudios.geceavcilari.story_muhur', 'inAppPurchaseType': 'NON_CONSUMABLE', 'state': 'READY_TO_SUBMIT', 'reviewNote': 'Unlocks premium story content (Book of Legends on the Shelter screen) and removes ads. Restore purchases is available in the purchase sheet.', 'familySharable': False, 'contentHosting': False}
-DIAG 409 {
-  "errors" : [ {
-    "id" : "09f6add2-4e8f-4974-8bf9-b9c901e816a8",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6840621885" : [ {
-          "id" : "2441ce5d-a976-41f9-8811-a5a3bd7b829b",
-          "status" : "409",
-          "code" : "STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
-          "title" : "The first Non-Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
-        } ]
-      }
-    }
-  } ]
-}
