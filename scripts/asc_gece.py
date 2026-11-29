@@ -37,6 +37,9 @@ Her hamle önemli. Yaratığın niyetini oku, ortamı kullan, ritüeli tamamla. 
 ORTAĞINLA KONUŞ
 Telsizden ortağınla sohbet et: vakayı tartış, şaka yap, dertleş.
 
+PREMIUM HİKÂYE MODLARI
+Dört sinematik hikâye: Ölüm Meleği'nin Gölgesi, Kavşaktaki Anlaşma, Kayıp Ortak ve Mühürler Kırılıyor. Ara sahneler, kararlarına göre değişen sonlar ve hikâyeye özel boss savaşları. Herhangi bir hikâyeyi alınca reklamlar tamamen kalkar.
+
 AYRICA
 • Üç farklı ortak: Cole, Mara ve Kerem
 • Yaralar, bulaşmalar ve kurtarma görevleri
@@ -62,6 +65,9 @@ Every move matters. Read the creature's intent, use the terrain, complete the ri
 TALK TO YOUR PARTNER
 Chat with your partner on the radio: discuss the case, joke around, share your worries.
 
+PREMIUM STORY MODES
+Four cinematic stories: Shadow of the Reaper, The Crossroads Deal, Lost Partner and The Seals Are Breaking. Cutscenes, endings shaped by your choices and exclusive boss fights. Buying any story removes all ads.
+
 ALSO
 • Three partners: Cole, Mara and Kerem
 • Wounds, infections and rescue missions
@@ -81,6 +87,19 @@ VERLOC = {
               'promotionalText': 'A black classic car, fake badges and sealed letters from all over the world. Gather clues, diagnose the creature and hunt it with your partner.',
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
+WHATSNEW = {
+    'tr': "YENİ: Premium hikâye modları geldi!\n• 4 sinematik hikâye: Ölüm Meleği'nin Gölgesi, Kavşaktaki Anlaşma, Kayıp Ortak, Mühürler Kırılıyor\n• Ara sahneler, farklı sonlar ve özel boss savaşları\n• Herhangi bir hikâyeyi alınca reklamlar tamamen kalkar\n• Hata düzeltmeleri ve iyileştirmeler",
+    'en-US': "NEW: Premium story modes are here!\n• 4 cinematic stories: Shadow of the Reaper, The Crossroads Deal, Lost Partner, The Seals Are Breaking\n• Cutscenes, multiple endings and exclusive boss fights\n• Buying any story removes all ads\n• Bug fixes and improvements",
+}
+IAP_BASE = BUNDLE + '.'
+IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
+    ('story_all', '5.99', 'Tüm Hikâyeler', '4 premium hikâyenin hepsi ve reklamsız oyun', 'All Stories', 'All 4 premium stories and no ads'),
+    ('story_olum', '1.99', "Ölüm Meleği'nin Gölgesi", '5 bölümlük premium hikâye ve reklamsız oyun', 'Shadow of the Reaper', '5-chapter premium story and no ads'),
+    ('story_anlasma', '1.99', 'Kavşaktaki Anlaşma', '5 bölümlük premium hikâye ve reklamsız oyun', 'The Crossroads Deal', '5-chapter premium story and no ads'),
+    ('story_kayip', '1.99', 'Kayıp Ortak', '5 bölümlük premium hikâye ve reklamsız oyun', 'Lost Partner', '5-chapter premium story and no ads'),
+    ('story_muhur', '1.99', 'Mühürler Kırılıyor', '5 bölümlük premium hikâye ve reklamsız oyun', 'The Seals Are Breaking', '5-chapter premium story and no ads'),
+]
+IAP_SHOT = 'ci/iap-review.png'
 SHOTS = {'tr': 'magaza/ios/tr/*.jpg', 'en-US': 'magaza/ios/en/*.jpg'}
 SHOT_TYPE = os.environ.get('SHOT_TYPE', 'APP_IPHONE_67')
 
@@ -89,7 +108,10 @@ REVIEW_NOTES = ("Gece Avcıları / Night Hunters is a single-player strategy gam
                 "Ads: Google AdMob. An interstitial ad may appear after a case ends (never during the first two cases). Rewarded ads are optional: "
                 "\"Watch an ad\" to heal heavy wounds, or to get a last chance when both hunters fall during a hunt.\n"
                 "App Tracking Transparency is requested on the first tap, before any ad is loaded.\n"
-                "There are no in-app purchases in this version. The game contains no simulated gambling: the pool hall is a fixed-pay night shift with no wagering and no chance of losing money.")
+                "In-app purchases (non-consumable): four premium story modes, sold one by one or together as \"All Stories\". They are shown on the main (Shelter) screen "
+                "under \"Book of Legends\" and in a one-time pop-up after the first case. Buying any story also removes all ads. "
+                "\"Restore purchases\" is in every purchase sheet.\n"
+                "The game contains no simulated gambling: the pool hall is a fixed-pay night shift with no wagering and no chance of losing money.")
 
 AGE = {  # yalnızca API'nin döndürdüğü alanlar gönderilir
     'violenceCartoonOrFantasy': 'FREQUENT_OR_INTENSE',
@@ -222,6 +244,8 @@ def setup_version(v):
         'releaseType': RELEASE_TYPE, 'copyright': '2026 Guler Game Studios'}}}, soft=True)
     locs = {l['attributes']['locale']: l for l in call('GET', f'/v1/appStoreVersions/{vid}/appStoreVersionLocalizations')['data']}
     for loc, attrs in VERLOC.items():
+        if VERSION != '1.0.0':
+            attrs = dict(attrs, whatsNew=WHATSNEW[loc])
         if loc in locs:
             lid = locs[loc]['id']
             call('PATCH', f'/v1/appStoreVersionLocalizations/{lid}', {'data': {'type': 'appStoreVersionLocalizations', 'id': lid, 'attributes': attrs}})
@@ -300,6 +324,101 @@ def find_build(wait=False):
     raise SystemExit(1)
 
 
+def _upload_asset(create_path, rel_name, rel_type, rid, fname, extra_type):
+    data = open(fname, 'rb').read()
+    a = call('POST', create_path, {'data': {'type': extra_type, 'attributes': {'fileName': os.path.basename(fname), 'fileSize': len(data)},
+             'relationships': {rel_name: {'data': {'type': rel_type, 'id': rid}}}}})['data']
+    for op in a['attributes']['uploadOperations']:
+        hdr = {h['name']: h['value'] for h in op.get('requestHeaders', [])}
+        r = requests.request(op['method'], op['url'], data=data[op['offset']:op['offset'] + op['length']], headers=hdr)
+        if r.status_code >= 300:
+            print('HATA yükleme', fname, r.status_code, r.text[:300]); raise SystemExit(1)
+    call('PATCH', f"{create_path}/{a['id']}", {'data': {'type': extra_type, 'id': a['id'], 'attributes': {
+        'uploaded': True, 'sourceFileChecksum': hashlib.md5(data).hexdigest()}}})
+
+
+def setup_iaps():
+    have = {}
+    url = f'/v1/apps/{APP_ID}/inAppPurchasesV2?limit=200'
+    for x in call('GET', url)['data']:
+        have[x['attributes']['productId']] = x
+    terr = None
+    ids = []
+    for pid, usd, ntr, dtr, nen, den in IAPS:
+        full = IAP_BASE + pid
+        x = have.get(full)
+        if not x:
+            x = call('POST', '/v2/inAppPurchases', {'data': {'type': 'inAppPurchases', 'attributes': {
+                'name': nen, 'productId': full, 'inAppPurchaseType': 'NON_CONSUMABLE', 'familySharable': False,
+                'reviewNote': 'Unlocks premium story content (Book of Legends on the Shelter screen) and removes ads. Restore purchases is available in the purchase sheet.'},
+                'relationships': {'app': {'data': {'type': 'apps', 'id': APP_ID}}}}})['data']
+            log('IAP oluşturuldu:', full)
+        iid = x['id']; ids.append((full, iid))
+        # yerelleştirmeler
+        locs = {l['attributes']['locale']: l for l in call('GET', f'/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations')['data']}
+        for loc, nm, ds in (('tr', ntr, dtr), ('en-US', nen, den)):
+            if loc in locs:
+                call('PATCH', f"/v1/inAppPurchaseLocalizations/{locs[loc]['id']}", {'data': {'type': 'inAppPurchaseLocalizations', 'id': locs[loc]['id'], 'attributes': {'name': nm, 'description': ds}}}, soft=True)
+            else:
+                call('POST', '/v1/inAppPurchaseLocalizations', {'data': {'type': 'inAppPurchaseLocalizations', 'attributes': {'locale': loc, 'name': nm, 'description': ds},
+                      'relationships': {'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': iid}}}}}, soft=True)
+        # fiyat
+        sch = call('GET', f'/v2/inAppPurchases/{iid}/iapPriceSchedule', ok=(200, 404), soft=True)
+        has_price = False
+        if sch and sch.get('data'):
+            mp = call('GET', f"/v1/inAppPurchasePriceSchedules/{sch['data']['id']}/manualPrices?limit=5", ok=(200, 404), soft=True)
+            has_price = bool(mp and mp.get('data'))
+        if not has_price:
+            pp = None; nxt = f'/v2/inAppPurchases/{iid}/pricePoints?filter[territory]=USA&limit=200'
+            while nxt and not pp:
+                r = call('GET', nxt)
+                pp = next((q for q in r['data'] if q['attributes'].get('customerPrice') in (usd, usd + '0')), None)
+                nxt = (r.get('links') or {}).get('next')
+            if pp:
+                call('POST', '/v1/inAppPurchasePriceSchedules', {'data': {'type': 'inAppPurchasePriceSchedules', 'relationships': {
+                    'inAppPurchase': {'data': {'type': 'inAppPurchases', 'id': iid}},
+                    'baseTerritory': {'data': {'type': 'territories', 'id': 'USA'}},
+                    'manualPrices': {'data': [{'type': 'inAppPurchasePrices', 'id': '${p1}'}]}}},
+                    'included': [{'type': 'inAppPurchasePrices', 'id': '${p1}', 'attributes': {'startDate': None},
+                                  'relationships': {'inAppPurchasePricePoint': {'data': {'type': 'inAppPurchasePricePoints', 'id': pp['id']}}}}]}, soft=True)
+                log('IAP fiyatı:', full, usd, 'USD')
+            else:
+                log('FİYAT NOKTASI BULUNAMADI', full, usd)
+        # ülkeler
+        av = call('GET', f'/v2/inAppPurchases/{iid}/inAppPurchaseAvailability', ok=(200, 404), soft=True)
+        if not (av and av.get('data')):
+            if terr is None:
+                terr = []; nxt = '/v1/territories?limit=200'
+                while nxt:
+                    r = call('GET', nxt); terr += [{'type': 'territories', 'id': t['id']} for t in r['data']]; nxt = (r.get('links') or {}).get('next')
+            call('POST', '/v1/inAppPurchaseAvailabilities', {'data': {'type': 'inAppPurchaseAvailabilities', 'attributes': {'availableInNewTerritories': True},
+                  'relationships': {'inAppPurchase': {'data': {'type': 'inAppPurchases', 'id': iid}},
+                                    'availableTerritories': {'data': terr}}}}, soft=True)
+            log('IAP ülkeleri: tümü', full)
+        # inceleme ekran görüntüsü
+        rs = call('GET', f'/v2/inAppPurchases/{iid}/appStoreReviewScreenshot', ok=(200, 404), soft=True)
+        st = ((rs or {}).get('data') or {}).get('attributes', {}).get('assetDeliveryState') or {}
+        if not (rs and rs.get('data')) or st.get('state') == 'FAILED':
+            if rs and rs.get('data'):
+                call('DELETE', f"/v1/inAppPurchaseAppStoreReviewScreenshots/{rs['data']['id']}", soft=True)
+            _upload_asset('/v1/inAppPurchaseAppStoreReviewScreenshots', 'inAppPurchaseV2', 'inAppPurchases', iid, IAP_SHOT, 'inAppPurchaseAppStoreReviewScreenshots')
+            log('IAP inceleme görüntüsü yüklendi:', full)
+    time.sleep(5)
+    for full, iid in ids:
+        x = call('GET', f'/v2/inAppPurchases/{iid}')['data']
+        log('IAP durum:', full, x['attributes'].get('state'))
+    return ids
+
+
+def submit_iaps(ids):
+    for full, iid in ids:
+        x = call('GET', f'/v2/inAppPurchases/{iid}')['data']
+        if x['attributes'].get('state') in ('READY_TO_SUBMIT', 'MISSING_METADATA', 'DEVELOPER_ACTION_NEEDED', 'REJECTED'):
+            r = call('POST', '/v1/inAppPurchaseSubmissions', {'data': {'type': 'inAppPurchaseSubmissions', 'relationships': {
+                'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': iid}}}}}, ok=(200, 201, 409), soft=True)
+            log('IAP incelemeye:', full, 'tamam' if r and not r.get('errors') else (r or {}).get('errors', [{}])[0].get('detail'))
+
+
 def setup():
     setup_app_info()
     setup_price()
@@ -325,6 +444,7 @@ def status():
 
 
 def submit(wait=False):
+    iap_ids = setup_iaps() if VERSION != '1.0.0' else []
     b = find_build(wait)
     v = find_or_create_version()
     setup_version(v)
@@ -344,7 +464,7 @@ def submit(wait=False):
     done = False
     for x in open_:
         sid = x['id']; log('Açık inceleme kaydı:', sid, x['attributes'].get('state'))
-        if x['attributes'].get('state') == 'READY_FOR_REVIEW': ensure_item(sid)
+        if x['attributes'].get('state') == 'READY_FOR_REVIEW': ensure_item(sid); submit_iaps(iap_ids)
         r = call('PATCH', f'/v1/reviewSubmissions/{sid}', {'data': {'type': 'reviewSubmissions', 'id': sid, 'attributes': {'submitted': True}}}, ok=(200, 409), soft=True)
         if r and not r.get('errors'):
             done = True; break
@@ -352,7 +472,7 @@ def submit(wait=False):
         call('PATCH', f'/v1/reviewSubmissions/{sid}', {'data': {'type': 'reviewSubmissions', 'id': sid, 'attributes': {'canceled': True}}}, soft=True)
         time.sleep(5)
     if not done:
-        sid = new_sub(); ensure_item(sid)
+        sid = new_sub(); ensure_item(sid); submit_iaps(iap_ids)
         call('PATCH', f'/v1/reviewSubmissions/{sid}', {'data': {'type': 'reviewSubmissions', 'id': sid, 'attributes': {'submitted': True}}})
     log('GÖNDERİLDİ: sürüm', VERSION, 'Apple incelemesine gitti')
     status()
@@ -373,4 +493,4 @@ if not APP_ID:
     APP_ID = r[0]['id']
     log('Uygulama kimliği:', APP_ID)
 
-{'setup': setup, 'status': status, 'submit': submit, 'ship': lambda: submit(True), 'withdraw': withdraw}[MODE]()
+{'iap': setup_iaps, 'setup': setup, 'status': status, 'submit': submit, 'ship': lambda: submit(True), 'withdraw': withdraw}[MODE]()
