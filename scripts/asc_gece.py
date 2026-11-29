@@ -446,6 +446,10 @@ def status():
 
 
 def submit(wait=False):
+    for _ in range(40):
+        cs = [x for x in call('GET', f'/v1/reviewSubmissions?filter[app]={APP_ID}&filter[platform]=IOS&limit=10')['data'] if x['attributes'].get('state') == 'CANCELING']
+        if not cs: break
+        log('Geri çekme sürüyor, bekleniyor...'); time.sleep(30)
     iap_ids = setup_iaps() if VERSION != '1.0.0' else []
     b = find_build(wait)
     v = find_or_create_version()
@@ -466,7 +470,7 @@ def submit(wait=False):
     done = False
     for x in open_:
         sid = x['id']; log('Açık inceleme kaydı:', sid, x['attributes'].get('state'))
-        if x['attributes'].get('state') == 'READY_FOR_REVIEW': ensure_item(sid); submit_iaps(iap_ids)
+        if x['attributes'].get('state') == 'READY_FOR_REVIEW': ensure_item(sid)
         r = call('PATCH', f'/v1/reviewSubmissions/{sid}', {'data': {'type': 'reviewSubmissions', 'id': sid, 'attributes': {'submitted': True}}}, ok=(200, 409), soft=True)
         if r and not r.get('errors'):
             done = True; break
@@ -474,9 +478,11 @@ def submit(wait=False):
         call('PATCH', f'/v1/reviewSubmissions/{sid}', {'data': {'type': 'reviewSubmissions', 'id': sid, 'attributes': {'canceled': True}}}, soft=True)
         time.sleep(5)
     if not done:
-        sid = new_sub(); ensure_item(sid); submit_iaps(iap_ids)
+        sid = new_sub(); ensure_item(sid)
         call('PATCH', f'/v1/reviewSubmissions/{sid}', {'data': {'type': 'reviewSubmissions', 'id': sid, 'attributes': {'submitted': True}}})
     log('GÖNDERİLDİ: sürüm', VERSION, 'Apple incelemesine gitti')
+    time.sleep(10)
+    submit_iaps(iap_ids)
     status()
 
 
