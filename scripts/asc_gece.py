@@ -417,6 +417,8 @@ def submit_iaps(ids):
             r = call('POST', '/v1/inAppPurchaseSubmissions', {'data': {'type': 'inAppPurchaseSubmissions', 'relationships': {
                 'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': iid}}}}}, ok=(200, 201, 409), soft=True)
             log('IAP incelemeye:', full, 'tamam' if r and not r.get('errors') else (r or {}).get('errors', [{}])[0].get('detail'))
+            if r and r.get('errors'):
+                import json as _j; print(_j.dumps(r['errors'], ensure_ascii=False)[:3000], flush=True)
 
 
 def setup():
@@ -478,6 +480,18 @@ def submit(wait=False):
     status()
 
 
+def iapdiag():
+    withdraw()
+    ids = setup_iaps()
+    for full, iid in ids:
+        x = call('GET', f'/v2/inAppPurchases/{iid}?include=inAppPurchaseLocalizations,appStoreReviewScreenshot,iapPriceSchedule,inAppPurchaseAvailability')
+        print(full, x['data']['attributes'], flush=True)
+    r = S.request('POST', BASE + '/v1/inAppPurchaseSubmissions', json={'data': {'type': 'inAppPurchaseSubmissions', 'relationships': {
+        'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': ids[0][1]}}}}}, headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
+    print('DIAG', r.status_code, r.text[:4000], flush=True)
+    ag = call('GET', f'/v1/apps/{APP_ID}?fields[apps]=name', soft=True)
+
+
 def withdraw():
     for x in call('GET', f'/v1/reviewSubmissions?filter[app]={APP_ID}&filter[platform]=IOS&limit=10')['data']:
         if x['attributes'].get('state') in ('WAITING_FOR_REVIEW', 'IN_REVIEW', 'UNRESOLVED_ISSUES'):
@@ -493,4 +507,4 @@ if not APP_ID:
     APP_ID = r[0]['id']
     log('Uygulama kimliği:', APP_ID)
 
-{'iap': setup_iaps, 'setup': setup, 'status': status, 'submit': submit, 'ship': lambda: submit(True), 'withdraw': withdraw}[MODE]()
+{'iapdiag': iapdiag, 'iap': setup_iaps, 'setup': setup, 'status': status, 'submit': submit, 'ship': lambda: submit(True), 'withdraw': withdraw}[MODE]()
