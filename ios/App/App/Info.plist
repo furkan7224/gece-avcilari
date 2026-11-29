@@ -4,7 +4,7 @@
 <dict>
 	<!-- AdMob: TEST uygulama kimliği. Yayından önce kendi AdMob iOS uygulama kimliğinle değiştir. -->
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-4370898434583301~9586184621</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

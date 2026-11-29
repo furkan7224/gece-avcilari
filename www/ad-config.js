@@ -1,17 +1,15 @@
 /* ============================================================
-   GECE AVCILARI · REKLAM AYARLARI
-   AdMob hesabını açıp reklam birimlerini oluşturduktan sonra
-   aşağıdaki kimlikleri kendi kimliklerinle değiştir ve
-   testing: false yap. Test kimlikleriyle mağazaya GÖNDERME.
+   GECE AVCILARI · REKLAM AYARLARI (canlı AdMob kimlikleri)
+   AdMob uygulamaları: Android ~8282383803 · iOS ~9586184621
    ============================================================ */
 window.GA_AD_CONFIG = {
-  testing: true,
+  testing: false,
   ios: {
-    interstitial: "ca-app-pub-3940256099942544/4411468910",   // TEST · Vaka sonu geçiş reklamı
-    rewarded:     "ca-app-pub-3940256099942544/1712485313"    // TEST · Ödüllü reklam
+    interstitial: "ca-app-pub-4370898434583301/8964910088",   // Vaka sonu geçiş
+    rewarded:     "ca-app-pub-4370898434583301/9889436950"    // Ödüllü reklam
   },
   android: {
-    interstitial: "ca-app-pub-3940256099942544/1033173712",   // TEST
-    rewarded:     "ca-app-pub-3940256099942544/5224354917"    // TEST
+    interstitial: "ca-app-pub-4370898434583301/4203537994",   // Vaka sonu geçiş
+    rewarded:     "ca-app-pub-4370898434583301/9067309877"    // Ödüllü reklam
   }
 };

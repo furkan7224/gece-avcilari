@@ -48,16 +48,17 @@
     showRewarded: async function () {
       await start();
       if (!rReady) {
-        try { await A.prepareRewardVideoAd({ adId: ids.rewarded, isTesting: !!cfg.testing }); rReady = true; } catch (e) { prepR(); return false; }
+        try { await A.prepareRewardVideoAd({ adId: ids.rewarded, isTesting: !!cfg.testing }); rReady = true; } catch (e) { prepR(); return true; /* reklam bulunamadı: oyuncu cezalandırılmasın */ }
       }
       rReady = false;
       var earned = false;
       var rh = A.addListener("onRewardedVideoAdReward", function () { earned = true; });
       var closed = waitEvent([["onRewardedVideoAdDismissed", "ok"], ["onRewardedVideoAdFailedToShow", "fail"]], 120000);
-      try { A.showRewardVideoAd().then(function () { earned = true; }).catch(function () {}); await closed; } catch (e) {}
+      var failed = false;
+      try { A.showRewardVideoAd().then(function () { earned = true; }).catch(function () { failed = true; }); var how = await closed; if (how === "fail") failed = true; } catch (e) { failed = true; }
       Promise.resolve(rh).then(function (x) { x && x.remove && x.remove(); });
       prepR();
-      return earned;
+      return earned || failed;
     }
   };
   /* İzin pencereleri oyuncu ilk dokunduğunda açılır (Apple ve Google bunu önerir). */
