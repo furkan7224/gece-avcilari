@@ -2363,7 +2363,7 @@ const TAUNT={cloak:["“Kanın tatlı kokuyor, avcı.”","“Sürüm seni bekli
 function downCheck(f){if(G.php<=0&&f.fx&&f.fx.immortal)G.php=1;
   if(G.php<=0){if(G.mhp>0&&!f.pSaved){f.pSaved=1;G.php=15;G.mhp=Math.max(1,G.mhp-8);trust(3);f.last.push({t:`Yere düştün! ${pn()} seni sürükleyip bir siperin arkasına çekti. (15 can)`,c:"good"});f.log.push("Ortağın seni kurtardı.");f.res={t:"ORTAĞIN SENİ KURTARDI",s:"",c:"crit"};say("hurt");return false}
     G.php=0;const dmsg=G.mhp>0?`Yere düştün. ${pn()} seni omzuna alıp karanlıktan çıkardı; ikiniz de yaşıyorsunuz.`:"İkiniz de yere düştünüz. Kendinize geldiğinizde yaratık gitmişti; bir çiftçi sizi hastaneye götürmüş.";
-    if(G.mhp<=0&&adsOn()&&!f.lastCh){f.lastCh=1;lastChance(f,dmsg);return true}
+    if(G.mhp<=0&&rewOk()&&!f.lastCh){f.lastCh=1;lastChance(f,dmsg);return true}
     endCase(false,dmsg);return true}
   return false}
 function bagMenu(){const ps=Object.keys(IT).filter(id=>IT[id].k==="p"&&has(id)&&id!=="serum");modal(`<div class="grab"></div><h2>Çanta</h2><p class="dim" style="margin:4px 0 12px">İksir kullanmak turunu harcamaz.</p><div class="mstack">${ps.map(id=>`<button class="wsel" data-a="potion" data-v="${id}" style="text-align:left"><span class="wic">${icon(id)}</span><span><b>${IT[id].n} · ${G.inv[id]}</b><small>${IT[id].d}</small></span></button>`).join("")||`<p class="dim">Çantanda iksir yok. Cephanelikteki İksirler sekmesinden alabilirsin.</p>`}<button class="ghost" data-a="close">Kapat</button></div>`)}
@@ -3162,7 +3162,7 @@ function treatEvt(after){const sev=(G.inj||[]).find(i=>INJ[i.id].severe),hc=hosp
  if(sev)o.push([`Sahra doktoru · ${usd(250)}`,()=>{if(G.money<250){toast("Paranız yetmiyor.");return}G.money-=250;G.inj=G.inj.filter(i=>!INJ[i.id].severe);addInj(sev.who,"kaburga");if(sev.who==="y")G.php=Math.max(G.php,50);else G.mhp=Math.max(G.mhp,50);clampHP();toast("Eski bir avcı doktor seni yamadı: ağır yara hafifledi (kırık kaburga kaldı).");if(after)setTimeout(after,200)}]);
  if(has("yenilen"))o.push([`Yenilenme İksiri iç · ${G.inv.yenilen}`,()=>{G.inv.yenilen--;healAll();toast("İksir damarlarında yandı; yaralar kapandı.");if(after)setTimeout(after,200)}]);
  if(G.angel&&G.angel.ally&&G.lutuf>=2)o.push([`${ANG}'e dua et · 2 lütuf`,()=>{G.lutuf-=2;healAll();addMsg("a",`${ANG}: “Kemikleriniz yeniden bütün. Bir dahakine daha dikkatli olun.”`);toast("Melek sizi iyileştirdi.");if(after)setTimeout(after,200)}]);
- if(adsOn()&&G.adHealDay!==G.day)o.push(["Reklam izle · ücretsiz iyileş",()=>{showRewarded().then(ok=>{if(!ok){toast("Reklam tamamlanmadı; ödül verilmedi.");return}G.adHealDay=G.day;healAll();save();toast("Yaralar sarıldı; ikiniz de toparlandınız.");render();if(after)setTimeout(after,200)})}]);
+ if(rewOk()&&G.adHealDay!==G.day)o.push([premiumOwner()?"Premium · ücretsiz iyileş":"Reklam izle · ücretsiz iyileş",()=>{rewGo().then(ok=>{if(!ok){toast("Reklam tamamlanmadı; ödül verilmedi.");return}G.adHealDay=G.day;healAll();save();toast("Yaralar sarıldı; ikiniz de toparlandınız.");render();if(after)setTimeout(after,200)})}]);
  o.push(["Yaralı ava çık (riskli)",()=>{G.flags.wounded=true;toast("Yaralı çıkıyorsunuz: düşük canla başlayıp daha az isabet edeceksiniz.");if(after)setTimeout(after,200)}]);
  o.push(["Dinlenmeye karar ver",()=>{}]);
  showEvt({t:"Yaralı avcılar",d,o})}
@@ -3223,7 +3223,7 @@ const CFG={premium:true,ads:true};
    window.GAAds={showInterstitial:()=>Promise<void>, showRewarded:()=>Promise<boolean>}
    Köprü yoksa (tarayıcıda) aynı akış "test reklamı" ekranıyla çalışır. */
 function premiumOwner(){try{return Object.keys(PREM.get()).length>0}catch(e){return false}}
-function adsOn(){return CFG.ads&&!(CFG.premium&&premiumOwner())}
+function adsOn(){return CFG.ads&&!(CFG.premium&&premiumOwner())}function rewOk(){return adsOn()||premiumOwner()}function rewGo(){return adsOn()?showRewarded():Promise.resolve(true)}
 const ADK="geceavcilari_ads";
 const adGet=()=>{try{return JSON.parse(localStorage.getItem(ADK)||"{}")}catch(e){return {}}};
 const adSet=o=>{try{localStorage.setItem(ADK,JSON.stringify(o))}catch(e){}};
@@ -3248,10 +3248,10 @@ function adSim(rew){return new Promise(res=>{const el=document.createElement("di
  const iv=setInterval(()=>{t--;if(t>0){ok.firstChild.textContent=t}else{clearInterval(iv);ok.disabled=false;ok.firstChild.textContent=rew?"Ödülü al":"Kapat"}},1000);
  const end=v=>{clearInterval(iv);el.remove();res(v)};ok.onclick=()=>end(true);sk.onclick=()=>end(false)})}
 function lastChance(f,dmsg){const el=document.createElement("div");el.className="adsim lastch";
- el.innerHTML=`<div class="adbox"><span class="adtag">Son şans</span><b>İKİNİZ DE YERDESİNİZ</b><p>Kısa bir reklam izle; ${pn()} ile birlikte son bir kez ayağa kalkın ve ava kaldığınız yerden devam edin.</p><div class="adbtns"><button class="ghost" data-x="no">Avı bırak</button><button class="pri" data-x="yes">Reklam izle · ayağa kalk</button></div></div>`;
+ el.innerHTML=`<div class="adbox"><span class="adtag">Son şans</span><b>İKİNİZ DE YERDESİNİZ</b><p>${premiumOwner()?"Premium hakkın, reklam yok:":"Kısa bir reklam izle;"} ${pn()} ile birlikte son bir kez ayağa kalkın ve ava kaldığınız yerden devam edin.</p><div class="adbtns"><button class="ghost" data-x="no">Avı bırak</button><button class="pri" data-x="yes">${premiumOwner()?"Premium · ayağa kalk":"Reklam izle · ayağa kalk"}</button></div></div>`;
  document.body.appendChild(el);
  el.querySelector('[data-x=no]').onclick=()=>{el.remove();endCase(false,dmsg);render()};
- el.querySelector('[data-x=yes]').onclick=()=>{el.remove();showRewarded().then(okk=>{if(!okk){endCase(false,dmsg);render();return}
+ el.querySelector('[data-x=yes]').onclick=()=>{el.remove();rewGo().then(okk=>{if(!okk){endCase(false,dmsg);render();return}
   G.php=Math.max(40,Math.round((G.pmax||100)*.4));G.mhp=Math.max(30,Math.round((G.mmax||100)*.3));
   try{f.last.push({t:"Son bir nefesle ayağa kalktınız. Bu sefer bitirin!",c:"good"});f.log.push("Son şans: ikiniz de ayağa kalktınız.");f.res={t:"SON ŞANS",s:"",c:"crit"};f.fear=0}catch(e){}
   save();render()})}}
@@ -4649,7 +4649,7 @@ const TAUNT={cloak:["“Your blood smells sweet, hunter.”","“My nest is wait
 function downCheck(f){if(G.php<=0&&f.fx&&f.fx.immortal)G.php=1;
   if(G.php<=0){if(G.mhp>0&&!f.pSaved){f.pSaved=1;G.php=15;G.mhp=Math.max(1,G.mhp-8);trust(3);f.last.push({t:`You went down! ${pn()} dragged you behind cover. (15 HP)`,c:"good"});f.log.push("Your partner saved you.");f.res={t:"YOUR PARTNER SAVED YOU",s:"",c:"crit"};say("hurt");return false}
     G.php=0;const dmsg=G.mhp>0?`You went down. ${pn()} carried you out of the dark on their shoulder; you're both alive.`:"You both went down. When you came to, the creature was gone; a farmer had taken you to the hospital.";
-    if(G.mhp<=0&&adsOn()&&!f.lastCh){f.lastCh=1;lastChance(f,dmsg);return true}
+    if(G.mhp<=0&&rewOk()&&!f.lastCh){f.lastCh=1;lastChance(f,dmsg);return true}
     endCase(false,dmsg);return true}
   return false}
 function bagMenu(){const ps=Object.keys(IT).filter(id=>IT[id].k==="p"&&has(id)&&id!=="serum");modal(`<div class="grab"></div><h2>Bag</h2><p class="dim" style="margin:4px 0 12px">Using a potion doesn't cost your turn.</p><div class="mstack">${ps.map(id=>`<button class="wsel" data-a="potion" data-v="${id}" style="text-align:left"><span class="wic">${icon(id)}</span><span><b>${IT[id].n} · ${G.inv[id]}</b><small>${IT[id].d}</small></span></button>`).join("")||`<p class="dim">No potions in your bag. You can buy some from the Potions tab in the Armory.</p>`}<button class="ghost" data-a="close">Close</button></div>`)}
@@ -5448,7 +5448,7 @@ function treatEvt(after){const sev=(G.inj||[]).find(i=>INJ[i.id].severe),hc=hosp
  if(sev)o.push([`Field medic · ${usd(250)}`,()=>{if(G.money<250){toast("You can't afford it.");return}G.money-=250;G.inj=G.inj.filter(i=>!INJ[i.id].severe);addInj(sev.who,"kaburga");if(sev.who==="y")G.php=Math.max(G.php,50);else G.mhp=Math.max(G.mhp,50);clampHP();toast("An old hunter-doctor patched you up: the severe wound eased (a broken rib remains).");if(after)setTimeout(after,200)}]);
  if(has("yenilen"))o.push([`Drink Elixir of Renewal · ${G.inv.yenilen}`,()=>{G.inv.yenilen--;healAll();toast("The elixir burned in your veins; the wounds closed.");if(after)setTimeout(after,200)}]);
  if(G.angel&&G.angel.ally&&G.lutuf>=2)o.push([`Pray to ${ANG} · 2 grace`,()=>{G.lutuf-=2;healAll();addMsg("a",`${ANG}: “Your bones are whole again. Be more careful next time.”`);toast("The angel healed you.");if(after)setTimeout(after,200)}]);
- if(adsOn()&&G.adHealDay!==G.day)o.push(["Watch an ad · heal for free",()=>{showRewarded().then(ok=>{if(!ok){toast("The ad wasn't finished; no reward given.");return}G.adHealDay=G.day;healAll();save();toast("Wounds dressed; you're both back on your feet.");render();if(after)setTimeout(after,200)})}]);
+ if(rewOk()&&G.adHealDay!==G.day)o.push([premiumOwner()?"Premium · heal for free":"Watch an ad · heal for free",()=>{rewGo().then(ok=>{if(!ok){toast("The ad wasn't finished; no reward given.");return}G.adHealDay=G.day;healAll();save();toast("Wounds dressed; you're both back on your feet.");render();if(after)setTimeout(after,200)})}]);
  o.push(["Hunt wounded (risky)",()=>{G.flags.wounded=true;toast("You're heading out wounded: you'll start with low HP and hit less often.");if(after)setTimeout(after,200)}]);
  o.push(["Decide to rest",()=>{}]);
  showEvt({t:"Wounded hunters",d,o})}
@@ -5509,7 +5509,7 @@ const CFG={premium:true,ads:true};
    window.GAAds={showInterstitial:()=>Promise<void>, showRewarded:()=>Promise<boolean>}
    Köprü yoksa (tarayıcıda) aynı akış "test reklamı" ekranıyla çalışır. */
 function premiumOwner(){try{return Object.keys(PREM.get()).length>0}catch(e){return false}}
-function adsOn(){return CFG.ads&&!(CFG.premium&&premiumOwner())}
+function adsOn(){return CFG.ads&&!(CFG.premium&&premiumOwner())}function rewOk(){return adsOn()||premiumOwner()}function rewGo(){return adsOn()?showRewarded():Promise.resolve(true)}
 const ADK="geceavcilari_ads";
 const adGet=()=>{try{return JSON.parse(localStorage.getItem(ADK)||"{}")}catch(e){return {}}};
 const adSet=o=>{try{localStorage.setItem(ADK,JSON.stringify(o))}catch(e){}};
@@ -5534,10 +5534,10 @@ function adSim(rew){return new Promise(res=>{const el=document.createElement("di
  const iv=setInterval(()=>{t--;if(t>0){ok.firstChild.textContent=t}else{clearInterval(iv);ok.disabled=false;ok.firstChild.textContent=rew?"Claim reward":"Close"}},1000);
  const end=v=>{clearInterval(iv);el.remove();res(v)};ok.onclick=()=>end(true);sk.onclick=()=>end(false)})}
 function lastChance(f,dmsg){const el=document.createElement("div");el.className="adsim lastch";
- el.innerHTML=`<div class="adbox"><span class="adtag">Last chance</span><b>YOU'RE BOTH DOWN</b><p>Watch a short ad; get back up with ${pn()} one last time and continue the hunt where you left off.</p><div class="adbtns"><button class="ghost" data-x="no">Give up the hunt</button><button class="pri" data-x="yes">Watch an ad · get up</button></div></div>`;
+ el.innerHTML=`<div class="adbox"><span class="adtag">Last chance</span><b>YOU'RE BOTH DOWN</b><p>${premiumOwner()?"Premium perk, no ad:":"Watch a short ad;"} get back up with ${pn()} one last time and continue the hunt where you left off.</p><div class="adbtns"><button class="ghost" data-x="no">Give up the hunt</button><button class="pri" data-x="yes">${premiumOwner()?"Premium · get up":"Watch an ad · get up"}</button></div></div>`;
  document.body.appendChild(el);
  el.querySelector('[data-x=no]').onclick=()=>{el.remove();endCase(false,dmsg);render()};
- el.querySelector('[data-x=yes]').onclick=()=>{el.remove();showRewarded().then(okk=>{if(!okk){endCase(false,dmsg);render();return}
+ el.querySelector('[data-x=yes]').onclick=()=>{el.remove();rewGo().then(okk=>{if(!okk){endCase(false,dmsg);render();return}
   G.php=Math.max(40,Math.round((G.pmax||100)*.4));G.mhp=Math.max(30,Math.round((G.mmax||100)*.3));
   try{f.last.push({t:"With one last breath, you got back up. Finish it this time!",c:"good"});f.log.push("Last chance: you both got back up.");f.res={t:"LAST CHANCE",s:"",c:"crit"};f.fear=0}catch(e){}
   save();render()})}}
