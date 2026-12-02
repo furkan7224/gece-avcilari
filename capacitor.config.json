@@ -24,5 +24,6 @@
       "backgroundColor": "#05080c",
       "overlaysWebView": false
     }
-  }
+  },
+  "zoomEnabled": false
 }

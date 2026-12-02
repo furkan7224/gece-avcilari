@@ -1,6 +1,12 @@
 /* Gece Avcıları · Uygulama içi satın alma köprüsü (@capgo/native-purchases)
    Oyun window.GAStore.buy(id) / restore() çağırır; satın alma onaylanınca
    window.GA_unlockStory(id) ile hikâye açılır. Kimlikler iki mağazada aynıdır. */
+/* yakınlaştırmayı kapat (çift dokunma / iki parmak) */
+(function () {
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
+  var last = 0;
+  document.addEventListener("touchend", function (e) { var n = Date.now(); if (n - last < 320 && e.target && !e.target.closest("input,textarea")) e.preventDefault(); last = n; }, { passive: false });
+})();
 (function () {
   var BASE = "com.gulergamestudios.geceavcilari.";
   var MAP = { olum: BASE + "story_olum", anlasma: BASE + "story_anlasma", kayip: BASE + "story_kayip", muhur: BASE + "story_muhur", all: BASE + "story_all" };
