@@ -1,0 +1,22 @@
+durum: failure
+adımlar: {"s02": "skipped", "s03": "skipped", "s04": "skipped", "s05": "skipped", "s06": "skipped"}
+-----
+Xcode 26.3
+Build version 17C529
+*** Terminating app due to uncaught exception 'NSFileHandleOperationException', reason: '*** -[_NSStdIOFileHandle writeData:]: Broken pipe'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00007ff804593e6a __exceptionPreprocess + 242
+	1   libobjc.A.dylib                     0x00007ff80405e24b objc_exception_throw + 62
+	2   Foundation                          0x00007ff805ec4dfa -[NSConcreteFileHandle readDataUpToLength:error:] + 0
+	3   Foundation                          0x00007ff80565b46a -[NSConcreteFileHandle writeData:] + 265
+	4   xcodebuild                          0x0000000108bffd3b -[XcodebuildPreIDEHandler handleVersionWithArguments:] + 800
+	5   xcodebuild                          0x0000000108bff6c7 -[XcodebuildPreIDEHandler runWithArguments:] + 450
+	6   xcodebuild                          0x0000000108bff113 main + 627
+	7   dyld                                0x00007ff804096530 start + 3056
+)
+libc++abi: terminating due to uncaught exception of type NSException
+/Users/runner/work/_temp/03a96d59-2b8e-495a-b329-9e0315c22951.sh: line 2:  1361 Abort trap: 6           xcodebuild -version
+      1362 Done                    | head -1
+      1363 Done                    | grep -Eq "Xcode (2[6-9]|[3-9][0-9])"
+::error::Xcode 26 veya üstü gerekli
