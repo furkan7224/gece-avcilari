@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "YENİ: Premium hikâye modları geldi!\n• 4 sinematik hikâye: Ölüm Meleği'nin Gölgesi, Kavşaktaki Anlaşma, Kayıp Ortak, Mühürler Kırılıyor\n• Ara sahneler, farklı sonlar ve özel boss savaşları\n• Herhangi bir hikâyeyi alınca reklamlar tamamen kalkar\n• Hata düzeltmeleri ve iyileştirmeler",
-    'en-US': "NEW: Premium story modes are here!\n• 4 cinematic stories: Shadow of the Reaper, The Crossroads Deal, Lost Partner, The Seals Are Breaking\n• Cutscenes, multiple endings and exclusive boss fights\n• Buying any story removes all ads\n• Bug fixes and improvements",
+    'tr': "• Premium hikâye modlarının görselleri yenilendi\n• Açılış ekranı tüm iPhone'lara tam sığıyor\n• Üst bilgi çubuğunda para ve dil seçici artık çakışmıyor\n• Oyun ekranında istemeden yakınlaşma kapatıldı\n• Premium oyuncular için ücretsiz iyileşme ve son şans reklamsız\n• Hata düzeltmeleri ve iyileştirmeler",
+    'en-US': "• Refreshed premium story visuals\n• Launch screen now fits every iPhone\n• Money and language switch no longer overlap in the top bar\n• Accidental zoom disabled during play\n• Free heal and last chance are ad-free for premium players\n• Bug fixes and improvements",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
