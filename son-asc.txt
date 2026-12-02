@@ -4,7 +4,7 @@ adımlar: {"s01": "success", "s02": "success"}
 Collecting pyjwt
   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
 Collecting cryptography
-  Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+  Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
 Collecting requests
   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
 Collecting cffi>=2.0.0 (from cryptography)
@@ -20,8 +20,8 @@ Collecting certifi>=2023.5.7 (from requests)
 Collecting pycparser (from cffi>=2.0.0->cryptography)
   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
-Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 350.9 MB/s  0:00:00
+Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 107.7 MB/s  0:00:00
 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
 Downloading idna-3.20-py3-none-any.whl (69 kB)
@@ -31,18 +31,17 @@ Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.wh
 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
 Installing collected packages: urllib3, pyjwt, pycparser, idna, charset_normalizer, certifi, requests, cffi, cryptography
 
-Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-50.0.2 idna-3.20 pycparser-3.12 pyjwt-2.15.1 requests-2.34.2 urllib3-2.8.0
+Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-51.0.0 idna-3.20 pycparser-3.12 pyjwt-2.15.1 requests-2.34.2 urllib3-2.8.0
 • Uygulama kimliği: 6838212073
-• İnceleme geri çekildi 3c7efc68-e63b-472f-9ced-02a4f6f65688
-• Yaş: kumar(sim)= NONE kumar= False reklam= True korku= FREQUENT
+• Yaş: kumar(sim)= NONE kumar= False reklam= True korku= FREQUENT_OR_INTENSE
 • Uygulama Gece Avcıları: Doğaüstü Av com.gulergamestudios.geceavcilari
-• Sürüm 1.0.1 WAITING_FOR_REVIEW AFTER_APPROVAL
+• Sürüm 1.0.1 DEVELOPER_REJECTED AFTER_APPROVAL
 • Sürüm 1.0.0 READY_FOR_SALE AFTER_APPROVAL
 • Yapı 10 VALID
 • Yapı 9 VALID
 • Yapı 4 VALID
-• İnceleme kaydı 3c7efc68-e63b-472f-9ced-02a4f6f65688 CANCELING 2026-11-29T14:13:50.635Z
-•    öğe M2M3ZWZjNjgtZTYzYi00NzJmLTljZWQtMDJhNGY2ZjY1Njg4fDZ8ODk2NDE4MDEz READY_FOR_REVIEW
+• İnceleme kaydı 3c7efc68-e63b-472f-9ced-02a4f6f65688 COMPLETE 2026-11-29T14:13:50.635Z
+•    öğe M2M3ZWZjNjgtZTYzYi00NzJmLTljZWQtMDJhNGY2ZjY1Njg4fDZ8ODk2NDE4MDEz REMOVED
 • İnceleme kaydı 9a8a580f-199f-4bfa-9441-9c87c0327629 COMPLETE 2026-11-29T14:11:12.718Z
 •    öğe OWE4YTU4MGYtMTk5Zi00YmZhLTk0NDEtOWM4N2MwMzI3NjI5fDZ8ODk2NDE4MDEz REMOVED
 • İnceleme kaydı b32eda6b-40d0-4e8d-bf0a-16a6c5c098a3 COMPLETE 2026-11-25T14:15:01.272Z
