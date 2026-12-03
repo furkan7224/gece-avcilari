@@ -63,6 +63,7 @@
         var t = await P.purchaseProduct({ productIdentifier: pid, productType: "inapp", quantity: 1, isConsumable: false, autoAcknowledgePurchases: true });
         if (!okState(t)) { msg(en ? "Payment pending. The story unlocks as soon as it completes." : "Ödeme beklemede. Tamamlanır tamamlanmaz hikâye açılacak."); }
         else if (window.GA_unlockStory) window.GA_unlockStory(id);
+        if (window.GA_rcSync) window.GA_rcSync();
       } catch (e) {
         var s = String((e && (e.message || e.code)) || e || "");
         if (/cancel|iptal|USER_CANCELED|userCancelled/i.test(s)) msg("");

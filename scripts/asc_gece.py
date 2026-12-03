@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Premium hikâye modlarının görselleri yenilendi\n• Açılış ekranı tüm iPhone'lara tam sığıyor\n• Üst bilgi çubuğunda para ve dil seçici artık çakışmıyor\n• Oyun ekranında istemeden yakınlaşma kapatıldı\n• Premium oyuncular için ücretsiz iyileşme ve son şans reklamsız\n• Hata düzeltmeleri ve iyileştirmeler",
-    'en-US': "• Refreshed premium story visuals\n• Launch screen now fits every iPhone\n• Money and language switch no longer overlap in the top bar\n• Accidental zoom disabled during play\n• Free heal and last chance are ad-free for premium players\n• Bug fixes and improvements",
+    'tr': "• Avcı Günlüğü'ndeki 25 yaratığın hepsi yeni, gerçekçi ve premium çizimlerle yenilendi\n• Savaş ve yaratık tanıtım ekranlarında yeni görseller\n• Satın alma altyapısı iyileştirildi\n• Hata düzeltmeleri ve iyileştirmeler",
+    'en-US': "• All 25 creatures in the Hunter's Journal redrawn with new, realistic premium art\n• New creature visuals in fights and reveals\n• Improved purchase infrastructure\n• Bug fixes and improvements",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
