@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Avcı Günlüğü'ndeki 25 yaratığın hepsi yeni, gerçekçi ve premium çizimlerle yenilendi\n• Savaş ve yaratık tanıtım ekranlarında yeni görseller\n• Satın alma altyapısı iyileştirildi\n• Hata düzeltmeleri ve iyileştirmeler",
-    'en-US': "• All 25 creatures in the Hunter's Journal redrawn with new, realistic premium art\n• New creature visuals in fights and reveals\n• Improved purchase infrastructure\n• Bug fixes and improvements",
+    'tr': "• Avcı Günlüğü'ndeki 25 yaratığın hepsi yeni, gerçekçi ve premium çizimlerle yenilendi\n• Savaş ekranlarında ve premium hikâye kartlarında yeni görseller\n• Satın alma altyapısı iyileştirildi\n• Hata düzeltmeleri ve iyileştirmeler",
+    'en-US': "• All 25 creatures in the Hunter's Journal redrawn with new, realistic premium art\n• New visuals in fights and on premium story cards\n• Improved purchase infrastructure\n• Bug fixes and improvements",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
