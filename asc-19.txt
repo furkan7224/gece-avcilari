@@ -1,0 +1,206 @@
+durum: cancelled
+adımlar: {"s01": "success", "s02": "cancelled"}
+-----
+Collecting pyjwt
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting cryptography
+  Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting requests
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting cffi>=2.0.0 (from cryptography)
+  Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 95.4 MB/s  0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: urllib3, pyjwt, pycparser, idna, charset_normalizer, certifi, requests, cffi, cryptography
+
+Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-51.0.0 idna-3.20 pycparser-3.12 pyjwt-2.15.1 requests-2.34.2 urllib3-2.8.0
+• Uygulama kimliği: 6838212073
+HATA PATCH /v1/inAppPurchaseLocalizations/31eb64c1-71ec-4ae8-bc8b-9e8cb157d641 409 {
+  "errors" : [ {
+    "id" : "117214cd-0515-4ae6-a116-2a7644e5a504",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/e82e2cf1-e196-4e27-b0fc-6297c50028f3 409 {
+  "errors" : [ {
+    "id" : "88265d64-c347-4ede-a358-d96f41a8d383",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/86e54177-a658-4f76-ac50-f4f4afd511b2 409 {
+  "errors" : [ {
+    "id" : "4c0273cf-b736-4846-a2b3-f910abb7c2c8",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/40c305f6-d4c9-4b73-87e3-25e0751f90cb 409 {
+  "errors" : [ {
+    "id" : "00543284-3602-40d4-b5c9-fd1444807228",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/df230d3e-8d8d-4578-8ba6-9586ea34d826 409 {
+  "errors" : [ {
+    "id" : "8fca6362-25e0-4944-bf0a-7e3ea91280f1",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/6c46c45c-1904-4c6a-b740-8c90841ae97c 409 {
+  "errors" : [ {
+    "id" : "c5f7dad1-ead0-4afe-b964-d89a43f11254",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/50045382-f40e-4b90-aaee-0c88ae257233 409 {
+  "errors" : [ {
+    "id" : "dac7e753-97a7-4b80-8659-e72a9da63538",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/0bd201a5-d682-4380-9600-a4b663b4c9ec 409 {
+  "errors" : [ {
+    "id" : "571c1884-ba5e-4bcd-9516-d5542cae5a02",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/7b91c01f-6fb4-423b-9c51-53e096c8312a 409 {
+  "errors" : [ {
+    "id" : "0c9b34fd-98ef-48c7-a82e-a960d71e0839",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/1bb19bf1-50e5-48c4-8890-a9c9cfad828b 409 {
+  "errors" : [ {
+    "id" : "32660ecf-0e4a-492c-9e93-a181585befa1",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+• IAP durum: com.gulergamestudios.geceavcilari.story_all APPROVED
+• IAP durum: com.gulergamestudios.geceavcilari.story_olum APPROVED
+• IAP durum: com.gulergamestudios.geceavcilari.story_anlasma APPROVED
+• IAP durum: com.gulergamestudios.geceavcilari.story_kayip APPROVED
+• IAP durum: com.gulergamestudios.geceavcilari.story_muhur APPROVED
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
+• Geçerli yapı yok: [('15', 'VALID')]
