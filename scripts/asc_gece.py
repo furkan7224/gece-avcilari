@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Avcı Günlüğü'ndeki 25 yaratığın hepsi yeni, gerçekçi ve premium çizimlerle yenilendi\n• Savaş ekranlarında ve premium hikâye kartlarında yeni görseller\n• Satın alma altyapısı iyileştirildi\n• Hata düzeltmeleri ve iyileştirmeler",
-    'en-US': "• All 25 creatures in the Hunter's Journal redrawn with new, realistic premium art\n• New visuals in fights and on premium story cards\n• Improved purchase infrastructure\n• Bug fixes and improvements",
+    'tr': "• Mağaza görselleri yeni yaratık çizimleriyle yenilendi\n• Küçük iyileştirmeler ve hata düzeltmeleri",
+    'en-US': "• Store visuals refreshed with the new creature art\n• Minor improvements and bug fixes",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
@@ -265,7 +265,7 @@ def upload_shots(lid, loc):
         st = call('POST', '/v1/appScreenshotSets', {'data': {'type': 'appScreenshotSets', 'attributes': {'screenshotDisplayType': SHOT_TYPE},
                   'relationships': {'appStoreVersionLocalization': {'data': {'type': 'appStoreVersionLocalizations', 'id': lid}}}}})['data']
     have = call('GET', f"/v1/appScreenshotSets/{st['id']}/appScreenshots?limit=20")['data']
-    if len([h for h in have if (h['attributes'].get('assetDeliveryState') or {}).get('state') in ('COMPLETE', 'UPLOAD_COMPLETE')]) >= len(files):
+    if not os.environ.get('FORCE_SHOTS') and len([h for h in have if (h['attributes'].get('assetDeliveryState') or {}).get('state') in ('COMPLETE', 'UPLOAD_COMPLETE')]) >= len(files):
         log('Ekran görüntüleri zaten yüklü:', loc)
         return
     for h in have:
