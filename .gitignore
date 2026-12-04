@@ -15,3 +15,4 @@ ios/DerivedData/
 *.ipa
 build/
 __pycache__/
+_t.html

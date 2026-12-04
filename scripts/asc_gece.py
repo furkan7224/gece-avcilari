@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Vakalar sekmesi artık doğrudan gelen mektuplarla açılıyor\n• Telsizde ortağın sorularına çok daha isabetli cevap veriyor; gereksiz sohbet azaldı\n• Telsizde yazarken alt menü artık kaymıyor\n• Yeni: Hurdacı Walt'tan acil mektuplar\n• Hata düzeltmeleri ve iyileştirmeler",
-    'en-US': "• The Cases tab now opens straight to your incoming letters\n• Your partner answers questions on the radio much more accurately, with less idle chatter\n• The bottom menu no longer jumps while typing on the radio\n• New: urgent letters from Junkyard Walt\n• Bug fixes and improvements",
+    'tr': "• Yepyeni av sistemi: avları artık kendin oynuyorsun!\n• Karanlıkta fenerle iz sür, yaratığı adım adım takip et\n• Şeytan kapanını parmağınla çiz, kovma duasını oku; yaratık her satıra tepki veriyor\n• Gerçekçi mekânlar, yeni yaratık pozları ve seslendirme\n• Hikâye modlarının avları da yeni sistemle\n• Hata düzeltmeleri ve iyileştirmeler",
+    'en-US': "• A brand-new hunt system: you now play every hunt yourself!\n• Track clues in the dark with your flashlight and stalk the creature step by step\n• Draw the devil's trap with your finger and read the exorcism as the creature reacts to every line\n• Realistic locations, new creature poses and voice acting\n• Story-mode hunts use the new system too\n• Bug fixes and improvements",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)

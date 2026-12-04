@@ -1,0 +1,1 @@
+window.HUNT_READY=["ayna","banshi","cadi","cin","degisen","gul","iblis","kavsak","kitsune","krokota","kurt","leviathan","pagan","peri","raksasa","rugaru","ruh","sefer","sekil","siren","striga","tazi","toplayici","vampir","vetala","wendigo","wraith","zombi"];
