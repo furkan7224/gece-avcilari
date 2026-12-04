@@ -21,7 +21,7 @@ Collecting pycparser (from cffi>=2.0.0->cryptography)
   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 95.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 133.3 MB/s  0:00:00
 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
 Downloading idna-3.21-py3-none-any.whl (69 kB)
@@ -33,6 +33,7 @@ Installing collected packages: urllib3, pyjwt, pycparser, idna, charset_normaliz
 
 Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-51.0.1 idna-3.21 pycparser-3.12 pyjwt-2.15.1 requests-2.34.2 urllib3-2.8.0
 • Uygulama kimliği: 6838212073
+• İnceleme geri çekildi 1e65b952-afd6-4afa-8ed6-fdd04c70ad0f
 • Yaş: kumar(sim)= NONE kumar= False reklam= True korku= FREQUENT_OR_INTENSE
 • Uygulama Gece Avcıları: Doğaüstü Av com.gulergamestudios.geceavcilari
 • Sürüm 1.0.6 WAITING_FOR_REVIEW AFTER_APPROVAL
@@ -45,7 +46,7 @@ Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cr
 • Yapı 18 VALID
 • Yapı 17 VALID
 • Yapı 16 VALID
-• İnceleme kaydı 1e65b952-afd6-4afa-8ed6-fdd04c70ad0f WAITING_FOR_REVIEW 2026-12-04T21:15:33.406Z
+• İnceleme kaydı 1e65b952-afd6-4afa-8ed6-fdd04c70ad0f CANCELING 2026-12-04T21:15:33.406Z
 •    öğe MWU2NWI5NTItYWZkNi00YWZhLThlZDYtZmRkMDRjNzBhZDBmfDZ8ODk2OTExMzYx READY_FOR_REVIEW
 • İnceleme kaydı 34e46c0e-138c-49b2-8d52-d7f42403d6c7 COMPLETE 2026-12-04T10:17:33.207Z
 •    öğe MzRlNDZjMGUtMTM4Yy00OWIyLThkNTItZDdmNDI0MDNkNmM3fDZ8ODk2ODU5MzM5 APPROVED
