@@ -1,5 +1,5 @@
-durum: failure
-adımlar: {"s01": "success", "s02": "failure"}
+durum: success
+adımlar: {"s01": "success", "s02": "success"}
 -----
 Collecting pyjwt
   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
@@ -21,7 +21,7 @@ Collecting pycparser (from cffi>=2.0.0->cryptography)
   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 90.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 119.1 MB/s  0:00:00
 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
 Downloading idna-3.21-py3-none-any.whl (69 kB)
@@ -35,7 +35,7 @@ Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cr
 • Uygulama kimliği: 6838212073
 HATA PATCH /v1/inAppPurchaseLocalizations/31eb64c1-71ec-4ae8-bc8b-9e8cb157d641 409 {
   "errors" : [ {
-    "id" : "5133eb28-e87a-4624-bc59-ce410f4ea1e1",
+    "id" : "d028849d-3cad-439d-b33e-b4aed91bf80f",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -47,7 +47,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/31eb64c1-71ec-4ae8-bc8b-9e8cb157d641 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/e82e2cf1-e196-4e27-b0fc-6297c50028f3 409 {
   "errors" : [ {
-    "id" : "29bca0c0-8b38-4bdc-8850-27a70b5bd1df",
+    "id" : "c6ca63ff-3aa9-4011-ac55-1c5a7be793c7",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -59,7 +59,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/e82e2cf1-e196-4e27-b0fc-6297c50028f3 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/86e54177-a658-4f76-ac50-f4f4afd511b2 409 {
   "errors" : [ {
-    "id" : "0e73d9f1-b76d-4a8f-932f-d6472c2a0840",
+    "id" : "32e6d43c-bfbb-44f1-84f3-b9a9b17b2fd6",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -71,7 +71,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/86e54177-a658-4f76-ac50-f4f4afd511b2 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/40c305f6-d4c9-4b73-87e3-25e0751f90cb 409 {
   "errors" : [ {
-    "id" : "c6f1679a-5804-4527-bf71-1532cdb6c261",
+    "id" : "c94bf82b-a605-42db-b68d-c652de740e4a",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -83,7 +83,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/40c305f6-d4c9-4b73-87e3-25e0751f90cb 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/df230d3e-8d8d-4578-8ba6-9586ea34d826 409 {
   "errors" : [ {
-    "id" : "837b94e3-374f-4c50-8b77-af6f9c4c3b8f",
+    "id" : "9ce0b1cf-dd87-4d57-8a6e-7c55e7855c39",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -95,7 +95,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/df230d3e-8d8d-4578-8ba6-9586ea34d826 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/6c46c45c-1904-4c6a-b740-8c90841ae97c 409 {
   "errors" : [ {
-    "id" : "12f20e2b-44aa-4dad-bc83-ae1f09998dfe",
+    "id" : "9573681a-02ce-4348-81f0-1c11b62f79e6",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -107,7 +107,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/6c46c45c-1904-4c6a-b740-8c90841ae97c 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/50045382-f40e-4b90-aaee-0c88ae257233 409 {
   "errors" : [ {
-    "id" : "8f312a8c-2871-4938-b24f-fdff26a42bf0",
+    "id" : "0194b6d7-7a76-4ecc-946a-654f9c16f09f",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -119,7 +119,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/50045382-f40e-4b90-aaee-0c88ae257233 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/0bd201a5-d682-4380-9600-a4b663b4c9ec 409 {
   "errors" : [ {
-    "id" : "edf153d6-fe20-49ab-8d40-2118f048728e",
+    "id" : "0739e2a6-4b0a-4f9b-ad88-c8e0512286e2",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -131,7 +131,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/0bd201a5-d682-4380-9600-a4b663b4c9ec 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/7b91c01f-6fb4-423b-9c51-53e096c8312a 409 {
   "errors" : [ {
-    "id" : "645c42ab-f8b2-4336-9a7b-f79b51df149d",
+    "id" : "0ed5d971-7e60-49f3-99fe-02d498bf855d",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -143,7 +143,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/7b91c01f-6fb4-423b-9c51-53e096c8312a 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/1bb19bf1-50e5-48c4-8890-a9c9cfad828b 409 {
   "errors" : [ {
-    "id" : "f1571401-81f2-4897-af27-1a88b9a5a4cb",
+    "id" : "c2f17eeb-babc-4bf3-85c5-9b5bd0054bb9",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -159,33 +159,33 @@ HATA PATCH /v1/inAppPurchaseLocalizations/1bb19bf1-50e5-48c4-8890-a9c9cfad828b 4
 • IAP durum: com.gulergamestudios.geceavcilari.story_kayip APPROVED
 • IAP durum: com.gulergamestudios.geceavcilari.story_muhur APPROVED
 • Yapı 1.0.6 ( 20 )
-• Sürüm oluşturuldu 1.0.6
 • Mağaza metni: tr
-• Ekran görüntüsü yüklendi: tr 01.jpg
-• Ekran görüntüsü yüklendi: tr 02.jpg
-• Ekran görüntüsü yüklendi: tr 03.jpg
-• Ekran görüntüsü yüklendi: tr 04.jpg
-• Ekran görüntüsü yüklendi: tr 05.jpg
-• Ekran görüntüsü yüklendi: tr 06.jpg
-• Ekran görüntüsü yüklendi: tr 07.jpg
-• Ekran görüntüsü yüklendi: tr 08.jpg
+• Ekran görüntüleri zaten yüklü: tr
 • Mağaza metni: en-US
-• Ekran görüntüsü yüklendi: en-US 01.jpg
-• Ekran görüntüsü yüklendi: en-US 02.jpg
-• Ekran görüntüsü yüklendi: en-US 03.jpg
-• Ekran görüntüsü yüklendi: en-US 04.jpg
-• Ekran görüntüsü yüklendi: en-US 05.jpg
-• Ekran görüntüsü yüklendi: en-US 06.jpg
-• Ekran görüntüsü yüklendi: en-US 07.jpg
-• Ekran görüntüsü yüklendi: en-US 08.jpg
+• Ekran görüntüleri zaten yüklü: en-US
 • İnceleme bilgileri: iletişim Büyük Yemin’den kopyalandı
 • Yapı sürüme bağlandı
-HATA PATCH /v1/reviewSubmissions/1e65b952-afd6-4afa-8ed6-fdd04c70ad0f 409 {
-  "errors" : [ {
-    "id" : "291e9db1-9459-451d-afc1-77b047387c7b",
-    "status" : "409",
-    "code" : "STATE_ERROR.ENTITY_STATE_INVALID",
-    "title" : "Resource state invalid",
-    "detail" : "reviewSubmissions with id 1e65b952-afd6-4afa-8ed6-fdd04c70ad0f does not have any items."
-  } ]
-}
+• Açık inceleme kaydı: 1e65b952-afd6-4afa-8ed6-fdd04c70ad0f READY_FOR_REVIEW
+• GÖNDERİLDİ: sürüm 1.0.6 Apple incelemesine gitti
+• Yaş: kumar(sim)= NONE kumar= False reklam= True korku= FREQUENT_OR_INTENSE
+• Uygulama Gece Avcıları: Doğaüstü Av com.gulergamestudios.geceavcilari
+• Sürüm 1.0.6 WAITING_FOR_REVIEW AFTER_APPROVAL
+• Sürüm 1.0.5 READY_FOR_SALE AFTER_APPROVAL
+• Sürüm 1.0.4 READY_FOR_SALE AFTER_APPROVAL
+• Sürüm 1.0.3 READY_FOR_SALE AFTER_APPROVAL
+• Sürüm 1.0.2 READY_FOR_SALE AFTER_APPROVAL
+• Yapı 20 VALID
+• Yapı 19 VALID
+• Yapı 18 VALID
+• Yapı 17 VALID
+• Yapı 16 VALID
+• İnceleme kaydı 1e65b952-afd6-4afa-8ed6-fdd04c70ad0f WAITING_FOR_REVIEW 2026-12-04T21:15:33.406Z
+•    öğe MWU2NWI5NTItYWZkNi00YWZhLThlZDYtZmRkMDRjNzBhZDBmfDZ8ODk2OTExMzYx READY_FOR_REVIEW
+• İnceleme kaydı 34e46c0e-138c-49b2-8d52-d7f42403d6c7 COMPLETE 2026-12-04T10:17:33.207Z
+•    öğe MzRlNDZjMGUtMTM4Yy00OWIyLThkNTItZDdmNDI0MDNkNmM3fDZ8ODk2ODU5MzM5 APPROVED
+• İnceleme kaydı d1e72161-072f-42bc-a9d6-e6f68edb0aed COMPLETE 2026-12-04T09:20:28.91Z
+•    öğe ZDFlNzIxNjEtMDcyZi00MmJjLWE5ZDYtZTZmNjhlZGIwYWVkfDZ8ODk2ODU5MzM5 REMOVED
+• İnceleme kaydı 5a7518e1-b1d3-47ef-b873-664d76fb4e77 COMPLETE 2026-12-03T15:32:19.785Z
+•    öğe NWE3NTE4ZTEtYjFkMy00N2VmLWI4NzMtNjY0ZDc2ZmI0ZTc3fDZ8ODk2NzkyNDYx APPROVED
+• İnceleme kaydı 5bb46530-3511-4134-997f-57fabbf556a3 COMPLETE 2026-12-03T08:41:23.014Z
+•    öğe NWJiNDY1MzAtMzUxMS00MTM0LTk5N2YtNTdmYWJiZjU1NmEzfDZ8ODk2NzU2MTk2 APPROVED
