@@ -1384,7 +1384,7 @@ function render(){
   save();
   if(G.flags.arrest&&!EVT&&!DEC&&$("#modal").hidden)arrestEvt();
 }
-function go(tab){if(document.body.classList.contains("fighting"))return;G.tab=tab;if(tab==="chat"){G.unread=0;$("#bubble").classList.remove("on");if(!G.pq&&chance(.3))setTimeout(()=>{if(G&&G.tab==="chat"&&!G.pq&&!G.typing)addMsg("p",ask())},1300)}else if(chance(.12)&&!(G.c&&G.c.f))setTimeout(()=>{if(G&&!document.body.classList.contains("fighting"))addMsg("p",ctxLine())},1500);render();window.scrollTo(0,0)}
+function go(tab){if(document.body.classList.contains("fighting"))return;G.tab=tab;if(tab==="chat"){G.unread=0;$("#bubble").classList.remove("on");};render();window.scrollTo(0,0)}
 
 function strings(){const b=$(".board");if(!b)return;const ns=[...b.querySelectorAll(".note")];if(ns.length<2)return;const br=b.getBoundingClientRect();const pts=ns.map(n=>{const r=n.getBoundingClientRect();return [r.left-br.left+r.width/2,r.top-br.top+1]});let d="";for(let i=1;i<pts.length;i++){const [x1,y1]=pts[i-1],[x2,y2]=pts[i];d+=`M${x1.toFixed(0)} ${y1.toFixed(0)}Q${((x1+x2)/2).toFixed(0)} ${(Math.max(y1,y2)+28).toFixed(0)} ${x2.toFixed(0)} ${y2.toFixed(0)}`}const old=b.querySelector("svg.str");if(old)old.remove();b.insertAdjacentHTML("beforeend",`<svg class="str" aria-hidden="true"><path d="${d}" stroke="#b3121e" stroke-width="2" fill="none" opacity=".85"/><path d="${d}" stroke="#ff6a6a" stroke-width=".6" fill="none" opacity=".5"/></svg>`)}
 addEventListener("resize",()=>requestAnimationFrame(strings));
@@ -1396,7 +1396,7 @@ hub(){
   return `<div class="scene"><div class="sart">${SCENE()}</div><div class="scap"><div class="t"><h1>Route 9 Motel</h1><p>Gün ${G.day} · ${G.here.city}, ${G.here.c==="ABD"?"Amerika":G.here.c} · ${car().n} kapının önünde</p></div><div class="medal"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#d8b46f22" stroke="#d8b46f"/><path d="M18 8l3 6.5 7 .8-5.2 4.8 1.4 7L18 23.6 11.8 27l1.4-7L8 15.3l7-.8z" fill="#d8b46f"/></svg><div><b>${RANKS[ri][1]}</b><small>${nx?`${G.rep} / ${nx[0]} ün`:"En yüksek rütbe"}</small></div></div></div></div>
   ${G.c?`<div class="banner" style="margin-top:16px"><div style="flex:1"><b>Aktif vaka: ${placeName(G.c.L)}</b><span>Yeni mektup almadan önce bu vakayı kapatmalısınız.</span></div><button class="pri" data-a="tab" data-v="case">Vakaya dön</button></div>`:""}
   ${CFG.premium?storyHub():""}${hubStatus()}
-  ${SH("Gelen mektuplar",G.letters.length+" mühürlü zarf · dünyanın dört bir yanından")}${jrnl()}
+  ${G.c?"":LBAN()}
   ${SH("Gece işleri","Dinlen, gece vardiyasına gir ya da kurallara pek uymayan yollarla para bul")}
   <div class="tiles"><button class="tile panel rv" data-a="rest"><span class="ic">${NI("rest")}</span><span><b>Dinlen</b><small>${G.inj&&G.inj.length?"Bir gün geçer; yaralar iyileşmeye devam eder":"Bir gün geçer, ikiniz de tam iyileşirsiniz"}</small></span></button><button class="tile panel rv" data-a="pool"><span class="ic">${NI("pool")}</span><span><b>Bilardo salonu</b><small>Gece vardiyası: ${usd(250)}–${usd(450)} kazan</small></span></button><button class="tile panel rv" data-a="card"><span class="ic">${NI("ccard")}</span><span><b>Sahte kredi kartı</b><small>+${usd(1500)}, ama şüphe artar</small></span></button></div>
   ${SH("Avcı kaydı")}<div class="kpis"><div class="kpi panel rv"><b>${G.solved}</b><span>Kapanan vaka</span></div><div class="kpi panel rv"><b>${G.failed}</b><span>Kaçan yaratık</span></div><div class="kpi panel rv"><b>${G.visited.length}/${TOTAL_C}</b><span>Ülke</span></div><div class="kpi panel rv"><b>${G.cars.length}/${Object.keys(CARS).length}</b><span>Araç</span></div></div>
@@ -1404,7 +1404,7 @@ hub(){
 },
 case(){
   const c=G.c;
-  if(!c){if(G.last&&G.showReport)return vReport();return `<div class="panel" style="padding:30px 22px;text-align:center;margin-top:20px"><h1>Açık vaka yok</h1><p class="dim" style="margin:10px auto 18px;max-width:420px">Sığınaktaki mühürlü mektuplardan birini aç, yola çık. Vaka dosyası, kanıt panosu ve av burada açılacak.</p><button class="pri" data-a="tab" data-v="hub">Mektuplara git</button></div>`}
+  if(!c){if(G.last&&G.showReport)return vReport();return LVIEW()}
   if(c.step==="fight")return vFight();
   if(c.step===1)return vDiag();if(c.step===2)return vLoad();if(c.step===3)return vAppr();
   return vInv();
@@ -1543,7 +1543,7 @@ function startCase(l){
     G.c={L:l,cr:l.cr,t:0,nv:24,victims:l.n,found:[],herr:[],seen:{},ledger:[],pcv:{},load:[],travel:h,step:0};G.c.mood=pickMood();if(l.story){G.c.found=CRM[l.cr].tags.slice();G.c.diag=l.cr;G.c.pg=l.cr;G.c.step=2}
     G.here={c:l.c,k:l.k,city:l.city};if(!G.visited.includes(l.c))G.visited.push(l.c);G.recent=(G.recent||[]).concat(l.cr).slice(-8);
     G.tab="case";G.ctab="saha";SHOWALL=false;G.showReport=false;
-    render();window.scrollTo(0,0);sys(`${h} saatlik yolculuk bitti. Varış: ${l.city}.`);say("banter");
+    render();window.scrollTo(0,0);sys(`${h} saatlik yolculuk bitti. Varış: ${l.city}.`);
   };
   TRAV=true;travelAnim(l,cost,h,()=>{TRAV=false;done()});
 }
@@ -1998,7 +1998,7 @@ yes:["Tamamdır!","Olur, kardeşim."],no:["Peki, sen bilirsin.","Tamam, ısrar e
 unknown:["Anlamadım ama hayırlısı olsun.","Kardeşim telsiz cızırdıyor, bir daha söyle?","Hmm, dedem olsa buna bir atasözü bulurdu.","Bunu bir çay eşliğinde konuşalım.","İçimden bir ses haklısın diyor. Ama hangi konuda, emin değilim."],
 q:[{q:"Sence nazar gerçekten var mı?",o:[["Var","Tabii var! Bak, o yüzden arabaya boncuk astım.",2],["Hurafe","Hurafe deme, sonra başına bir şey gelir. Şaka şaka.",0]]},{q:"Çay mı kahve mi?",o:[["Çay","Kardeşim benim! İşte budur!",3],["Kahve","Türk kahvesi değilse kabul etmiyorum.",0]]},{q:"Bir gün Kapadokya'ya gelir misin?",o:[["Gelirim","Annem sana mantı yapar, yemin ederim.",2],["Bakarız","Bakarız deyip gelmeyenleri bilirim ben…",0]]},{q:"Cinler sence bizi izliyor mu?",o:[["Evet","O zaman selam verelim: Selam cinler! …Cevap vermediler.",1],["Hayır","İnşallah haklısındır.",1]]}]}};
 const KW=[["ask",["bir şey sor","bana sor","soru sor","sor bana"]],["insult",["aptal","salak","beceriksiz","gerizekalı"," mal ","kötüsün","işe yaramaz","sus "]],["gear",["bagaj","cephane","mermi","eksik","silahlar","teçhizat"]],["joke",["şaka","fıkra","güldür","espri","komik","eğlendir"]],["how",["nasılsın","nasıl gidiyor","iyi misin","keyfin","naber","ne haber"]],["hi",["merhaba","selam","hey ","günaydın","iyi akşam","slm"]],["plan",["ne yapalım","plan","ipucu","nereye","düşünüyorsun","fikrin","öneri","ne yapmalı"]],["food",["acıktım","aç mısın","yemek","burger","turta","kahve","çay","yiyelim","kebap","mantı","pizza"]],["car",["araba","araç","süreyim","sürebilir","direksiyon","motor","kuzgun"]],["money",["para","bütçe","dolar","zengin","fakir","cüzdan"]],["fear",["kork","dehşet","ürperdim","tırstım","ödüm"]],["thanks",["teşekkür","sağ ol","sağol","eyvallah","mersi"]],["praise",["harika","süper","iyi iş","aferin","helal","muhteşem","bravo","çok iyisin"]],["sorry",["özür","pardon","kusura bakma","affet"]],["family",["aile","annen","baban","deden","geçmiş","çocukluk","kardeşin"]],["music",["müzik","şarkı","kaset","türkü","rock"]],["tired",["yorgun","uyku","uyu","yoruldum"]],["love",["aşk","sevgili","randevu","flört","evlen"]]];
-const QP=["Nasılsın?","Bir fıkra anlat","Ne düşünüyorsun?","Acıktım","Arabayı ben süreyim mi?","Ailen hakkında anlat","Biraz korkuyorum","İyi iş çıkardın","Bana bir şey sor","Bagajda neyimiz eksik?","Yoruldum","Paramız ne durumda?"];
+const QP=window.GA_L==="en"?["Where should we go next?","What are we dealing with?","What do we know?","How do we kill it?","How much time do we have?","What are we short on in the trunk?","How are you?","Tell me a joke"]:["Sırada ne var?","Neyle uğraşıyoruz?","Elimizde ne var?","Nasıl öldürürüz?","Ne kadar vaktimiz var?","Bagajda neyimiz eksik?","Nasılsın?","Bir fıkra anlat"];
 const pickQP=()=>QP.slice().sort(()=>Math.random()-.5).slice(0,4);
 function fillT(s){return String(s).replace(/\{name\}/g,G.name).replace(/\{car\}/g,car().n).replace(/\{city\}/g,G.c?G.c.L.city:G.here.city).replace(/\{p\}/g,pn())}
 function dl(cat){const a=DLG[G.pid][cat];if(!a||!a.length)return null;G.used=G.used||[];const key=x=>typeof x==="string"?x:x.t;let pool=a.filter(x=>!G.used.includes(key(x)));if(!pool.length)pool=a;const l=pick(pool);G.used.push(key(l));if(G.used.length>40)G.used.shift();const out=follow(l);if(cat==="joke"){const d=DLG[G.pid];G.ctx={l:d.laugh,k:d.meh,y:d.laugh,n:d.meh}}return out}
@@ -2038,12 +2038,109 @@ function respond(t){
   if(hw(W.laugh))return follow(d.laugh);if(hw(W.yes))return follow(d.ack);if(hw(W.no))return follow(d.dis);if(hw(W.more))return follow(d.why);
   return chance(.15)?dl("banter"):echoLine(t);
 }
+
+const LZ=(a,b)=>window.GA_L==="en"?b:a;
+function LBAN(){const n=G.letters.length;if(!n)return "";return `<button class="lban" data-a="tab" data-v="case"><span class="lbi">${SEAL}</span><span class="lbt"><b>${LZ(`${n} mühürlü mektup seni bekliyor`,`${n} sealed letters are waiting`)}</b><small>${LZ("Vakalar sekmesinde · dokun ve oku","In the Cases tab · tap to read")}</small></span><span class="lba">›</span></button>`}
+function LVIEW(){const n=G.letters.length;
+ return `<div class="lvhead"><h1>${LZ("Gelen mektuplar","Incoming letters")}</h1><p>${n?LZ(`${n} mühürlü zarf · dünyanın dört bir yanından. Birini seç, oku ve yola çık.`,`${n} sealed envelopes from around the world. Pick one, read it and hit the road.`):LZ("Masada mektup kalmadı.","No letters left on the desk.")}</p></div>${n?jrnl():`<div class="panel" style="padding:24px 20px;text-align:center"><p class="dim" style="margin-bottom:14px">${LZ("Bir gece dinlenin; yeni mektuplar sabah gelir.","Rest for a night; new letters arrive in the morning.")}</p><button class="pri" data-a="rest">${LZ("Dinlen","Rest")}</button></div>`}`}
+
+const S2N=t=>" "+String(t).toLocaleLowerCase(window.GA_L==="en"?"en":"tr").replace(/[.,!?;:"“”'’()]/g," ").replace(/\s+/g," ")+" ";
+function s2has(n,arr){return arr.some(k=>n.includes(k))}
+function s2cr(n){const toks=n.trim().split(" ");let best=null,bl=0;
+ for(const cr of CR){const full=cr.n.toLocaleLowerCase(window.GA_L==="en"?"en":"tr");
+  if(full.includes(" ")&&n.includes(" "+full)){if(full.length>bl){best=cr;bl=full.length}continue}
+  const stems=[full.split(" ")[0],cr.id].filter(x=>x&&x.length>=3);
+  for(const st of stems)if(toks.some(w=>w.startsWith(st)&&w.length<=st.length+4)&&st.length>bl){best=cr;bl=st.length}}
+ return best}
+const S2V=(c,m,k)=>({cole:c,mara:m,kerem:k})[G.pid]||m;
+function smart2(t){const EN=window.GA_L==="en";const n=S2N(t);const c=G.c;const cr=s2cr(n);
+ const W=EN?{
+  weak:["weak","how do we kill","how to kill","kill it","kill a","kill the","how do we beat","beat it","what kills","get rid of","stop it"],
+  which:["what are we dealing","what is it","which creature","what creature","what could it be","what do you think it is","whats doing this","what's doing this","what are we hunting","who did this"],
+  where:["where are we","where are you","which city","our location","where is this"],
+  clue:["clue","evidence","victim","what do we know","what did we find","what have we got","the board","leads"],
+  plan:["finish this","get this done","where should we","where to","what now","what next","whats next","what's next","what should we do","what do we do","plan","next step","let's go","lets go","when do we hunt","start the hunt","go hunt"],
+  time:["how much time","how many hours","time left","how long do we"],
+  fear:["are you scared","are you afraid","ever been scared","do you get scared"],
+  you:["about yourself","who are you","tell me about you","your story","your past"],
+  gear:["ammo","bullets","weapon","gun","trunk","gear","supplies"],
+  why:["why","how come"],
+  talk:["something on my mind","i have a question","can i ask","we need to talk","bugging me"],
+  locs:{morg:["morgue","coroner","autopsy","bodies"],olay:["crime scene","scene"],tanik:["witness","family","families","police","cops","sheriff"],arsiv:["library","archive","records"],saha:["woods","forest","field","cemetery","nest","outside"],bar:["bar","pub","drink"]},
+  maybe:["could it be","maybe it's","maybe its","is it a","is it an","i think it","i bet it","might be"]
+ }:{
+  weak:["zayıf","nasıl öldür","neyle öldür","ne ile öldür","öldürmek için","öldürebilir","nasıl yen","nasıl yok ed","nasıl durdur","nasıl kurtul","neye dayanamaz","ne işe yarar"],
+  which:["hangi yaratık","ne ile uğraş","neyle uğraş","ne olabilir","bu ne ","yaratık ne","neyin peşinde","ne avlıyoruz","kimin işi","bunu ne yapıyor","bu şey ne","sence ne "],
+  where:["neredeyiz","nerdeyiz","nerede kaldık","hangi şehir","konumumuz","şu an nere","şuan nere","neresi burası"],
+  clue:["kanıt","ipucu","ipuç"," iz ","izler","kurban","ne biliyoruz","ne bulduk","elimizde ne","pano"],
+  plan:["bitirelim","halledelim","işi bitir","nereye","ne yapalım","ne yapmalı","ne yapacağız","sırada ne","sonra ne","plan","başlayalım","hadi gidelim","ne zaman ava","ava çık","ava gid","ilk ne"],
+  time:["kaç saat","ne kadar zaman","ne kadar süre","süremiz","vaktimiz","zamanımız"],
+  fear:["korktun mu","korkuyor musun","korkar mısın","hiç kork"],
+  you:["kendinden bahset","kimsin","seni tanı","hikayeni anlat","hikâyeni anlat","geçmişini anlat"],
+  gear:["mermi","cephane","silah","bagaj","teçhizat","malzeme"],
+  why:["neden","niye","niçin"],
+  talk:["takıldı","bir şey soracağım","sorum var","sorabilir miyim","konuşmamız lazım","aklımda bir şey"],
+  locs:{morg:["morg","adli tıp","otopsi","cesetlere bak"],olay:["olay yeri","olay yerine"],tanik:["tanık","aile","polis","şerif","komşu"],arsiv:["kütüphane","arşiv","kayıtlar"],saha:["orman","saha","mezarlık","yuva","dışarı"],bar:["bar","meyhane","içki"]},
+  maybe:["olabilir mi","olabilir"," mi acaba","mı acaba","bence","galiba","diye düşünüyorum","mı sence","mi sence"]
+ };
+ const g=c?partnerGuess():null,gc=g?CRM[g]:null,nf=c?c.found.length:0;
+ const fit=x=>c?x.tags.filter(q=>c.found.includes(q)).length:0;
+ const cityLn=()=>EN?`We're in ${G.here.city}.`:`Şu an ${G.here.city}'deyiz.`;
+ const left=()=>c?Math.max(0,96-c.t):0;
+ const nextLoc=()=>{if(!c)return "";if(!c.ploc)c.ploc=partnerLoc();const L=LOCS[c.ploc];const why=(c.pwhy||"").replace(new RegExp("^\\s*"+L.n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\.?\\s*"),"");return L?(EN?`I'd hit ${L.n} next.`:`Bence sıradaki durak: ${L.n}.`)+(why?" "+why:""):""};
+ const noCase=()=>EN?`No active case. ${G.letters.length} letters are waiting in the Cases tab; pick one and we'll roll.`:`Aktif vakamız yok. Vakalar sekmesinde ${G.letters.length} mektup bekliyor; birini seç, yola çıkalım.`;
+ const words=n.trim().split(" ").length;
+ /* 0) yer önerisi */
+ if(c){for(const [lid,ks] of Object.entries(W.locs)){if(LOCS[lid]&&s2has(n,ks)&&!s2has(n,W.where)){const L=LOCS[lid];const rec=c.ploc===lid;return EN?(rec?`Exactly what I was thinking. ${L.n}: ${L.d}`:`${L.n}? Good call. ${L.d} Pick it on the investigation screen and I'm right behind you.`):(rec?`Ben de tam onu düşünüyordum. ${L.n}: ${L.d}`:`${L.n} mı? Mantıklı. ${L.d} Soruşturma ekranından seç, ben arkandayım.`)}}}
+ if(s2has(n,W.gear)&&!s2has(n,W.weak))return gearLine();
+ if(s2has(n,W.talk))return EN?S2V("Shoot, partner. What's on your mind?","Go ahead, I'm listening. What is it?","Söyle kardeşim, dinliyorum."):S2V("Dökül bakalım ortak. Ne takıldı?","Söyle, dinliyorum. Nedir?","Söyle kardeşim, dinliyorum. Ne takıldı aklına?");
+ if(s2has(n,W.why)&&words<=6){if(c){if(gc)return EN?`Because of the clues: ${c.found.slice(-3).map(q=>tagTxt(q)).join("; ")}. That points to a ${gc.n}.`:`İzler yüzünden: ${c.found.slice(-3).map(q=>tagTxt(q)).join("; ")}. Bunlar ${gc.n} gösteriyor.`;if(c.pwhy)return nextLoc()}
+  return EN?"Gut feeling, mostly. And experience.":"Biraz içgüdü, biraz tecrübe."}
+ /* 1) zayıf nokta */
+ if(s2has(n,W.weak)){const x=cr||gc;
+  if(x)return (cr?"":(EN?`If it really is a ${x.n}: `:`Eğer gerçekten ${x.n} ise: `))+(EN?`${x.n}. ${x.kill}`:`${x.n} için: ${x.kill}`);
+  if(c)return EN?(nf?`First we need to know what it is. We have ${nf} clue${nf===1?"":"s"}; let's find more.`:`First we need to know what it is, and we have no clues yet. ${nextLoc()}`):(nf?`Önce ne olduğunu bilmemiz lazım. Elimizde ${nf} ipucu var; biraz daha iz toplayalım.`:`Önce ne olduğunu bilmemiz lazım; henüz hiç ipucumuz yok. ${nextLoc()}`);
+  return EN?"Which creature? Name it and I'll tell you how to put it down. Every weakness is in the Journal too.":"Hangi yaratık? Adını söyle, nasıl öldürüleceğini anlatayım. Hepsinin zayıf noktası günlükte de yazıyor."}
+ /* 2) "X olabilir mi" */
+ if(cr&&(s2has(n,W.maybe)||n.includes("?")||!c)){
+  if(!c)return (EN?`${cr.n}: `:`${cr.n}: `)+cr.lore+(EN?` Weakness: ${cr.kill}`:` Zayıf noktası: ${cr.kill.toLocaleLowerCase("tr")}`);
+  const f=fit(cr);
+  if(g===cr.id)return EN?`I think so too. ${f} of our clues fit a ${cr.n}.`:`Ben de öyle düşünüyorum. Bulduğumuz izlerden ${f} tanesi ${cr.n} ile uyuşuyor.`;
+  if(f>0)return EN?`Possible. ${f} clue${f===1?"":"s"} fit a ${cr.n}${gc?`, but ${gc.n} fits better so far`:""}.`:`Olabilir. ${f} ipucu ${cr.n} ile uyuşuyor${gc?`, ama şimdilik ${gc.n} daha iyi oturuyor`:""}.`;
+  if(!nf)return EN?`Can't say yet; we have no clues. I'll keep ${cr.n} in mind. ${nextLoc()}`:`Henüz bir şey diyemem; elimizde hiç ipucu yok. ${cr.n} ihtimalini aklımda tutarım. ${nextLoc()}`;
+  return EN?`I doubt it. None of our ${nf} clues fit a ${cr.n}.`:`Sanmıyorum. Elimizdeki ${nf} ipucunun hiçbiri ${cr.n} ile uyuşmuyor.`}
+ /* 3) hangi yaratık */
+ if(s2has(n,W.which)){
+  if(!c)return noCase();
+  if(gc)return EN?`My bet is a ${gc.n}. ${fit(gc)} clues fit. Weakness: ${gc.kill}`:`Bence ${gc.n}. ${fit(gc)} ipucu uyuşuyor. Zayıf noktası: ${gc.kill.toLocaleLowerCase("tr")}`;
+  return EN?(nf?`Too early to tell. We only have ${nf} clue${nf===1?"":"s"}. ${nextLoc()}`:`Too early to tell; no clues yet. ${nextLoc()}`):(nf?`Söylemek için erken; elimizde ${nf} ipucu var. ${nextLoc()}`:`Söylemek için erken; henüz hiç ipucumuz yok. ${nextLoc()}`)}
+ /* 4) konum */
+ if(s2has(n,W.where))return cityLn()+(c?(EN?` Working the ${placeName(c.L)} case; ${left()} hours left.`:` ${placeName(c.L)} vakası üzerindeyiz; ${left()} saatimiz kaldı.`):"");
+ /* 5) ipuçları */
+ if(s2has(n,W.clue)){if(!c)return noCase();
+  const fl=c.found.slice(-3).map(q=>tagTxt(q));
+  return (EN?`${c.L.n} dead in ${placeName(c.L)}. `:`${placeName(c.L)}: ${c.L.n} ölü. `)+(fl.length?(EN?`What we have: ${fl.join("; ")}.`:`Elimizdekiler: ${fl.join("; ")}.`):(EN?"No clues yet. ":"Henüz ipucu yok. ")+(fl.length?"":nextLoc()))}
+ /* 6) zaman */
+ if(s2has(n,W.time)){if(!c)return noCase();return EN?`${left()} hours before it strikes again.`:`Yeniden saldırmadan önce ${left()} saatimiz var.`}
+ /* 7) plan */
+ if(s2has(n,W.plan)){if(!c)return noCase();
+  if(gc&&nf>=3)return EN?`I think we have enough. It's a ${gc.n}; let's name it and gear up. Tap "Diagnose" in the case file.`:`Bence yeterince iz var. ${gc.n} gibi duruyor; teşhis koyup hazırlanalım. Vaka dosyasında "Teşhis koy"a bas.`;
+  return nextLoc()+(EN?` ${left()} hours left.`:` ${left()} saatimiz kaldı.`)}
+ /* 8) korku / kendisi */
+ if(s2has(n,W.fear))return EN?S2V("Scared? Every single time. I just shoot faster when I am.","Of course. Fear keeps you careful. Careless hunters don't last.","Every night, brother. Grandpa said a hunter who isn't afraid is already half dead."):S2V("Korkmak mı? Her seferinde. Korkunca sadece daha hızlı ateş ediyorum.","Elbette. Korku dikkatli tutar; dikkatsiz avcı uzun yaşamaz.","Her gece kardeşim. Dedem derdi ki korkmayan avcı yarı yarıya ölüdür.");
+ if(s2has(n,W.you))return EN?S2V("Ex-Marine, classic rock, burgers and old cars. Hunting things is just the family business I picked.","Former archivist. I read about monsters long before I met one. Now I take notes with a shotgun nearby.","I'm from Cappadocia. My grandpa was a hunter, his father too. I carry his evil-eye bead everywhere."):S2V("Eski deniz piyadesi; klasik rock, burger ve eski arabalar. Avcılık da benim seçtiğim aile işi.","Eski bir arşiv uzmanıyım. Canavarları biriyle tanışmadan çok önce okudum. Şimdi notlarımı yanımda bir pompalıyla alıyorum.","Kapadokyalıyım. Dedem avcıydı, onun babası da. Dedemin nazar boncuğunu hep taşırım.");
+ return null}
+const FILL=[");if(!r)r=pick({c:[", "Anladım kardeşim.", "Anladım ortak. Devam et, dinliyorum.", "Anlıyorum.", "Anlıyorum. Biraz daha anlatır mısın?", "Bilmem abi. Sen ne dersin?", "Bilmiyorum, ama öğrenmenin bir yolunu buluruz.", "Buna cevabım yok. Ama bir silahım var, bu da bir şeydir.", "Bunu bilmiyorum. Günlükte de yazmıyor.", "Doğru söze ne denir.", "Duydum. Ve evet, hâlâ açım.", "Emin değilim. Sen ne düşünüyorsun?", "Haklısın, bunu düşünmek lazım.", "Hmm, buna dedem bile cevap veremezdi.", "Hmm, mantıklı. Bunu aklımda tutarım.", "Hmm. Bunu düşüneyim.", "Hı hı, dinliyorum abi.", "Not ettim.", "Pekâlâ. Sen konuş, ben silahları parlatayım.", "Seni dinliyorum.", "Valla bilmiyorum kardeşim, Allah bilir.", "Zor soru ortak. Bir burger yerken düşünürüm.", "İlginç. Bunu düşüneceğim.", "İyi bir soru. Kesin bir cevabım yok, ama araştırabilirim."];
+function isFiller(r){if(!r)return true;const x=String(r).trim();return FILL.includes(x)||/^“[^”]{1,80}”/.test(x)}
+function hintLine(){const EN=window.GA_L==="en";
+ if(G.c)return EN?S2V("Didn't catch that, partner. Ask me about the clues, what we're hunting, its weakness or where to go next.","I'm not sure I follow. You can ask about the clues, the creature, its weakness or our next stop.","Didn't quite get that, brother. Ask me about the clues, the creature, its weakness or where to go."):S2V("Tam çakamadım ortak. Bana ipuçlarını, neyi avladığımızı, zayıf noktasını ya da nereye gideceğimizi sor.","Tam anlayamadım. İpuçlarını, yaratığı, zayıf noktasını ya da sıradaki durağı sorabilirsin.","Tam anlayamadım kardeşim. İpuçlarını, yaratığı, zayıf noktasını ya da nereye gideceğimizi sor.");
+ return EN?"Not sure what you mean. Ask me about a creature, the letters, money or our gear.":S2V("Tam çakamadım ortak. Bir yaratığı, mektupları, parayı ya da bagajı sorabilirsin.","Tam anlayamadım. Bir yaratığı, mektupları, paramızı ya da teçhizatı sorabilirsin.","Tam anlayamadım kardeşim. Bir yaratığı, mektupları, parayı ya da bagajı sor.")}
 function sendText(t){
   t=String(t||"").trim().slice(0,300);if(!t)return;if(AI_BUSY){addMsg("y",t.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])));QUEUED=t;render();return}if(G.typing)return;
   addMsg("y",t.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])));G.qp=pickQP();
   if(AION()){G.pq=null;G.ctx=null;aiSend(t);return}
   G.typing=true;render();
-  setTimeout(()=>{if(!G)return;G.typing=false;let r=null;try{r=brain(t)}catch(e){r=null}if(!r)r=respond(t);addMsg("p",r||dl("unknown"));if(G.tab!=="chat")render()},650+Math.min(1300,t.length*22));
+  setTimeout(()=>{if(!G)return;G.typing=false;let r=null;try{r=smart2(t)}catch(e){r=null}if(!r){try{r=brain(t)}catch(e){r=null}if(!r)r=respond(t);if(isFiller(r))r=hintLine()}addMsg("p",r||dl("unknown"));if(G.tab!=="chat")render()},650+Math.min(1300,t.length*22));
 }
 
 
@@ -2362,7 +2459,7 @@ function cardPlay(v){
   setTimeout(()=>{clearInterval(iv);BUSY=false;if(G&&G.c&&G.c.f&&G.c.step==="fight")play(+v,roll)},matchMedia("(prefers-reduced-motion: reduce)").matches?120:650);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
-document.addEventListener("submit",e=>{if(e.target.id==="cf"){e.preventDefault();G.cf=true;sendText($("#ci").value)}});
+document.addEventListener("submit",e=>{if(e.target.id==="cf"){e.preventDefault();G.cf=true;sendText($("#ci").value)}});Object.assign(A,{sltrOpen:v=>{const e=document.getElementById("sltr");if(e)e.remove();premiumModal(v)},sltrNo:()=>{const e=document.getElementById("sltr");if(e){e.classList.remove("on");e.classList.add("off");setTimeout(()=>e.remove(),450)}}});
 document.addEventListener("input",e=>{if(e.target.id!=="bsearch")return;const q=e.target.value.toLocaleLowerCase("tr").trim();document.querySelectorAll("#blist .bt").forEach(el=>{el.style.display=!q||el.dataset.s.includes(q)?"":"none"})});
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"&&!EVT&&!DEC)closeModal()});
 addEventListener("resize",()=>{if(G)document.documentElement.style.setProperty("--hud",$("#hud").offsetHeight+"px")});
@@ -2812,7 +2909,7 @@ function brain(t){
 BI.splice(BI.length-2,0,["accept",/\b(alismaliyiz|alisiriz|alistim|alismak lazim|kabul etmeliyiz|boyle gelmis|hayat bu|olan oldu|kafaya takma)\b/,2],["wow",/\b(ilginc|tuhaf|garip|enteresan|inanilmaz|vay canina|akil almaz|cok acayip)\b/,2]);
 Object.assign(BRL,{accept:{c:["Haklısın. Bu hayatta tuhaflık normal, normal olan tuhaf.","Alışıyoruz ortak. Geçen hafta bir hayaletle kahve içtim sayılır.","Evet. Bir gün bir melek, ertesi gün bir vampir. Rutinimiz bu."],m:["Haklısın. Kabullenmek, anlamanın ilk adımı.","Katılıyorum. Bu işte esneklik hayatta tutar.","Doğru. Şaşırmak lüksümüz yok artık."],k:["Haklısın kardeşim, ne gelirse Allah'tan.","Alışırız abi, insan her şeye alışır.","Doğru söylüyorsun, kader böyleymiş."]},wow:{c:["Tuhaf mı? Bu hâlâ sıradan bir salı bizim için.","Kesinlikle. Ve tuhaf şeyler genelde kurşun ister.","Aynen! Bu işin en sevdiğim yanı bu."],m:["Gerçekten ilginç. Günlüğe ayrıntılı not alıyorum.","Katılıyorum, kayıtlarda böyle bir şey görmedim.","Tuhaf olan genelde önemlidir."],k:["Vallahi acayip kardeşim, tüylerim diken diken.","Hayret bir şey abi.","Bu dünyada neler var neler."]}});
 
-Object.assign(BRL,{creature:{c:["Şu an peşinde olduğumuz bir şey yok ortak. Bir mektup açalım, sonra konuşuruz.","Canavar mı? Hepsi aynı: dişli, kötü kokulu, ve sonunda ölü."],m:["Aktif bir vakamız yok. Ama günlükte yüzlerce tür kayıtlı; merak ettiğini sor.","Önce bir vaka seçelim; yaratığı izler söyler."],k:["Şimdilik peşimizde bir şey yok kardeşim, şükür.","Hangisini soruyorsun abi? Günlükte hepsi yazıyor."]},
+Object.assign(BRL,{creature:{c:["Şu an peşinde olduğumuz bir şey yok ortak. Bir mektup açalım, sonra konuşuruz.","Canavar mı? Hepsi aynı: dişli, kötü kokulu, ve sonunda ölü."],m:["Aktif bir vakamız yok. Ama günlükte 25 tür kayıtlı; merak ettiğini sor.","Önce bir vaka seçelim; yaratığı izler söyler."],k:["Şimdilik peşimizde bir şey yok kardeşim, şükür.","Hangisini soruyorsun abi? Günlükte hepsi yazıyor."]},
  casechat:{c:["Yeni bir iş için hazırım ortak."],m:["Bir sonraki vakayı birlikte seçelim."],k:["Hayırlı bir iş bulalım kardeşim."]},plan:{c:["Plan basit: mektubu aç, git, vur."],m:["Önce mektuplara bakalım, sonra rotayı çizeriz."],k:["Önce bir mektup seçelim abi, gerisi gelir."]},
  clues:{c:["Henüz iz yok ortak."],m:["İpucu için önce bir vaka lazım."],k:["Daha iz yok kardeşim."]},weapon:{c:["Bagajda ne varsa onu kullanırız. Ama bir pompalı daha fena olmazdı."],m:["Silah seçimi vakaya göre yapılmalı."],k:["Silah da önemli ama dua daha önemli kardeşim."]}});
 
@@ -3007,10 +3104,19 @@ try{closeModal()}catch(e){}SND&&SND.chime&&SND.chime();
 modal(`<div class="grab"></div><div class="prem pdone"><span class="pbadge">PREMIUM</span><h2>${PZ("Hikâye açıldı!","Story unlocked!")}</h2><p>${id==="all"?PZ("Dört hikâyenin hepsi artık senin. Reklamlar da kalktı.","All four stories are yours now. Ads are gone too."):PZ(`"${STORIES[id].n}" artık senin. Reklamlar da kalktı.`,`"${STORIES[id].n}" is yours now. Ads are gone too.`)}</p><button class="pri pbig" data-a="stOpen" data-v="${id==="all"?"olum":id}">${PZ("Hemen başla","Start now")}</button></div><button class="ghost" data-a="close">${PZ("Sonra","Later")}</button>`);try{render()}catch(e){}};
 function PHERO(){if(ownAll())return "";const w=prWas();return `<button class="phero" data-a="pall"><span class="phart">${PIDS.map((k,i)=>`<span class="phk" style="animation-delay:${i*4-16}s">${KEYART(k)}</span>`).join("")}</span><span class="pfrm"></span><span class="phglow"></span><span class="phtxt"><span class="pbadge pnew">${PZ("PREMIUM · YENİ","PREMIUM · NEW")}</span><b>${PZ("4 sinematik hikâye seni bekliyor","4 cinematic stories await")}</b><em>${PZ("Ölüm Meleği peşinde, kavşakta bir iblis, kayıp bir ortak ve kırılan mühürler. Sonu senin kararların belirler.","Death is hunting you, a demon waits at the crossroads, a partner goes missing and the seals are breaking. Your choices decide the ending.")}</em><span class="pperks"><i>${PZ(`${chTotal()} bölüm`,`${chTotal()} chapters`)}</i><i>${PZ("Özel boss savaşları","Exclusive bosses")}</i><i>${PZ("Farklı sonlar","Multiple endings")}</i><i>${PZ("Reklamsız oyun","No ads")}</i></span><span class="pcta"><span>${PZ("Tüm Hikâyeler","All Stories")} · <b>${prPrice("all")}</b></span>${w.off?`<s>${w.was}</s><u>-%${w.off}</u>`:""}</span></span></button>`}
 const PPK="geceavcilari_promo";const ppGet=()=>{try{return JSON.parse(localStorage.getItem(PPK)||"{}")}catch(e){return {}}};const ppSet=o=>{try{localStorage.setItem(PPK,JSON.stringify(o))}catch(e){}};
-function premAfterCase(){if(!CFG.premium||ownAll())return;const p=ppGet();p.n=(p.n||0)+1;if(p.n>=4){p.n=0;p.due=true}ppSet(p)}
+function premAfterCase(){if(!CFG.premium||ownAll())return;const p=ppGet();p.n=(p.n||0)+1;if(p.n>=3){p.n=0;p.due=true}ppSet(p)}
+
+const SLT={olum:["Avcılar teker teker ölüyor. Hepsi aynı gece, aynı saatte. Listede sizin adınız da var.","Hunters are dying one by one. Same night, same hour. Your names are on the list."],
+anlasma:["Kavşakta bir iblisle anlaşma yapan adamın 365. günü yaklaşıyor. Cehennem köpekleri şimdiden uluyor.","A man who made a deal at the crossroads is nearing day 365. The hellhounds are already howling."],
+kayip:["Kayıp ortağınızın izini buldum. Ama gördüğüm şey… artık eskisi gibi değil.","I found your missing partner's trail. But what I saw… isn't who they used to be."],
+muhur:["Mühürler tek tek kırılıyor. Yedincisi kırılırsa geri dönüş yok.","The seals are breaking one by one. If the seventh breaks, there's no way back."]};
+function storyLetter(){const ids=PIDS.filter(k=>k!=="all"&&STORIES[k]&&!PREM.has(k));if(!ids.length)return;const p=ppGet();p.si=((p.si||0)+1)%ids.length;ppSet(p);const id=ids[p.si],st=STORIES[id];
+ document.getElementById("sltr")?.remove();const d=document.createElement("div");d.id="sltr";
+ d.innerHTML=`<div class="slbg" data-a="sltrNo"></div><div class="slcard"><span class="slstamp">${LZ("ACİL · GİZLİ","URGENT · SECRET")}</span><span class="slseal">${SEAL}</span><p class="slto">${LZ("Avcılara,","To the hunters,")}</p><p class="slbig">${LZ("Bu sefer çok ciddi bir durum var. Bunu halledebilir misiniz?","This time it's serious. Can you handle this?")}</p><p class="sltx">${LZ(SLT[id][0],SLT[id][1])}</p><p class="slfrom">— ${LZ("Hurdacı Walt","Junkyard Walt")}</p><button class="slstory" data-a="sltrOpen" data-v="${id}"><span class="slart">${KEYART(id)}</span><span class="slinfo"><span class="pbadge">PREMIUM</span><b>${st.n}</b><small>${st.ch.length} ${LZ("bölüm · özel boss · farklı sonlar","chapters · exclusive boss · multiple endings")}</small></span></button><button class="pri slgo" data-a="sltrOpen" data-v="${id}">${LZ("Davayı incele","Look into it")}</button><button class="ghost slno" data-a="sltrNo">${LZ("Şimdi değil","Not now")}</button></div>`;
+ document.body.appendChild(d);try{SND&&SND.init&&SND.init()}catch(e){}requestAnimationFrame(()=>d.classList.add("on"))}
 function premPromoCheck(){if(!CFG.premium||!G||G.tab!=="hub"||ownAll()||G.story)return;if(!$("#modal").hidden)return;if(((G.solved||0)+(G.failed||0))<1)return;
-const p=ppGet(),now=Date.now();let show=false;if(!p.first){p.first=now;show=true}else if(p.due&&now-(p.last||0)>18*3600e3){p.due=false;show=true}
-if(!show)return;p.last=now;ppSet(p);setTimeout(()=>{if(G&&G.tab==="hub"&&$("#modal").hidden)premiumAll(true)},900)}
+const p=ppGet(),now=Date.now();let show=false;if(!p.first){p.first=now;show=true}else if(p.due&&now-(p.last||0)>12*3600e3){p.due=false;show=true}
+if(!show)return;p.last=now;ppSet(p);setTimeout(()=>{if(G&&G.tab==="hub"&&$("#modal").hidden)storyLetter()},900)}
 const PROMO={};
 /* hikâye boss'ları: mevcut yaratıklardan türetilir */
 function regBoss(id,base,o){if(CRM[id])return;CRM[id]=Object.assign({},CRM[base],{id},o);ARCH[id]=o.arch||ARCH[base];OBJ[id]=o.obj||OBJ[base];if(o.pal)PAL[id]=o.pal}
@@ -3161,9 +3267,9 @@ const STORIES={
 /* ---- MOTOR ---- */
 function storyHub(){initBosses();const sp=G.sprog||{};const all=ownAll(),w=prWas();
 const hero=PHERO();
-return `<div class="psec">${SH(PZ("Hikâye modları","Story modes"),all?PZ("Hepsi açık","All unlocked"):"Premium")}${hero}<div class="sgrid sscroll">${Object.entries(STORIES).map(([id,st])=>{const own=PREM.has(id),pr=sp[id]||{},act=G.story&&G.story.id===id,done=pr.ends&&pr.ends.length;return `<button class="scard ${own?"":"lock"}" style="--sc:${st.col}" data-a="${own?"stOpen":"premium"}" data-v="${id}"><span class="sart2">${SBG(st.bg)}</span><span class="sbadge">${own?(act?PZ("Devam ediyor","In progress"):done?PZ("Tamamlandı","Completed"):PZ("Açık","Unlocked")):"PREMIUM"}</span>${own?"":`<span class="slock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>`}<span class="sinfo"><b>${st.n}</b><em>${st.sub}</em><small>${st.ch.length} ${PZ("bölüm","chapters")} · ${act?PZ(`Bölüm ${G.story.ch+1}`,`Chapter ${G.story.ch+1}`):done?PZ(`${pr.ends.length} son keşfedildi`,`${pr.ends.length} endings found`):PZ("Kararlarınla değişen sonlar","Endings shaped by your choices")}</small>${own?"":`<span class="sprice">${PZ("Keşfet","Preview")} · ${prPrice(id)}</span>`}</span></button>`}).join("")}</div></div>`}
-function premiumModal(id){const st=STORIES[id];if(PREM.has(id)){stOpen(id);return}const w=prWas();modal(`<div class="grab"></div><div class="prem" data-pv="${id}"><span class="pbadge">PREMIUM</span><div class="pbn">${SBG(st.bg)}</div><h2>${st.n}</h2><p class="psub">${st.sub}</p><p>${st.desc}</p><ul><li>${PZ(`${st.ch.length} bölümlük sinematik hikâye`,`${st.ch.length}-chapter cinematic story`)}</li><li>${PZ("Ara sahneler, diyaloglar ve hikâyeye özel karakterler","Cutscenes, dialogue and story-exclusive characters")}</li><li>${PZ("Kararlarına göre değişen farklı sonlar","Multiple endings based on your choices")}</li><li>${PZ("Hikâyeye özel boss savaşı","Story-exclusive boss fight")}</li><li><b>${PZ("Reklamsız oyun:","No ads:")}</b> ${PZ("herhangi bir hikâyeyi alınca bütün reklamlar kalkar","buying any story removes all ads")}</li></ul><button class="pri pbig" data-a="pbuy" data-v="${id}">${PZ("Bu hikâyeyi aç","Unlock this story")} · ${prPrice(id)}</button><button class="pdeal" data-a="pbuy" data-v="all"><span><b>${PZ("Tüm Hikâyeler","All Stories")}</b> · ${prPrice("all")}${w.off?` <u>-%${w.off}</u>`:""}</span><small>${PZ("4 hikâyenin hepsi, tek seferlik ödeme","All 4 stories, one-time payment")}</small></button><p class="pnote" id="pmsg"></p><button class="plink" data-a="prestore">${PZ("Satın alımları geri yükle","Restore purchases")}</button></div><button class="ghost" data-a="close">${PZ("Kapat","Close")}</button>`)}
-function premiumAll(auto){if(ownAll())return;initBosses();const w=prWas();modal(`<div class="grab"></div><div class="prem pall" data-pv="all"><span class="pbadge pnew">${auto?PZ("YENİ GÜNCELLEME","NEW UPDATE"):"PREMIUM"}</span><h2>${PZ("Avın asıl hikâyesi başlıyor","The real hunt begins")}</h2><p>${PZ("Dört sinematik hikâye: ara sahneler, sana özel kararlar, farklı sonlar ve hikâyeye özel boss savaşları.","Four cinematic stories with cutscenes, choices that matter, multiple endings and exclusive boss fights.")}</p><div class="pgrid">${PIDS.map(id=>{const st=STORIES[id],own=PREM.has(id);return `<button class="pmini ${own?"own":""}" style="--sc:${st.col}" data-a="${own?"stOpen":"premium"}" data-v="${id}"><span class="sart2">${SBG(st.bg)}</span><span class="pmt"><b>${st.n}</b><small>${own?PZ("Açık","Unlocked"):prPrice(id)}</small></span></button>`}).join("")}</div><ul class="pticks"><li>${PZ(`${chTotal()} bölüm sinematik hikâye`,`${chTotal()} chapters of cinematic story`)}</li><li>${PZ("Bütün reklamlar kalkar","All ads removed")}</li><li>${PZ("Tek seferlik ödeme, abonelik yok","One-time payment, no subscription")}</li></ul><button class="pri pbig pshine" data-a="pbuy" data-v="all"><span>${PZ("Tüm Hikâyeleri Aç","Unlock All Stories")} · ${prPrice("all")}</span>${w.off?`<small><s>${w.was}</s> -%${w.off}</small>`:""}</button><p class="pnote" id="pmsg"></p><button class="plink" data-a="prestore">${PZ("Satın alımları geri yükle","Restore purchases")}</button></div><button class="ghost" data-a="close">${PZ("Belki sonra","Maybe later")}</button>`)}
+return `<div class="psec">${SH(PZ("Hikâye modları","Story modes"),all?PZ("Hepsi açık","All unlocked"):"Premium")}${hero}<div class="sgrid sscroll">${Object.entries(STORIES).map(([id,st])=>{const own=PREM.has(id),pr=sp[id]||{},act=G.story&&G.story.id===id,done=pr.ends&&pr.ends.length;return `<button class="scard ${own?"":"lock"}" style="--sc:${st.col}" data-a="${own?"stOpen":"premium"}" data-v="${id}"><span class="sart2">${KEYART(id)}</span><span class="sbadge">${own?(act?PZ("Devam ediyor","In progress"):done?PZ("Tamamlandı","Completed"):PZ("Açık","Unlocked")):"PREMIUM"}</span>${own?"":`<span class="slock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>`}<span class="sinfo"><b>${st.n}</b><em>${st.sub}</em><small>${st.ch.length} ${PZ("bölüm","chapters")} · ${act?PZ(`Bölüm ${G.story.ch+1}`,`Chapter ${G.story.ch+1}`):done?PZ(`${pr.ends.length} son keşfedildi`,`${pr.ends.length} endings found`):PZ("Kararlarınla değişen sonlar","Endings shaped by your choices")}</small>${own?"":`<span class="sprice">${PZ("Keşfet","Preview")} · ${prPrice(id)}</span>`}</span></button>`}).join("")}</div></div>`}
+function premiumModal(id){const st=STORIES[id];if(PREM.has(id)){stOpen(id);return}const w=prWas();modal(`<div class="grab"></div><div class="prem" data-pv="${id}"><span class="pbadge">PREMIUM</span><div class="pbn">${KEYART(id)}</div><h2>${st.n}</h2><p class="psub">${st.sub}</p><p>${st.desc}</p><ul><li>${PZ(`${st.ch.length} bölümlük sinematik hikâye`,`${st.ch.length}-chapter cinematic story`)}</li><li>${PZ("Ara sahneler, diyaloglar ve hikâyeye özel karakterler","Cutscenes, dialogue and story-exclusive characters")}</li><li>${PZ("Kararlarına göre değişen farklı sonlar","Multiple endings based on your choices")}</li><li>${PZ("Hikâyeye özel boss savaşı","Story-exclusive boss fight")}</li><li><b>${PZ("Reklamsız oyun:","No ads:")}</b> ${PZ("herhangi bir hikâyeyi alınca bütün reklamlar kalkar","buying any story removes all ads")}</li></ul><button class="pri pbig" data-a="pbuy" data-v="${id}">${PZ("Bu hikâyeyi aç","Unlock this story")} · ${prPrice(id)}</button><button class="pdeal" data-a="pbuy" data-v="all"><span><b>${PZ("Tüm Hikâyeler","All Stories")}</b> · ${prPrice("all")}${w.off?` <u>-%${w.off}</u>`:""}</span><small>${PZ("4 hikâyenin hepsi, tek seferlik ödeme","All 4 stories, one-time payment")}</small></button><p class="pnote" id="pmsg"></p><button class="plink" data-a="prestore">${PZ("Satın alımları geri yükle","Restore purchases")}</button></div><button class="ghost" data-a="close">${PZ("Kapat","Close")}</button>`)}
+function premiumAll(auto){if(ownAll())return;initBosses();const w=prWas();modal(`<div class="grab"></div><div class="prem pall" data-pv="all"><span class="pbadge pnew">${auto?PZ("YENİ GÜNCELLEME","NEW UPDATE"):"PREMIUM"}</span><h2>${PZ("Avın asıl hikâyesi başlıyor","The real hunt begins")}</h2><p>${PZ("Dört sinematik hikâye: ara sahneler, sana özel kararlar, farklı sonlar ve hikâyeye özel boss savaşları.","Four cinematic stories with cutscenes, choices that matter, multiple endings and exclusive boss fights.")}</p><div class="pgrid">${PIDS.map(id=>{const st=STORIES[id],own=PREM.has(id);return `<button class="pmini ${own?"own":""}" style="--sc:${st.col}" data-a="${own?"stOpen":"premium"}" data-v="${id}"><span class="sart2">${KEYART(id)}</span><span class="pmt"><b>${st.n}</b><small>${own?PZ("Açık","Unlocked"):prPrice(id)}</small></span></button>`}).join("")}</div><ul class="pticks"><li>${PZ(`${chTotal()} bölüm sinematik hikâye`,`${chTotal()} chapters of cinematic story`)}</li><li>${PZ("Bütün reklamlar kalkar","All ads removed")}</li><li>${PZ("Tek seferlik ödeme, abonelik yok","One-time payment, no subscription")}</li></ul><button class="pri pbig pshine" data-a="pbuy" data-v="all"><span>${PZ("Tüm Hikâyeleri Aç","Unlock All Stories")} · ${prPrice("all")}</span>${w.off?`<small><s>${w.was}</s> -%${w.off}</small>`:""}</button><p class="pnote" id="pmsg"></p><button class="plink" data-a="prestore">${PZ("Satın alımları geri yükle","Restore purchases")}</button></div><button class="ghost" data-a="close">${PZ("Belki sonra","Maybe later")}</button>`)}
 function stOpen(id){initBosses();const st=STORIES[id];if(G.story&&G.story.id!==id){showEvt({t:"Başka bir hikâye sürüyor",d:`Şu an "${STORIES[G.story.id].n}" hikâyesindesin. Yeni hikâyeye başlarsan o hikâyedeki ilerlemen sıfırlanır.`,o:[["Yeni hikâyeye başla",()=>{G.story=null;stOpen(id)}],["Vazgeç",()=>{}]]});return}
  if(G.c&&!(G.c.L&&G.c.L.story)){toast("Önce aktif vakayı bitir.");return}
  if(!G.story)G.story={id,ch:0,i:0,phase:"pre",v:{},cnt:st.cnt.v,res:null,rep:null};
@@ -3670,7 +3776,7 @@ function render(){
   save();
   if(G.flags.arrest&&!EVT&&!DEC&&$("#modal").hidden)arrestEvt();
 }
-function go(tab){if(document.body.classList.contains("fighting"))return;G.tab=tab;if(tab==="chat"){G.unread=0;$("#bubble").classList.remove("on");if(!G.pq&&chance(.3))setTimeout(()=>{if(G&&G.tab==="chat"&&!G.pq&&!G.typing)addMsg("p",ask())},1300)}else if(chance(.12)&&!(G.c&&G.c.f))setTimeout(()=>{if(G&&!document.body.classList.contains("fighting"))addMsg("p",ctxLine())},1500);render();window.scrollTo(0,0)}
+function go(tab){if(document.body.classList.contains("fighting"))return;G.tab=tab;if(tab==="chat"){G.unread=0;$("#bubble").classList.remove("on");};render();window.scrollTo(0,0)}
 
 function strings(){const b=$(".board");if(!b)return;const ns=[...b.querySelectorAll(".note")];if(ns.length<2)return;const br=b.getBoundingClientRect();const pts=ns.map(n=>{const r=n.getBoundingClientRect();return [r.left-br.left+r.width/2,r.top-br.top+1]});let d="";for(let i=1;i<pts.length;i++){const [x1,y1]=pts[i-1],[x2,y2]=pts[i];d+=`M${x1.toFixed(0)} ${y1.toFixed(0)}Q${((x1+x2)/2).toFixed(0)} ${(Math.max(y1,y2)+28).toFixed(0)} ${x2.toFixed(0)} ${y2.toFixed(0)}`}const old=b.querySelector("svg.str");if(old)old.remove();b.insertAdjacentHTML("beforeend",`<svg class="str" aria-hidden="true"><path d="${d}" stroke="#b3121e" stroke-width="2" fill="none" opacity=".85"/><path d="${d}" stroke="#ff6a6a" stroke-width=".6" fill="none" opacity=".5"/></svg>`)}
 addEventListener("resize",()=>requestAnimationFrame(strings));
@@ -3682,7 +3788,7 @@ hub(){
   return `<div class="scene"><div class="sart">${SCENE()}</div><div class="scap"><div class="t"><h1>Route 9 Motel</h1><p>Day ${G.day} · ${G.here.city}, ${G.here.c==="USA"?"America":G.here.c} · ${car().n} parked outside</p></div><div class="medal"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#d8b46f22" stroke="#d8b46f"/><path d="M18 8l3 6.5 7 .8-5.2 4.8 1.4 7L18 23.6 11.8 27l1.4-7L8 15.3l7-.8z" fill="#d8b46f"/></svg><div><b>${RANKS[ri][1]}</b><small>${nx?`${G.rep} / ${nx[0]} renown`:"Highest rank"}</small></div></div></div></div>
   ${G.c?`<div class="banner" style="margin-top:16px"><div style="flex:1"><b>Active case: ${placeName(G.c.L)}</b><span>You must close this case before taking new letters.</span></div><button class="pri" data-a="tab" data-v="case">Back to the case</button></div>`:""}
   ${CFG.premium?storyHub():""}${hubStatus()}
-  ${SH("Incoming letters",G.letters.length+" sealed envelopes · from all over the world")}${jrnl()}
+  ${G.c?"":LBAN()}
   ${SH("Night jobs","Rest, work a night shift, or make money in not-quite-legal ways")}
   <div class="tiles"><button class="tile panel rv" data-a="rest"><span class="ic">${NI("rest")}</span><span><b>Rest</b><small>${G.inj&&G.inj.length?"A day passes; wounds keep healing":"A day passes; you both fully heal"}</small></span></button><button class="tile panel rv" data-a="pool"><span class="ic">${NI("pool")}</span><span><b>Pool hall</b><small>Night shift: earn ${usd(250)}–${usd(450)}</small></span></button><button class="tile panel rv" data-a="card"><span class="ic">${NI("ccard")}</span><span><b>Fake credit card</b><small>+${usd(1500)}, but suspicion rises</small></span></button></div>
   ${SH("Hunter record")}<div class="kpis"><div class="kpi panel rv"><b>${G.solved}</b><span>Cases closed</span></div><div class="kpi panel rv"><b>${G.failed}</b><span>Escaped creatures</span></div><div class="kpi panel rv"><b>${G.visited.length}/${TOTAL_C}</b><span>Country</span></div><div class="kpi panel rv"><b>${G.cars.length}/${Object.keys(CARS).length}</b><span>Vehicle</span></div></div>
@@ -3690,7 +3796,7 @@ hub(){
 },
 case(){
   const c=G.c;
-  if(!c){if(G.last&&G.showReport)return vReport();return `<div class="panel" style="padding:30px 22px;text-align:center;margin-top:20px"><h1>No open case</h1><p class="dim" style="margin:10px auto 18px;max-width:420px">Open one of the sealed letters at the haven and hit the road. The case file, evidence board and hunt will open here.</p><button class="pri" data-a="tab" data-v="hub">Go to letters</button></div>`}
+  if(!c){if(G.last&&G.showReport)return vReport();return LVIEW()}
   if(c.step==="fight")return vFight();
   if(c.step===1)return vDiag();if(c.step===2)return vLoad();if(c.step===3)return vAppr();
   return vInv();
@@ -3829,7 +3935,7 @@ function startCase(l){
     G.c={L:l,cr:l.cr,t:0,nv:24,victims:l.n,found:[],herr:[],seen:{},ledger:[],pcv:{},load:[],travel:h,step:0};G.c.mood=pickMood();if(l.story){G.c.found=CRM[l.cr].tags.slice();G.c.diag=l.cr;G.c.pg=l.cr;G.c.step=2}
     G.here={c:l.c,k:l.k,city:l.city};if(!G.visited.includes(l.c))G.visited.push(l.c);G.recent=(G.recent||[]).concat(l.cr).slice(-8);
     G.tab="case";G.ctab="saha";SHOWALL=false;G.showReport=false;
-    render();window.scrollTo(0,0);sys(`The ${h}-hour trip is over. Arrived: ${l.city}.`);say("banter");
+    render();window.scrollTo(0,0);sys(`The ${h}-hour trip is over. Arrived: ${l.city}.`);
   };
   TRAV=true;travelAnim(l,cost,h,()=>{TRAV=false;done()});
 }
@@ -4284,7 +4390,7 @@ yes:["Done!","Sure, brother."],no:["Fine, your call.","Okay, I won't insist."],
 unknown:["I didn't get it, but let's hope for the best.","Brother, the radio's crackling, say that again?","Hmm, my grandfather would have a proverb for this.","Let's talk about it over tea.","Something tells me you're right. But about what, I'm not sure."],
 q:[{q:"Do you think the evil eye is real?",o:[["It is","Of course it is! See, that's why I hung the charm in the car.",2],["Superstition","Don't call it superstition, something might happen to you. Just kidding.",0]]},{q:"Tea or coffee?",o:[["Tea","That's my brother! That's it!",3],["Coffee","If it's not Turkish coffee, I don't accept it.",0]]},{q:"Will you come to Cappadocia one day?",o:[["I'll come","My mom will make you mantı, I swear.",2],["We'll see","I know the ones who say 'we'll see' and never come…",0]]},{q:"Do you think djinn are watching us?",o:[["Yes","Then let's say hi: Hello, djinn! …They didn't answer.",1],["No","I hope you're right.",1]]}]}};
 const KW=[["ask",["ask me something","ask me","ask a question","question for me"]],["insult",["stupid","idiot","useless","moron"," jerk ","you suck","worthless","shut up "]],["gear",["trunk","ammo","bullet","missing","weapons","equipment"]],["joke",["joke","funny story","make me laugh","pun","funny","entertain"]],["how",["how are you","hows it going","are you ok","you good","whats up","sup"]],["hi",["hello","hi","hey ","good morning","good evening","slm"]],["plan",["what should we do","plan","clue","where to","what do you think","your idea","suggestion","what now"]],["food",["hungry","are you hungry","food","burger","pie","coffee","tea","lets eat","kebab","dinner","pizza"]],["car",["car","vehicle","let me drive","can i drive","steering wheel","engine","kuzgun"]],["money",["money","budget","dollar","rich","broke","wallet"]],["fear",["scared","terrified","creeped out","afraid","freaked"]],["thanks",["thank","thanks","thx","cheers","appreciate"]],["praise",["awesome","great job","good job","well done","nice work","amazing","bravo","youre the best"]],["sorry",["sorry","pardon","my bad","forgive"]],["family",["family","your mom","your dad","grandfather","past","childhood","siblings"]],["music",["music","song","tape","folk","rock"]],["tired",["tired","sleep","nap","exhausted"]],["love",["love","girlfriend","date","flirt","marry"]]];
-const QP=["How are you?","Tell me a joke","What do you think?","I'm hungry","Can I drive?","Tell me about your family","I'm a little scared","You did great","Ask me something","What are we missing in the trunk?","I'm tired","How's our money?"];
+const QP=window.GA_L==="en"?["Where should we go next?","What are we dealing with?","What do we know?","How do we kill it?","How much time do we have?","What are we short on in the trunk?","How are you?","Tell me a joke"]:["Sırada ne var?","Neyle uğraşıyoruz?","Elimizde ne var?","Nasıl öldürürüz?","Ne kadar vaktimiz var?","Bagajda neyimiz eksik?","Nasılsın?","Bir fıkra anlat"];
 const pickQP=()=>QP.slice().sort(()=>Math.random()-.5).slice(0,4);
 function fillT(s){return String(s).replace(/\{name\}/g,G.name).replace(/\{car\}/g,car().n).replace(/\{city\}/g,G.c?G.c.L.city:G.here.city).replace(/\{p\}/g,pn())}
 function dl(cat){const a=DLG[G.pid][cat];if(!a||!a.length)return null;G.used=G.used||[];const key=x=>typeof x==="string"?x:x.t;let pool=a.filter(x=>!G.used.includes(key(x)));if(!pool.length)pool=a;const l=pick(pool);G.used.push(key(l));if(G.used.length>40)G.used.shift();const out=follow(l);if(cat==="joke"){const d=DLG[G.pid];G.ctx={l:d.laugh,k:d.meh,y:d.laugh,n:d.meh}}return out}
@@ -4324,12 +4430,109 @@ function respond(t){
   if(hw(W.laugh))return follow(d.laugh);if(hw(W.yes))return follow(d.ack);if(hw(W.no))return follow(d.dis);if(hw(W.more))return follow(d.why);
   return chance(.15)?dl("banter"):echoLine(t);
 }
+
+const LZ=(a,b)=>window.GA_L==="en"?b:a;
+function LBAN(){const n=G.letters.length;if(!n)return "";return `<button class="lban" data-a="tab" data-v="case"><span class="lbi">${SEAL}</span><span class="lbt"><b>${LZ(`${n} mühürlü mektup seni bekliyor`,`${n} sealed letters are waiting`)}</b><small>${LZ("Vakalar sekmesinde · dokun ve oku","In the Cases tab · tap to read")}</small></span><span class="lba">›</span></button>`}
+function LVIEW(){const n=G.letters.length;
+ return `<div class="lvhead"><h1>${LZ("Gelen mektuplar","Incoming letters")}</h1><p>${n?LZ(`${n} mühürlü zarf · dünyanın dört bir yanından. Birini seç, oku ve yola çık.`,`${n} sealed envelopes from around the world. Pick one, read it and hit the road.`):LZ("Masada mektup kalmadı.","No letters left on the desk.")}</p></div>${n?jrnl():`<div class="panel" style="padding:24px 20px;text-align:center"><p class="dim" style="margin-bottom:14px">${LZ("Bir gece dinlenin; yeni mektuplar sabah gelir.","Rest for a night; new letters arrive in the morning.")}</p><button class="pri" data-a="rest">${LZ("Dinlen","Rest")}</button></div>`}`}
+
+const S2N=t=>" "+String(t).toLocaleLowerCase(window.GA_L==="en"?"en":"tr").replace(/[.,!?;:"“”'’()]/g," ").replace(/\s+/g," ")+" ";
+function s2has(n,arr){return arr.some(k=>n.includes(k))}
+function s2cr(n){const toks=n.trim().split(" ");let best=null,bl=0;
+ for(const cr of CR){const full=cr.n.toLocaleLowerCase(window.GA_L==="en"?"en":"tr");
+  if(full.includes(" ")&&n.includes(" "+full)){if(full.length>bl){best=cr;bl=full.length}continue}
+  const stems=[full.split(" ")[0],cr.id].filter(x=>x&&x.length>=3);
+  for(const st of stems)if(toks.some(w=>w.startsWith(st)&&w.length<=st.length+4)&&st.length>bl){best=cr;bl=st.length}}
+ return best}
+const S2V=(c,m,k)=>({cole:c,mara:m,kerem:k})[G.pid]||m;
+function smart2(t){const EN=window.GA_L==="en";const n=S2N(t);const c=G.c;const cr=s2cr(n);
+ const W=EN?{
+  weak:["weak","how do we kill","how to kill","kill it","kill a","kill the","how do we beat","beat it","what kills","get rid of","stop it"],
+  which:["what are we dealing","what is it","which creature","what creature","what could it be","what do you think it is","whats doing this","what's doing this","what are we hunting","who did this"],
+  where:["where are we","where are you","which city","our location","where is this"],
+  clue:["clue","evidence","victim","what do we know","what did we find","what have we got","the board","leads"],
+  plan:["finish this","get this done","where should we","where to","what now","what next","whats next","what's next","what should we do","what do we do","plan","next step","let's go","lets go","when do we hunt","start the hunt","go hunt"],
+  time:["how much time","how many hours","time left","how long do we"],
+  fear:["are you scared","are you afraid","ever been scared","do you get scared"],
+  you:["about yourself","who are you","tell me about you","your story","your past"],
+  gear:["ammo","bullets","weapon","gun","trunk","gear","supplies"],
+  why:["why","how come"],
+  talk:["something on my mind","i have a question","can i ask","we need to talk","bugging me"],
+  locs:{morg:["morgue","coroner","autopsy","bodies"],olay:["crime scene","scene"],tanik:["witness","family","families","police","cops","sheriff"],arsiv:["library","archive","records"],saha:["woods","forest","field","cemetery","nest","outside"],bar:["bar","pub","drink"]},
+  maybe:["could it be","maybe it's","maybe its","is it a","is it an","i think it","i bet it","might be"]
+ }:{
+  weak:["zayıf","nasıl öldür","neyle öldür","ne ile öldür","öldürmek için","öldürebilir","nasıl yen","nasıl yok ed","nasıl durdur","nasıl kurtul","neye dayanamaz","ne işe yarar"],
+  which:["hangi yaratık","ne ile uğraş","neyle uğraş","ne olabilir","bu ne ","yaratık ne","neyin peşinde","ne avlıyoruz","kimin işi","bunu ne yapıyor","bu şey ne","sence ne "],
+  where:["neredeyiz","nerdeyiz","nerede kaldık","hangi şehir","konumumuz","şu an nere","şuan nere","neresi burası"],
+  clue:["kanıt","ipucu","ipuç"," iz ","izler","kurban","ne biliyoruz","ne bulduk","elimizde ne","pano"],
+  plan:["bitirelim","halledelim","işi bitir","nereye","ne yapalım","ne yapmalı","ne yapacağız","sırada ne","sonra ne","plan","başlayalım","hadi gidelim","ne zaman ava","ava çık","ava gid","ilk ne"],
+  time:["kaç saat","ne kadar zaman","ne kadar süre","süremiz","vaktimiz","zamanımız"],
+  fear:["korktun mu","korkuyor musun","korkar mısın","hiç kork"],
+  you:["kendinden bahset","kimsin","seni tanı","hikayeni anlat","hikâyeni anlat","geçmişini anlat"],
+  gear:["mermi","cephane","silah","bagaj","teçhizat","malzeme"],
+  why:["neden","niye","niçin"],
+  talk:["takıldı","bir şey soracağım","sorum var","sorabilir miyim","konuşmamız lazım","aklımda bir şey"],
+  locs:{morg:["morg","adli tıp","otopsi","cesetlere bak"],olay:["olay yeri","olay yerine"],tanik:["tanık","aile","polis","şerif","komşu"],arsiv:["kütüphane","arşiv","kayıtlar"],saha:["orman","saha","mezarlık","yuva","dışarı"],bar:["bar","meyhane","içki"]},
+  maybe:["olabilir mi","olabilir"," mi acaba","mı acaba","bence","galiba","diye düşünüyorum","mı sence","mi sence"]
+ };
+ const g=c?partnerGuess():null,gc=g?CRM[g]:null,nf=c?c.found.length:0;
+ const fit=x=>c?x.tags.filter(q=>c.found.includes(q)).length:0;
+ const cityLn=()=>EN?`We're in ${G.here.city}.`:`Şu an ${G.here.city}'deyiz.`;
+ const left=()=>c?Math.max(0,96-c.t):0;
+ const nextLoc=()=>{if(!c)return "";if(!c.ploc)c.ploc=partnerLoc();const L=LOCS[c.ploc];const why=(c.pwhy||"").replace(new RegExp("^\\s*"+L.n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\.?\\s*"),"");return L?(EN?`I'd hit ${L.n} next.`:`Bence sıradaki durak: ${L.n}.`)+(why?" "+why:""):""};
+ const noCase=()=>EN?`No active case. ${G.letters.length} letters are waiting in the Cases tab; pick one and we'll roll.`:`Aktif vakamız yok. Vakalar sekmesinde ${G.letters.length} mektup bekliyor; birini seç, yola çıkalım.`;
+ const words=n.trim().split(" ").length;
+ /* 0) yer önerisi */
+ if(c){for(const [lid,ks] of Object.entries(W.locs)){if(LOCS[lid]&&s2has(n,ks)&&!s2has(n,W.where)){const L=LOCS[lid];const rec=c.ploc===lid;return EN?(rec?`Exactly what I was thinking. ${L.n}: ${L.d}`:`${L.n}? Good call. ${L.d} Pick it on the investigation screen and I'm right behind you.`):(rec?`Ben de tam onu düşünüyordum. ${L.n}: ${L.d}`:`${L.n} mı? Mantıklı. ${L.d} Soruşturma ekranından seç, ben arkandayım.`)}}}
+ if(s2has(n,W.gear)&&!s2has(n,W.weak))return gearLine();
+ if(s2has(n,W.talk))return EN?S2V("Shoot, partner. What's on your mind?","Go ahead, I'm listening. What is it?","Söyle kardeşim, dinliyorum."):S2V("Dökül bakalım ortak. Ne takıldı?","Söyle, dinliyorum. Nedir?","Söyle kardeşim, dinliyorum. Ne takıldı aklına?");
+ if(s2has(n,W.why)&&words<=6){if(c){if(gc)return EN?`Because of the clues: ${c.found.slice(-3).map(q=>tagTxt(q)).join("; ")}. That points to a ${gc.n}.`:`İzler yüzünden: ${c.found.slice(-3).map(q=>tagTxt(q)).join("; ")}. Bunlar ${gc.n} gösteriyor.`;if(c.pwhy)return nextLoc()}
+  return EN?"Gut feeling, mostly. And experience.":"Biraz içgüdü, biraz tecrübe."}
+ /* 1) zayıf nokta */
+ if(s2has(n,W.weak)){const x=cr||gc;
+  if(x)return (cr?"":(EN?`If it really is a ${x.n}: `:`Eğer gerçekten ${x.n} ise: `))+(EN?`${x.n}. ${x.kill}`:`${x.n} için: ${x.kill}`);
+  if(c)return EN?(nf?`First we need to know what it is. We have ${nf} clue${nf===1?"":"s"}; let's find more.`:`First we need to know what it is, and we have no clues yet. ${nextLoc()}`):(nf?`Önce ne olduğunu bilmemiz lazım. Elimizde ${nf} ipucu var; biraz daha iz toplayalım.`:`Önce ne olduğunu bilmemiz lazım; henüz hiç ipucumuz yok. ${nextLoc()}`);
+  return EN?"Which creature? Name it and I'll tell you how to put it down. Every weakness is in the Journal too.":"Hangi yaratık? Adını söyle, nasıl öldürüleceğini anlatayım. Hepsinin zayıf noktası günlükte de yazıyor."}
+ /* 2) "X olabilir mi" */
+ if(cr&&(s2has(n,W.maybe)||n.includes("?")||!c)){
+  if(!c)return (EN?`${cr.n}: `:`${cr.n}: `)+cr.lore+(EN?` Weakness: ${cr.kill}`:` Zayıf noktası: ${cr.kill.toLocaleLowerCase("tr")}`);
+  const f=fit(cr);
+  if(g===cr.id)return EN?`I think so too. ${f} of our clues fit a ${cr.n}.`:`Ben de öyle düşünüyorum. Bulduğumuz izlerden ${f} tanesi ${cr.n} ile uyuşuyor.`;
+  if(f>0)return EN?`Possible. ${f} clue${f===1?"":"s"} fit a ${cr.n}${gc?`, but ${gc.n} fits better so far`:""}.`:`Olabilir. ${f} ipucu ${cr.n} ile uyuşuyor${gc?`, ama şimdilik ${gc.n} daha iyi oturuyor`:""}.`;
+  if(!nf)return EN?`Can't say yet; we have no clues. I'll keep ${cr.n} in mind. ${nextLoc()}`:`Henüz bir şey diyemem; elimizde hiç ipucu yok. ${cr.n} ihtimalini aklımda tutarım. ${nextLoc()}`;
+  return EN?`I doubt it. None of our ${nf} clues fit a ${cr.n}.`:`Sanmıyorum. Elimizdeki ${nf} ipucunun hiçbiri ${cr.n} ile uyuşmuyor.`}
+ /* 3) hangi yaratık */
+ if(s2has(n,W.which)){
+  if(!c)return noCase();
+  if(gc)return EN?`My bet is a ${gc.n}. ${fit(gc)} clues fit. Weakness: ${gc.kill}`:`Bence ${gc.n}. ${fit(gc)} ipucu uyuşuyor. Zayıf noktası: ${gc.kill.toLocaleLowerCase("tr")}`;
+  return EN?(nf?`Too early to tell. We only have ${nf} clue${nf===1?"":"s"}. ${nextLoc()}`:`Too early to tell; no clues yet. ${nextLoc()}`):(nf?`Söylemek için erken; elimizde ${nf} ipucu var. ${nextLoc()}`:`Söylemek için erken; henüz hiç ipucumuz yok. ${nextLoc()}`)}
+ /* 4) konum */
+ if(s2has(n,W.where))return cityLn()+(c?(EN?` Working the ${placeName(c.L)} case; ${left()} hours left.`:` ${placeName(c.L)} vakası üzerindeyiz; ${left()} saatimiz kaldı.`):"");
+ /* 5) ipuçları */
+ if(s2has(n,W.clue)){if(!c)return noCase();
+  const fl=c.found.slice(-3).map(q=>tagTxt(q));
+  return (EN?`${c.L.n} dead in ${placeName(c.L)}. `:`${placeName(c.L)}: ${c.L.n} ölü. `)+(fl.length?(EN?`What we have: ${fl.join("; ")}.`:`Elimizdekiler: ${fl.join("; ")}.`):(EN?"No clues yet. ":"Henüz ipucu yok. ")+(fl.length?"":nextLoc()))}
+ /* 6) zaman */
+ if(s2has(n,W.time)){if(!c)return noCase();return EN?`${left()} hours before it strikes again.`:`Yeniden saldırmadan önce ${left()} saatimiz var.`}
+ /* 7) plan */
+ if(s2has(n,W.plan)){if(!c)return noCase();
+  if(gc&&nf>=3)return EN?`I think we have enough. It's a ${gc.n}; let's name it and gear up. Tap "Diagnose" in the case file.`:`Bence yeterince iz var. ${gc.n} gibi duruyor; teşhis koyup hazırlanalım. Vaka dosyasında "Teşhis koy"a bas.`;
+  return nextLoc()+(EN?` ${left()} hours left.`:` ${left()} saatimiz kaldı.`)}
+ /* 8) korku / kendisi */
+ if(s2has(n,W.fear))return EN?S2V("Scared? Every single time. I just shoot faster when I am.","Of course. Fear keeps you careful. Careless hunters don't last.","Every night, brother. Grandpa said a hunter who isn't afraid is already half dead."):S2V("Korkmak mı? Her seferinde. Korkunca sadece daha hızlı ateş ediyorum.","Elbette. Korku dikkatli tutar; dikkatsiz avcı uzun yaşamaz.","Her gece kardeşim. Dedem derdi ki korkmayan avcı yarı yarıya ölüdür.");
+ if(s2has(n,W.you))return EN?S2V("Ex-Marine, classic rock, burgers and old cars. Hunting things is just the family business I picked.","Former archivist. I read about monsters long before I met one. Now I take notes with a shotgun nearby.","I'm from Cappadocia. My grandpa was a hunter, his father too. I carry his evil-eye bead everywhere."):S2V("Eski deniz piyadesi; klasik rock, burger ve eski arabalar. Avcılık da benim seçtiğim aile işi.","Eski bir arşiv uzmanıyım. Canavarları biriyle tanışmadan çok önce okudum. Şimdi notlarımı yanımda bir pompalıyla alıyorum.","Kapadokyalıyım. Dedem avcıydı, onun babası da. Dedemin nazar boncuğunu hep taşırım.");
+ return null}
+const FILL=[");if(!r)r=pick({c:[", "Alright. You talk, I'll polish the guns.", "Can't argue with the truth.", "Good question. I don't have a definite answer, but I can research it.", "Got it, brother.", "Got it, partner. Go on, I'm listening.", "Heard you. And yes, I'm still hungry.", "Hmm, makes sense. I'll keep that in mind.", "Hmm, not even my grandfather could answer that.", "Hmm. Let me think about that.", "Honestly, I don't know, brother, God knows.", "I don't have an answer to that. But I have a gun, that's something.", "I don't know that. It's not in the journal either.", "I don't know, but we'll find a way to find out.", "I don't know. What do you say?", "I understand.", "I understand. Could you tell me a bit more?", "I'm listening.", "I'm not sure. What do you think?", "Interesting. I'll think about it.", "Noted.", "Tough question, partner. I'll think about it while eating a burger.", "Uh-huh, I'm listening.", "You're right, that's worth thinking about."];
+function isFiller(r){if(!r)return true;const x=String(r).trim();return FILL.includes(x)||/^“[^”]{1,80}”/.test(x)}
+function hintLine(){const EN=window.GA_L==="en";
+ if(G.c)return EN?S2V("Didn't catch that, partner. Ask me about the clues, what we're hunting, its weakness or where to go next.","I'm not sure I follow. You can ask about the clues, the creature, its weakness or our next stop.","Didn't quite get that, brother. Ask me about the clues, the creature, its weakness or where to go."):S2V("Tam çakamadım ortak. Bana ipuçlarını, neyi avladığımızı, zayıf noktasını ya da nereye gideceğimizi sor.","Tam anlayamadım. İpuçlarını, yaratığı, zayıf noktasını ya da sıradaki durağı sorabilirsin.","Tam anlayamadım kardeşim. İpuçlarını, yaratığı, zayıf noktasını ya da nereye gideceğimizi sor.");
+ return EN?"Not sure what you mean. Ask me about a creature, the letters, money or our gear.":S2V("Tam çakamadım ortak. Bir yaratığı, mektupları, parayı ya da bagajı sorabilirsin.","Tam anlayamadım. Bir yaratığı, mektupları, paramızı ya da teçhizatı sorabilirsin.","Tam anlayamadım kardeşim. Bir yaratığı, mektupları, parayı ya da bagajı sor.")}
 function sendText(t){
   t=String(t||"").trim().slice(0,300);if(!t)return;if(AI_BUSY){addMsg("y",t.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])));QUEUED=t;render();return}if(G.typing)return;
   addMsg("y",t.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])));G.qp=pickQP();
   if(AION()){G.pq=null;G.ctx=null;aiSend(t);return}
   G.typing=true;render();
-  setTimeout(()=>{if(!G)return;G.typing=false;let r=null;try{r=brain(t)}catch(e){r=null}if(!r)r=respond(t);addMsg("p",r||dl("unknown"));if(G.tab!=="chat")render()},650+Math.min(1300,t.length*22));
+  setTimeout(()=>{if(!G)return;G.typing=false;let r=null;try{r=smart2(t)}catch(e){r=null}if(!r){try{r=brain(t)}catch(e){r=null}if(!r)r=respond(t);if(isFiller(r))r=hintLine()}addMsg("p",r||dl("unknown"));if(G.tab!=="chat")render()},650+Math.min(1300,t.length*22));
 }
 
 
@@ -4648,7 +4851,7 @@ function cardPlay(v){
   setTimeout(()=>{clearInterval(iv);BUSY=false;if(G&&G.c&&G.c.f&&G.c.step==="fight")play(+v,roll)},matchMedia("(prefers-reduced-motion: reduce)").matches?120:650);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
-document.addEventListener("submit",e=>{if(e.target.id==="cf"){e.preventDefault();G.cf=true;sendText($("#ci").value)}});
+document.addEventListener("submit",e=>{if(e.target.id==="cf"){e.preventDefault();G.cf=true;sendText($("#ci").value)}});Object.assign(A,{sltrOpen:v=>{const e=document.getElementById("sltr");if(e)e.remove();premiumModal(v)},sltrNo:()=>{const e=document.getElementById("sltr");if(e){e.classList.remove("on");e.classList.add("off");setTimeout(()=>e.remove(),450)}}});
 document.addEventListener("input",e=>{if(e.target.id!=="bsearch")return;const q=e.target.value.toLocaleLowerCase("en").trim();document.querySelectorAll("#blist .bt").forEach(el=>{el.style.display=!q||el.dataset.s.includes(q)?"":"none"})});
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"&&!EVT&&!DEC)closeModal()});
 addEventListener("resize",()=>{if(G)document.documentElement.style.setProperty("--hud",$("#hud").offsetHeight+"px")});
@@ -5098,7 +5301,7 @@ function brain(t){
 BI.splice(BI.length-2,0,["accept",/\b(get used to it|used to it|thats life|it is what it is|whatever happens|dont worry about it|just accept it|such is life)\b/,2],["wow",/\b(interesting|weird|strange|bizarre|unbelievable|incredible|crazy|wild|wow)\b/,2]);
 Object.assign(BRL,{accept:{c:["You're right. In this life weird is normal, and normal is weird.","We're getting used to it, partner. Last week I practically had coffee with a ghost.","Yeah. One day an angel, the next a vampire. That's our routine."],m:["You're right. Acceptance is the first step to understanding.","I agree. In this job, flexibility keeps you alive.","True. We can't afford to be surprised anymore."],k:["You're right, brother, whatever comes is from God.","We'll get used to it, people get used to everything.","You're telling the truth, that's fate."]},wow:{c:["Weird? This is still an ordinary Tuesday for us.","Absolutely. And weird things usually need bullets.","Exactly! That's my favorite part of this job."],m:["Really interesting. I'm taking detailed notes in the journal.","I agree, I've never seen anything like it in the records.","What's weird is usually important."],k:["Honestly, it's bizarre, brother, I've got goosebumps.","Unbelievable.","The things in this world."]}});
 
-Object.assign(BRL,{creature:{c:["We're not after anything right now, partner. Let's open a letter, then talk.","Monsters? They're all the same: fangs, bad smell, and dead in the end."],m:["We don't have an active case. But hundreds of species are recorded in the journal; ask about what you're curious about.","Let's pick a case first; the signs will tell us the creature."],k:["Nothing's after us for now, brother, thank God.","Which one are you asking about? They're all in the journal."]},
+Object.assign(BRL,{creature:{c:["We're not after anything right now, partner. Let's open a letter, then talk.","Monsters? They're all the same: fangs, bad smell, and dead in the end."],m:["We don't have an active case. But 25 species are recorded in the journal; ask about what you're curious about.","Let's pick a case first; the signs will tell us the creature."],k:["Nothing's after us for now, brother, thank God.","Which one are you asking about? They're all in the journal."]},
  casechat:{c:["I'm ready for a new job, partner."],m:["Let's pick the next case together."],k:["Let's find a good job, brother."]},plan:{c:["The plan is simple: open the letter, go, shoot."],m:["Let's look at the letters first, then plot the route."],k:["Let's pick a letter first, the rest will follow."]},
  clues:{c:["No trail yet, partner."],m:["We need a case first to get clues."],k:["No trail yet, brother."]},weapon:{c:["We'll use whatever's in the trunk. But another shotgun wouldn't hurt."],m:["Weapon choice should depend on the case."],k:["Weapons matter, but prayer matters more, brother."]}});
 
@@ -5293,10 +5496,19 @@ try{closeModal()}catch(e){}SND&&SND.chime&&SND.chime();
 modal(`<div class="grab"></div><div class="prem pdone"><span class="pbadge">PREMIUM</span><h2>${PZ("Hikâye açıldı!","Story unlocked!")}</h2><p>${id==="all"?PZ("Dört hikâyenin hepsi artık senin. Reklamlar da kalktı.","All four stories are yours now. Ads are gone too."):PZ(`"${STORIES[id].n}" artık senin. Reklamlar da kalktı.`,`"${STORIES[id].n}" is yours now. Ads are gone too.`)}</p><button class="pri pbig" data-a="stOpen" data-v="${id==="all"?"olum":id}">${PZ("Hemen başla","Start now")}</button></div><button class="ghost" data-a="close">${PZ("Sonra","Later")}</button>`);try{render()}catch(e){}};
 function PHERO(){if(ownAll())return "";const w=prWas();return `<button class="phero" data-a="pall"><span class="phart">${PIDS.map((k,i)=>`<span class="phk" style="animation-delay:${i*4-16}s">${KEYART(k)}</span>`).join("")}</span><span class="pfrm"></span><span class="phglow"></span><span class="phtxt"><span class="pbadge pnew">${PZ("PREMIUM · YENİ","PREMIUM · NEW")}</span><b>${PZ("4 sinematik hikâye seni bekliyor","4 cinematic stories await")}</b><em>${PZ("Ölüm Meleği peşinde, kavşakta bir iblis, kayıp bir ortak ve kırılan mühürler. Sonu senin kararların belirler.","Death is hunting you, a demon waits at the crossroads, a partner goes missing and the seals are breaking. Your choices decide the ending.")}</em><span class="pperks"><i>${PZ(`${chTotal()} bölüm`,`${chTotal()} chapters`)}</i><i>${PZ("Özel boss savaşları","Exclusive bosses")}</i><i>${PZ("Farklı sonlar","Multiple endings")}</i><i>${PZ("Reklamsız oyun","No ads")}</i></span><span class="pcta"><span>${PZ("Tüm Hikâyeler","All Stories")} · <b>${prPrice("all")}</b></span>${w.off?`<s>${w.was}</s><u>-%${w.off}</u>`:""}</span></span></button>`}
 const PPK="geceavcilari_promo";const ppGet=()=>{try{return JSON.parse(localStorage.getItem(PPK)||"{}")}catch(e){return {}}};const ppSet=o=>{try{localStorage.setItem(PPK,JSON.stringify(o))}catch(e){}};
-function premAfterCase(){if(!CFG.premium||ownAll())return;const p=ppGet();p.n=(p.n||0)+1;if(p.n>=4){p.n=0;p.due=true}ppSet(p)}
+function premAfterCase(){if(!CFG.premium||ownAll())return;const p=ppGet();p.n=(p.n||0)+1;if(p.n>=3){p.n=0;p.due=true}ppSet(p)}
+
+const SLT={olum:["Avcılar teker teker ölüyor. Hepsi aynı gece, aynı saatte. Listede sizin adınız da var.","Hunters are dying one by one. Same night, same hour. Your names are on the list."],
+anlasma:["Kavşakta bir iblisle anlaşma yapan adamın 365. günü yaklaşıyor. Cehennem köpekleri şimdiden uluyor.","A man who made a deal at the crossroads is nearing day 365. The hellhounds are already howling."],
+kayip:["Kayıp ortağınızın izini buldum. Ama gördüğüm şey… artık eskisi gibi değil.","I found your missing partner's trail. But what I saw… isn't who they used to be."],
+muhur:["Mühürler tek tek kırılıyor. Yedincisi kırılırsa geri dönüş yok.","The seals are breaking one by one. If the seventh breaks, there's no way back."]};
+function storyLetter(){const ids=PIDS.filter(k=>k!=="all"&&STORIES[k]&&!PREM.has(k));if(!ids.length)return;const p=ppGet();p.si=((p.si||0)+1)%ids.length;ppSet(p);const id=ids[p.si],st=STORIES[id];
+ document.getElementById("sltr")?.remove();const d=document.createElement("div");d.id="sltr";
+ d.innerHTML=`<div class="slbg" data-a="sltrNo"></div><div class="slcard"><span class="slstamp">${LZ("ACİL · GİZLİ","URGENT · SECRET")}</span><span class="slseal">${SEAL}</span><p class="slto">${LZ("Avcılara,","To the hunters,")}</p><p class="slbig">${LZ("Bu sefer çok ciddi bir durum var. Bunu halledebilir misiniz?","This time it's serious. Can you handle this?")}</p><p class="sltx">${LZ(SLT[id][0],SLT[id][1])}</p><p class="slfrom">— ${LZ("Hurdacı Walt","Junkyard Walt")}</p><button class="slstory" data-a="sltrOpen" data-v="${id}"><span class="slart">${KEYART(id)}</span><span class="slinfo"><span class="pbadge">PREMIUM</span><b>${st.n}</b><small>${st.ch.length} ${LZ("bölüm · özel boss · farklı sonlar","chapters · exclusive boss · multiple endings")}</small></span></button><button class="pri slgo" data-a="sltrOpen" data-v="${id}">${LZ("Davayı incele","Look into it")}</button><button class="ghost slno" data-a="sltrNo">${LZ("Şimdi değil","Not now")}</button></div>`;
+ document.body.appendChild(d);try{SND&&SND.init&&SND.init()}catch(e){}requestAnimationFrame(()=>d.classList.add("on"))}
 function premPromoCheck(){if(!CFG.premium||!G||G.tab!=="hub"||ownAll()||G.story)return;if(!$("#modal").hidden)return;if(((G.solved||0)+(G.failed||0))<1)return;
-const p=ppGet(),now=Date.now();let show=false;if(!p.first){p.first=now;show=true}else if(p.due&&now-(p.last||0)>18*3600e3){p.due=false;show=true}
-if(!show)return;p.last=now;ppSet(p);setTimeout(()=>{if(G&&G.tab==="hub"&&$("#modal").hidden)premiumAll(true)},900)}
+const p=ppGet(),now=Date.now();let show=false;if(!p.first){p.first=now;show=true}else if(p.due&&now-(p.last||0)>12*3600e3){p.due=false;show=true}
+if(!show)return;p.last=now;ppSet(p);setTimeout(()=>{if(G&&G.tab==="hub"&&$("#modal").hidden)storyLetter()},900)}
 const PROMO={};
 /* hikâye boss'ları: mevcut yaratıklardan türetilir */
 function regBoss(id,base,o){if(CRM[id])return;CRM[id]=Object.assign({},CRM[base],{id},o);ARCH[id]=o.arch||ARCH[base];OBJ[id]=o.obj||OBJ[base];if(o.pal)PAL[id]=o.pal}
@@ -5447,9 +5659,9 @@ const STORIES={
 /* ---- MOTOR ---- */
 function storyHub(){initBosses();const sp=G.sprog||{};const all=ownAll(),w=prWas();
 const hero=PHERO();
-return `<div class="psec">${SH(PZ("Hikâye modları","Story modes"),all?PZ("Hepsi açık","All unlocked"):"Premium")}${hero}<div class="sgrid sscroll">${Object.entries(STORIES).map(([id,st])=>{const own=PREM.has(id),pr=sp[id]||{},act=G.story&&G.story.id===id,done=pr.ends&&pr.ends.length;return `<button class="scard ${own?"":"lock"}" style="--sc:${st.col}" data-a="${own?"stOpen":"premium"}" data-v="${id}"><span class="sart2">${SBG(st.bg)}</span><span class="sbadge">${own?(act?PZ("Devam ediyor","In progress"):done?PZ("Tamamlandı","Completed"):PZ("Açık","Unlocked")):"PREMIUM"}</span>${own?"":`<span class="slock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>`}<span class="sinfo"><b>${st.n}</b><em>${st.sub}</em><small>${st.ch.length} ${PZ("bölüm","chapters")} · ${act?PZ(`Bölüm ${G.story.ch+1}`,`Chapter ${G.story.ch+1}`):done?PZ(`${pr.ends.length} son keşfedildi`,`${pr.ends.length} endings found`):PZ("Kararlarınla değişen sonlar","Endings shaped by your choices")}</small>${own?"":`<span class="sprice">${PZ("Keşfet","Preview")} · ${prPrice(id)}</span>`}</span></button>`}).join("")}</div></div>`}
-function premiumModal(id){const st=STORIES[id];if(PREM.has(id)){stOpen(id);return}const w=prWas();modal(`<div class="grab"></div><div class="prem" data-pv="${id}"><span class="pbadge">PREMIUM</span><div class="pbn">${SBG(st.bg)}</div><h2>${st.n}</h2><p class="psub">${st.sub}</p><p>${st.desc}</p><ul><li>${PZ(`${st.ch.length} bölümlük sinematik hikâye`,`${st.ch.length}-chapter cinematic story`)}</li><li>${PZ("Ara sahneler, diyaloglar ve hikâyeye özel karakterler","Cutscenes, dialogue and story-exclusive characters")}</li><li>${PZ("Kararlarına göre değişen farklı sonlar","Multiple endings based on your choices")}</li><li>${PZ("Hikâyeye özel boss savaşı","Story-exclusive boss fight")}</li><li><b>${PZ("Reklamsız oyun:","No ads:")}</b> ${PZ("herhangi bir hikâyeyi alınca bütün reklamlar kalkar","buying any story removes all ads")}</li></ul><button class="pri pbig" data-a="pbuy" data-v="${id}">${PZ("Bu hikâyeyi aç","Unlock this story")} · ${prPrice(id)}</button><button class="pdeal" data-a="pbuy" data-v="all"><span><b>${PZ("Tüm Hikâyeler","All Stories")}</b> · ${prPrice("all")}${w.off?` <u>-%${w.off}</u>`:""}</span><small>${PZ("4 hikâyenin hepsi, tek seferlik ödeme","All 4 stories, one-time payment")}</small></button><p class="pnote" id="pmsg"></p><button class="plink" data-a="prestore">${PZ("Satın alımları geri yükle","Restore purchases")}</button></div><button class="ghost" data-a="close">${PZ("Kapat","Close")}</button>`)}
-function premiumAll(auto){if(ownAll())return;initBosses();const w=prWas();modal(`<div class="grab"></div><div class="prem pall" data-pv="all"><span class="pbadge pnew">${auto?PZ("YENİ GÜNCELLEME","NEW UPDATE"):"PREMIUM"}</span><h2>${PZ("Avın asıl hikâyesi başlıyor","The real hunt begins")}</h2><p>${PZ("Dört sinematik hikâye: ara sahneler, sana özel kararlar, farklı sonlar ve hikâyeye özel boss savaşları.","Four cinematic stories with cutscenes, choices that matter, multiple endings and exclusive boss fights.")}</p><div class="pgrid">${PIDS.map(id=>{const st=STORIES[id],own=PREM.has(id);return `<button class="pmini ${own?"own":""}" style="--sc:${st.col}" data-a="${own?"stOpen":"premium"}" data-v="${id}"><span class="sart2">${SBG(st.bg)}</span><span class="pmt"><b>${st.n}</b><small>${own?PZ("Açık","Unlocked"):prPrice(id)}</small></span></button>`}).join("")}</div><ul class="pticks"><li>${PZ(`${chTotal()} bölüm sinematik hikâye`,`${chTotal()} chapters of cinematic story`)}</li><li>${PZ("Bütün reklamlar kalkar","All ads removed")}</li><li>${PZ("Tek seferlik ödeme, abonelik yok","One-time payment, no subscription")}</li></ul><button class="pri pbig pshine" data-a="pbuy" data-v="all"><span>${PZ("Tüm Hikâyeleri Aç","Unlock All Stories")} · ${prPrice("all")}</span>${w.off?`<small><s>${w.was}</s> -%${w.off}</small>`:""}</button><p class="pnote" id="pmsg"></p><button class="plink" data-a="prestore">${PZ("Satın alımları geri yükle","Restore purchases")}</button></div><button class="ghost" data-a="close">${PZ("Belki sonra","Maybe later")}</button>`)}
+return `<div class="psec">${SH(PZ("Hikâye modları","Story modes"),all?PZ("Hepsi açık","All unlocked"):"Premium")}${hero}<div class="sgrid sscroll">${Object.entries(STORIES).map(([id,st])=>{const own=PREM.has(id),pr=sp[id]||{},act=G.story&&G.story.id===id,done=pr.ends&&pr.ends.length;return `<button class="scard ${own?"":"lock"}" style="--sc:${st.col}" data-a="${own?"stOpen":"premium"}" data-v="${id}"><span class="sart2">${KEYART(id)}</span><span class="sbadge">${own?(act?PZ("Devam ediyor","In progress"):done?PZ("Tamamlandı","Completed"):PZ("Açık","Unlocked")):"PREMIUM"}</span>${own?"":`<span class="slock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>`}<span class="sinfo"><b>${st.n}</b><em>${st.sub}</em><small>${st.ch.length} ${PZ("bölüm","chapters")} · ${act?PZ(`Bölüm ${G.story.ch+1}`,`Chapter ${G.story.ch+1}`):done?PZ(`${pr.ends.length} son keşfedildi`,`${pr.ends.length} endings found`):PZ("Kararlarınla değişen sonlar","Endings shaped by your choices")}</small>${own?"":`<span class="sprice">${PZ("Keşfet","Preview")} · ${prPrice(id)}</span>`}</span></button>`}).join("")}</div></div>`}
+function premiumModal(id){const st=STORIES[id];if(PREM.has(id)){stOpen(id);return}const w=prWas();modal(`<div class="grab"></div><div class="prem" data-pv="${id}"><span class="pbadge">PREMIUM</span><div class="pbn">${KEYART(id)}</div><h2>${st.n}</h2><p class="psub">${st.sub}</p><p>${st.desc}</p><ul><li>${PZ(`${st.ch.length} bölümlük sinematik hikâye`,`${st.ch.length}-chapter cinematic story`)}</li><li>${PZ("Ara sahneler, diyaloglar ve hikâyeye özel karakterler","Cutscenes, dialogue and story-exclusive characters")}</li><li>${PZ("Kararlarına göre değişen farklı sonlar","Multiple endings based on your choices")}</li><li>${PZ("Hikâyeye özel boss savaşı","Story-exclusive boss fight")}</li><li><b>${PZ("Reklamsız oyun:","No ads:")}</b> ${PZ("herhangi bir hikâyeyi alınca bütün reklamlar kalkar","buying any story removes all ads")}</li></ul><button class="pri pbig" data-a="pbuy" data-v="${id}">${PZ("Bu hikâyeyi aç","Unlock this story")} · ${prPrice(id)}</button><button class="pdeal" data-a="pbuy" data-v="all"><span><b>${PZ("Tüm Hikâyeler","All Stories")}</b> · ${prPrice("all")}${w.off?` <u>-%${w.off}</u>`:""}</span><small>${PZ("4 hikâyenin hepsi, tek seferlik ödeme","All 4 stories, one-time payment")}</small></button><p class="pnote" id="pmsg"></p><button class="plink" data-a="prestore">${PZ("Satın alımları geri yükle","Restore purchases")}</button></div><button class="ghost" data-a="close">${PZ("Kapat","Close")}</button>`)}
+function premiumAll(auto){if(ownAll())return;initBosses();const w=prWas();modal(`<div class="grab"></div><div class="prem pall" data-pv="all"><span class="pbadge pnew">${auto?PZ("YENİ GÜNCELLEME","NEW UPDATE"):"PREMIUM"}</span><h2>${PZ("Avın asıl hikâyesi başlıyor","The real hunt begins")}</h2><p>${PZ("Dört sinematik hikâye: ara sahneler, sana özel kararlar, farklı sonlar ve hikâyeye özel boss savaşları.","Four cinematic stories with cutscenes, choices that matter, multiple endings and exclusive boss fights.")}</p><div class="pgrid">${PIDS.map(id=>{const st=STORIES[id],own=PREM.has(id);return `<button class="pmini ${own?"own":""}" style="--sc:${st.col}" data-a="${own?"stOpen":"premium"}" data-v="${id}"><span class="sart2">${KEYART(id)}</span><span class="pmt"><b>${st.n}</b><small>${own?PZ("Açık","Unlocked"):prPrice(id)}</small></span></button>`}).join("")}</div><ul class="pticks"><li>${PZ(`${chTotal()} bölüm sinematik hikâye`,`${chTotal()} chapters of cinematic story`)}</li><li>${PZ("Bütün reklamlar kalkar","All ads removed")}</li><li>${PZ("Tek seferlik ödeme, abonelik yok","One-time payment, no subscription")}</li></ul><button class="pri pbig pshine" data-a="pbuy" data-v="all"><span>${PZ("Tüm Hikâyeleri Aç","Unlock All Stories")} · ${prPrice("all")}</span>${w.off?`<small><s>${w.was}</s> -%${w.off}</small>`:""}</button><p class="pnote" id="pmsg"></p><button class="plink" data-a="prestore">${PZ("Satın alımları geri yükle","Restore purchases")}</button></div><button class="ghost" data-a="close">${PZ("Belki sonra","Maybe later")}</button>`)}
 function stOpen(id){initBosses();const st=STORIES[id];if(G.story&&G.story.id!==id){showEvt({t:"Another story is in progress",d:`You're currently in the "${STORIES[G.story.id].n}" story. If you start a new story, your progress in that story will be reset.`,o:[["Start new story",()=>{G.story=null;stOpen(id)}],["Cancel",()=>{}]]});return}
  if(G.c&&!(G.c.L&&G.c.L.story)){toast("Finish the active case first.");return}
  if(!G.story)G.story={id,ch:0,i:0,phase:"pre",v:{},cnt:st.cnt.v,res:null,rep:null};
@@ -5616,5 +5828,44 @@ try{if(sessionStorage.getItem("ga_resume")){sessionStorage.removeItem("ga_resume
 render();
 }
 </script>
+<style id="ux105">
+body.kb #nav,body.kb .nav{display:none!important}
+.pbn img.kimg{height:180px;border-radius:12px}
+.iov.cine{z-index:400;overflow-y:auto;-webkit-overflow-scrolling:touch;place-items:start center;padding:0}
+.iov.cine .lbx{position:fixed}
+.iov.cine .ivin{padding:calc(max(9vh,130px) + env(safe-area-inset-top,0px)) 20px calc(9vh + 24px + env(safe-area-inset-bottom,0px));gap:9px;min-height:100%}
+.iov.cine .ibeg{position:sticky;bottom:calc(9vh + 12px + env(safe-area-inset-bottom,0px));z-index:6;min-width:240px;box-shadow:0 12px 30px #000,0 0 0 6px #0a0306cc}
+@media (max-height:780px){.iov.cine .ienv{font-size:36px}.iov.cine .il{font-size:15.5px;line-height:1.42}.iov.cine .iwh span:last-child{font-size:14px}.iov.cine .ivin{gap:7px}}
+.lban{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid #d8b46f66;background:linear-gradient(135deg,#2a1d10f2,#120c08f2);color:var(--ink,#eee);text-align:left;box-shadow:0 8px 24px #0008, inset 0 0 0 1px #ffffff08;cursor:pointer}
+.lban .lbi{width:46px;height:46px;flex:none;display:grid;place-items:center;filter:drop-shadow(0 2px 4px #000)}
+.lban .lbi svg{width:46px;height:46px}
+.lban .lbt{flex:1;display:grid;gap:3px}.lban b{font-family:Cinzel,serif;font-size:15.5px;color:#f0d79c;letter-spacing:.3px}.lban small{opacity:.75;font-size:13px}
+.lban .lba{font-size:30px;color:#d8b46f;line-height:1}
+.lvhead{margin:6px 0 14px}.lvhead h1{font-family:Cinzel,serif}.lvhead p{opacity:.78;margin-top:6px}
+#sltr{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;padding:max(26px,env(safe-area-inset-top)) 16px 20px;overflow:auto}
+#sltr .slbg{position:fixed;inset:0;background:#000b;opacity:0;transition:opacity .4s}
+#sltr.on .slbg{opacity:1}
+#sltr .slcard{position:relative;width:min(440px,100%);margin-top:4vh;padding:30px 24px 18px;border-radius:6px;color:#2b1b0c;
+ background:radial-gradient(ellipse at 30% 20%,#f3e6c6 0%,#e2cb9a 60%,#c7a56b 100%);box-shadow:0 30px 60px -10px #000d,inset 0 0 50px #7a54286e,inset 0 0 3px #5a3c1a;
+ transform:translateY(-130vh) rotate(-12deg);opacity:.2}
+#sltr.on .slcard{animation:sldrop .95s cubic-bezier(.2,.9,.25,1.12) forwards}
+#sltr.off .slcard{transition:transform .4s ease-in,opacity .4s;transform:translateY(-120vh) rotate(8deg);opacity:0}
+#sltr.off .slbg{opacity:0}
+@keyframes sldrop{0%{transform:translateY(-130vh) rotate(-12deg);opacity:.2}62%{transform:translateY(14px) rotate(2deg);opacity:1}80%{transform:translateY(-6px) rotate(-1.4deg)}100%{transform:translateY(0) rotate(-1deg);opacity:1}}
+#sltr .slcard:before{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(17deg,#0000 0 3px,#7a5a3012 3px 4px);pointer-events:none}
+#sltr .slstamp{position:absolute;right:16px;top:14px;transform:rotate(7deg);border:2px dashed #8a1d14b0;color:#8a1d14d0;font:700 12px Cinzel,serif;letter-spacing:1.5px;padding:5px 8px}
+#sltr .slseal{position:absolute;left:50%;top:-30px;width:62px;height:62px;margin-left:-31px;filter:drop-shadow(0 4px 6px #0009)}
+#sltr .slseal svg{width:62px;height:62px}
+#sltr .slto{font-family:"Spectral",serif;font-style:italic;font-size:17px;margin-top:6px}
+#sltr .slbig{font-family:Cinzel,serif;font-weight:700;font-size:21px;line-height:1.3;margin:10px 0 10px;color:#4a120c}
+#sltr .sltx{font-family:"Spectral",serif;font-size:16.5px;line-height:1.5}
+#sltr .slfrom{font-family:"Spectral",serif;font-style:italic;text-align:right;margin:8px 0 14px;font-size:16px}
+#sltr .slstory{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border-radius:10px;border:1px solid #6b4a2266;background:#1a120cdd;color:#f3e6c6;text-align:left}
+#sltr .slart{width:84px;height:84px;flex:none;border-radius:8px;overflow:hidden;display:block}
+#sltr .slart img,#sltr .slart svg{width:100%;height:100%;object-fit:cover;display:block}
+#sltr .slinfo{display:grid;gap:4px}#sltr .slinfo b{font-family:Cinzel,serif;font-size:15.5px;color:#f0d79c}#sltr .slinfo small{opacity:.8;font-size:12.5px}
+#sltr .slgo{width:100%;margin-top:12px}#sltr .slno{width:100%;margin-top:6px;color:#4a3420}
+</style>
+<script>(function(){var t;function isIn(e){return e&&e.id==="ci"}document.addEventListener("focusin",function(e){if(isIn(e.target)){clearTimeout(t);document.body.classList.add("kb")}});document.addEventListener("focusout",function(e){if(isIn(e.target)){clearTimeout(t);t=setTimeout(function(){if(!isIn(document.activeElement))document.body.classList.remove("kb")},350)}});})();</script>
 </body>
 </html>
