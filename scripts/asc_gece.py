@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Mağaza görselleri yeni yaratık çizimleriyle yenilendi\n• Küçük iyileştirmeler ve hata düzeltmeleri",
-    'en-US': "• Store visuals refreshed with the new creature art\n• Minor improvements and bug fixes",
+    'tr': "• Vakalar sekmesi artık doğrudan gelen mektuplarla açılıyor\n• Telsizde ortağın sorularına çok daha isabetli cevap veriyor; gereksiz sohbet azaldı\n• Telsizde yazarken alt menü artık kaymıyor\n• Yeni: Hurdacı Walt'tan acil mektuplar\n• Hata düzeltmeleri ve iyileştirmeler",
+    'en-US': "• The Cases tab now opens straight to your incoming letters\n• Your partner answers questions on the radio much more accurately, with less idle chatter\n• The bottom menu no longer jumps while typing on the radio\n• New: urgent letters from Junkyard Walt\n• Bug fixes and improvements",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
