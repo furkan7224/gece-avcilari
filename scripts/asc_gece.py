@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Yepyeni av sistemi: avları artık kendin oynuyorsun!\n• Karanlıkta fenerle iz sür, yaratığı adım adım takip et\n• Şeytan kapanını parmağınla çiz, kovma duasını oku; yaratık her satıra tepki veriyor\n• Gerçekçi mekânlar, yeni yaratık pozları ve seslendirme\n• Hikâye modlarının avları da yeni sistemle\n• Hata düzeltmeleri ve iyileştirmeler",
-    'en-US': "• A brand-new hunt system: you now play every hunt yourself!\n• Track clues in the dark with your flashlight and stalk the creature step by step\n• Draw the devil's trap with your finger and read the exorcism as the creature reacts to every line\n• Realistic locations, new creature poses and voice acting\n• Story-mode hunts use the new system too\n• Bug fixes and improvements",
+    'tr': "• 4 yeni boss avı: Kavşak Kraliçesi, Yüzsüz İblis, ele geçirilmiş ortak ve Mühür Bekçisi Azazel\n• Cephanelik yenilendi: tüm silah, ekipman ve kimlikler gerçekçi görsellerle\n• Garaj yenilendi: tüm arabalar sinematik görünümde\n• Av sesleri iyileştirildi, tiz ve yorucu efektler kaldırıldı\n• Hata düzeltmeleri ve iyileştirmeler",
+    'en-US': "• 4 new boss hunts: the Crossroads Queen, the Faceless Demon, a possessed partner and Azazel the Seal Keeper\n• Armory redesigned: every weapon, gear item and ID now has realistic art\n• Garage redesigned: every car has a cinematic look\n• Improved hunt audio, harsh high-pitched effects removed\n• Bug fixes and improvements",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)

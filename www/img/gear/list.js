@@ -1,1 +1,1 @@
-window.GA_GEAR=[];
+window.GA_GEAR=["amulet", "blade", "borax", "brass", "bronze", "car_boga", "car_golge", "car_kuzgun", "car_prens", "car_van", "deadblood", "emf", "exorcism", "fire", "flamer", "gold", "holy", "id_fed", "id_forest", "id_health", "id_pol", "id_press", "id_priest", "iron", "knife", "lamb", "laptop", "machete", "medkit", "pistol", "radio", "rifle", "salt", "shotgun", "silver", "silvershot", "stake", "trap"];
