@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• 4 yeni boss avı: Kavşak Kraliçesi, Yüzsüz İblis, ele geçirilmiş ortak ve Mühür Bekçisi Azazel\n• Cephanelik yenilendi: tüm silah, ekipman ve kimlikler gerçekçi görsellerle\n• Garaj yenilendi: tüm arabalar sinematik görünümde\n• Av sesleri iyileştirildi, tiz ve yorucu efektler kaldırıldı\n• Hata düzeltmeleri ve iyileştirmeler",
-    'en-US': "• 4 new boss hunts: the Crossroads Queen, the Faceless Demon, a possessed partner and Azazel the Seal Keeper\n• Armory redesigned: every weapon, gear item and ID now has realistic art\n• Garage redesigned: every car has a cinematic look\n• Improved hunt audio, harsh high-pitched effects removed\n• Bug fixes and improvements",
+    'tr': "• Sığınak yenilendi: motelin önündeki aracın sinematik, gerçekçi görüntüsü\n• Soruşturma mekânları yenilendi: morg, olay yeri, tanıklar, arşiv, saha keşfi ve bar artık gerçekçi görsellerle\n• Görsel iyileştirmeler ve hata düzeltmeleri",
+    'en-US': "• Redesigned hideout: a cinematic, realistic view of your car outside the motel\n• Redesigned investigation locations: morgue, crime scene, witnesses, archive, field search and bar now have realistic art\n• Visual improvements and bug fixes",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
