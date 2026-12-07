@@ -1,1 +1,1 @@
-window.GA_UI=["hero_boga", "hero_golge", "hero_kuzgun", "hero_prens", "hero_van", "loc_arsiv", "loc_bar", "loc_morg", "loc_olay", "loc_saha", "loc_tanik"];
+window.GA_UI=["hero_boga", "hero_golge", "hero_kuzgun", "hero_prens", "hero_van", "loc_arsiv", "loc_bar", "loc_morg", "loc_olay", "loc_saha", "loc_tanik", "p_cole", "p_kerem", "p_mara"];

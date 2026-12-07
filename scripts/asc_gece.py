@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Sığınak yenilendi: motelin önündeki aracın sinematik, gerçekçi görüntüsü\n• Soruşturma mekânları yenilendi: morg, olay yeri, tanıklar, arşiv, saha keşfi ve bar artık gerçekçi görsellerle\n• Görsel iyileştirmeler ve hata düzeltmeleri",
-    'en-US': "• Redesigned hideout: a cinematic, realistic view of your car outside the motel\n• Redesigned investigation locations: morgue, crime scene, witnesses, archive, field search and bar now have realistic art\n• Visual improvements and bug fixes",
+    'tr': "• Ortaklar yenilendi: Cole, Mara ve Kerem artık gerçekçi sinematik portrelerle\n• Sığınak yenilendi: motelin önündeki aracın sinematik görüntüsü\n• Soruşturma mekânları gerçekçi görsellerle yenilendi\n• Görsel iyileştirmeler ve hata düzeltmeleri",
+    'en-US': "• Redesigned partners: Cole, Mara and Kerem now have realistic cinematic portraits\n• Redesigned hideout with a cinematic view of your car at the motel\n• Investigation locations redesigned with realistic art\n• Visual improvements and bug fixes",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
