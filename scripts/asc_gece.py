@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Ortaklar yenilendi: Cole, Mara ve Kerem artık gerçekçi sinematik portrelerle\n• Sığınak yenilendi: motelin önündeki aracın sinematik görüntüsü\n• Soruşturma mekânları gerçekçi görsellerle yenilendi\n• Görsel iyileştirmeler ve hata düzeltmeleri",
-    'en-US': "• Redesigned partners: Cole, Mara and Kerem now have realistic cinematic portraits\n• Redesigned hideout with a cinematic view of your car at the motel\n• Investigation locations redesigned with realistic art\n• Visual improvements and bug fixes",
+    'tr': "• Hikâye modlarının ilk bölümü artık ücretsiz: dene, beğenirsen devamını aç\n• Ortaklar, sığınak ve soruşturma mekânları gerçekçi sinematik görsellerle yenilendi\n• Görsel iyileştirmeler ve hata düzeltmeleri",
+    'en-US': "• The first chapter of every story mode is now free: try it, unlock the rest if you love it\n• Partners, hideout and investigation locations redesigned with realistic cinematic art\n• Visual improvements and bug fixes",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
@@ -254,7 +254,40 @@ def setup_version(v):
                         'relationships': {'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': vid}}}}})['data']['id']
         log('Mağaza metni:', loc)
         upload_shots(lid, loc)
+        try:
+            upload_preview(lid, loc)
+        except SystemExit:
+            raise
+        except Exception as e:
+            log('Önizleme yüklenemedi:', loc, str(e)[:200])
     review_detail(vid)
+
+
+PREVIEW = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'magaza', 'preview', 'tr.mp4')
+def upload_preview(lid, loc):
+    if not os.path.exists(PREVIEW):
+        return
+    sets = call('GET', f'/v1/appStoreVersionLocalizations/{lid}/appPreviewSets')['data']
+    st = next((s for s in sets if s['attributes']['previewType'] == 'IPHONE_67'), None)
+    if st is None:
+        st = call('POST', '/v1/appPreviewSets', {'data': {'type': 'appPreviewSets', 'attributes': {'previewType': 'IPHONE_67'},
+                  'relationships': {'appStoreVersionLocalization': {'data': {'type': 'appStoreVersionLocalizations', 'id': lid}}}}})['data']
+    have = call('GET', f"/v1/appPreviewSets/{st['id']}/appPreviews")['data']
+    if have and not os.environ.get('FORCE_PREVIEW'):
+        log('Önizleme videosu zaten var:', loc); return
+    for h in have:
+        call('DELETE', f"/v1/appPreviews/{h['id']}", soft=True)
+    data = open(PREVIEW, 'rb').read()
+    pv = call('POST', '/v1/appPreviews', {'data': {'type': 'appPreviews', 'attributes': {'fileName': 'preview.mp4', 'fileSize': len(data), 'mimeType': 'video/mp4', 'previewFrameTimeCode': '00:00:12:00'},
+              'relationships': {'appPreviewSet': {'data': {'type': 'appPreviewSets', 'id': st['id']}}}}})['data']
+    for op in pv['attributes']['uploadOperations']:
+        hdr = {h['name']: h['value'] for h in op.get('requestHeaders', [])}
+        r = requests.request(op['method'], op['url'], data=data[op['offset']:op['offset'] + op['length']], headers=hdr)
+        if r.status_code >= 300:
+            raise RuntimeError(f'yükleme {r.status_code} {r.text[:200]}')
+    call('PATCH', f"/v1/appPreviews/{pv['id']}", {'data': {'type': 'appPreviews', 'id': pv['id'], 'attributes': {
+        'uploaded': True, 'sourceFileChecksum': hashlib.md5(data).hexdigest()}}})
+    log('Önizleme videosu yüklendi:', loc)
 
 
 def upload_shots(lid, loc):
