@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Hikâye modlarının ilk bölümü artık ücretsiz: dene, beğenirsen devamını aç\n• Ortaklar, sığınak ve soruşturma mekânları gerçekçi sinematik görsellerle yenilendi\n• Görsel iyileştirmeler ve hata düzeltmeleri",
-    'en-US': "• The first chapter of every story mode is now free: try it, unlock the rest if you love it\n• Partners, hideout and investigation locations redesigned with realistic cinematic art\n• Visual improvements and bug fixes",
+    'tr': "• Hikâye modları baştan yenilendi: tüm sahneler sinematik, gerçekçi görsellerle\n• Kara Sefer, Lilit, Sariel, Azazel, Yaşlı Ruth ve tüm hikâye karakterleri artık gerçekçi portrelerle konuşuyor\n• Yeni diyalog ekranı ve görsel iyileştirmeler",
+    'en-US': "• Story modes rebuilt: every scene now has cinematic, realistic art\n• The Black Herald, Lilith, Sariel, Azazel, Old Ruth and every story character now speak with realistic portraits\n• New dialogue screen and visual improvements",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
