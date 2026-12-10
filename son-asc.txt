@@ -21,7 +21,7 @@ Collecting pycparser (from cffi>=2.0.0->cryptography)
   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 82.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 142.6 MB/s  0:00:00
 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
 Downloading idna-3.21-py3-none-any.whl (69 kB)
@@ -32,149 +32,13 @@ Downloading pycparser-3.12-py3-none-any.whl (62 kB)
 Installing collected packages: urllib3, pyjwt, pycparser, idna, charset_normalizer, certifi, requests, cffi, cryptography
 
 Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-51.0.1 idna-3.21 pycparser-3.12 pyjwt-2.15.1 requests-2.34.2 urllib3-2.8.0
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
 • Uygulama kimliği: 6838212073
-HATA PATCH /v1/inAppPurchaseLocalizations/31eb64c1-71ec-4ae8-bc8b-9e8cb157d641 409 {
-  "errors" : [ {
-    "id" : "b614787b-bd4e-46fe-90a6-fd80408ef773",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
-  } ]
-}
-HATA PATCH /v1/inAppPurchaseLocalizations/e82e2cf1-e196-4e27-b0fc-6297c50028f3 409 {
-  "errors" : [ {
-    "id" : "1036c15c-f561-4e88-813a-8c34854144a6",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
-  } ]
-}
-HATA PATCH /v1/inAppPurchaseLocalizations/86e54177-a658-4f76-ac50-f4f4afd511b2 409 {
-  "errors" : [ {
-    "id" : "109665f8-95b6-4b33-9fae-0604ca71626b",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
-  } ]
-}
-HATA PATCH /v1/inAppPurchaseLocalizations/40c305f6-d4c9-4b73-87e3-25e0751f90cb 409 {
-  "errors" : [ {
-    "id" : "2b95fdb6-778e-451e-a25b-6b3d81d0ddec",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
-  } ]
-}
-HATA PATCH /v1/inAppPurchaseLocalizations/df230d3e-8d8d-4578-8ba6-9586ea34d826 409 {
-  "errors" : [ {
-    "id" : "267fd0f6-9689-43d2-a941-84533139e0ea",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
-  } ]
-}
-HATA PATCH /v1/inAppPurchaseLocalizations/6c46c45c-1904-4c6a-b740-8c90841ae97c 409 {
-  "errors" : [ {
-    "id" : "9f4c6c7c-1d9a-4257-a48d-eaa0121d39ae",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
-  } ]
-}
-HATA PATCH /v1/inAppPurchaseLocalizations/50045382-f40e-4b90-aaee-0c88ae257233 409 {
-  "errors" : [ {
-    "id" : "ac928166-2424-4323-9079-1718a945a90b",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
-  } ]
-}
-HATA PATCH /v1/inAppPurchaseLocalizations/0bd201a5-d682-4380-9600-a4b663b4c9ec 409 {
-  "errors" : [ {
-    "id" : "1d6cf3fb-5d86-40ab-be0a-0a92984aa994",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
-  } ]
-}
-HATA PATCH /v1/inAppPurchaseLocalizations/7b91c01f-6fb4-423b-9c51-53e096c8312a 409 {
-  "errors" : [ {
-    "id" : "6e5c68e0-df57-4690-a82a-b54daab4f1fa",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
-  } ]
-}
-HATA PATCH /v1/inAppPurchaseLocalizations/1bb19bf1-50e5-48c4-8890-a9c9cfad828b 409 {
-  "errors" : [ {
-    "id" : "4d687e17-76f4-48ea-a725-42f23317380f",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
-  } ]
-}
-• IAP durum: com.gulergamestudios.geceavcilari.story_all APPROVED
-• IAP durum: com.gulergamestudios.geceavcilari.story_olum APPROVED
-• IAP durum: com.gulergamestudios.geceavcilari.story_anlasma APPROVED
-• IAP durum: com.gulergamestudios.geceavcilari.story_kayip APPROVED
-• IAP durum: com.gulergamestudios.geceavcilari.story_muhur APPROVED
-• Geçerli yapı yok: [('25', 'VALID')]
-• Geçerli yapı yok: [('25', 'VALID')]
-• Geçerli yapı yok: [('25', 'VALID')]
-• Geçerli yapı yok: [('25', 'VALID')]
-• Yapı 1.0.11 ( 26 )
-• Mağaza metni: tr
-• Ekran görüntüleri zaten yüklü: tr
-• Önizleme videosu zaten var: tr
-• Mağaza metni: en-US
-• Ekran görüntüleri zaten yüklü: en-US
-• Önizleme videosu zaten var: en-US
-• İnceleme bilgileri: iletişim Büyük Yemin’den kopyalandı
-• Yapı sürüme bağlandı
-• GÖNDERİLDİ: sürüm 1.0.11 Apple incelemesine gitti
 • Yaş: kumar(sim)= NONE kumar= False reklam= True korku= FREQUENT_OR_INTENSE
 • Uygulama Gece Avcıları: Doğaüstü Av com.gulergamestudios.geceavcilari
-• Sürüm 1.0.11 WAITING_FOR_REVIEW AFTER_APPROVAL
+• Sürüm 1.0.11 READY_FOR_SALE AFTER_APPROVAL
 • Sürüm 1.0.10 READY_FOR_SALE AFTER_APPROVAL
 • Sürüm 1.0.7 READY_FOR_SALE AFTER_APPROVAL
 • Sürüm 1.0.5 READY_FOR_SALE AFTER_APPROVAL
@@ -184,8 +48,8 @@ HATA PATCH /v1/inAppPurchaseLocalizations/1bb19bf1-50e5-48c4-8890-a9c9cfad828b 4
 • Yapı 24 VALID
 • Yapı 23 VALID
 • Yapı 22 VALID
-• İnceleme kaydı 95441dd1-e915-4205-b9d3-d148a742c81b WAITING_FOR_REVIEW 2026-12-09T14:36:13.082Z
-•    öğe OTU0NDFkZDEtZTkxNS00MjA1LWI5ZDMtZDE0OGE3NDJjODFifDZ8ODk3Mjk4NzI5 READY_FOR_REVIEW
+• İnceleme kaydı 95441dd1-e915-4205-b9d3-d148a742c81b COMPLETE 2026-12-09T14:36:13.082Z
+•    öğe OTU0NDFkZDEtZTkxNS00MjA1LWI5ZDMtZDE0OGE3NDJjODFifDZ8ODk3Mjk4NzI5 APPROVED
 • İnceleme kaydı 4ccba9be-dd1c-4c28-a79e-003214784a6c COMPLETE 2026-12-09T14:12:37.011Z
 •    öğe NGNjYmE5YmUtZGQxYy00YzI4LWE3OWUtMDAzMjE0Nzg0YTZjfDZ8ODk3Mjk4NzI5 REMOVED
 • İnceleme kaydı 86b009b4-75b4-4ab7-ba02-5b205f0b1691 COMPLETE 2026-12-07T14:30:22.228Z
