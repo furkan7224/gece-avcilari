@@ -1,5 +1,5 @@
-durum: cancelled
-adımlar: {"s01": "success", "s02": "cancelled"}
+durum: success
+adımlar: {"s01": "success", "s02": "success"}
 -----
 Collecting pyjwt
   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
@@ -21,7 +21,7 @@ Collecting pycparser (from cffi>=2.0.0->cryptography)
   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 105.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 102.0 MB/s  0:00:00
 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
 Downloading idna-3.21-py3-none-any.whl (69 kB)
@@ -38,7 +38,7 @@ Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cr
 • Uygulama kimliği: 6838212073
 HATA PATCH /v1/inAppPurchaseLocalizations/31eb64c1-71ec-4ae8-bc8b-9e8cb157d641 409 {
   "errors" : [ {
-    "id" : "853c05f0-e7aa-478b-a9ce-1747382ee068",
+    "id" : "04d10666-956f-414f-b507-b24d61cd309a",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -50,7 +50,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/31eb64c1-71ec-4ae8-bc8b-9e8cb157d641 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/e82e2cf1-e196-4e27-b0fc-6297c50028f3 409 {
   "errors" : [ {
-    "id" : "2b71d06e-a5a9-4d24-8cf9-5a8ee19ad949",
+    "id" : "05c55976-4589-400b-8284-3a4a546eda3a",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -60,45 +60,9 @@ HATA PATCH /v1/inAppPurchaseLocalizations/e82e2cf1-e196-4e27-b0fc-6297c50028f3 4
     }
   } ]
 }
-• IAP oluşturuldu: com.gulergamestudios.geceavcilari.story_turk
-• IAP fiyatı: com.gulergamestudios.geceavcilari.story_turk 1.99 USD
-• IAP ülkeleri: tümü com.gulergamestudios.geceavcilari.story_turk
-• IAP inceleme görüntüsü yüklendi: com.gulergamestudios.geceavcilari.story_turk
-• IAP oluşturuldu: com.gulergamestudios.geceavcilari.story_all_back
-• IAP fiyatı: com.gulergamestudios.geceavcilari.story_all_back 4.19 USD
-• IAP ülkeleri: tümü com.gulergamestudios.geceavcilari.story_all_back
-• IAP inceleme görüntüsü yüklendi: com.gulergamestudios.geceavcilari.story_all_back
-• IAP oluşturuldu: com.gulergamestudios.geceavcilari.story_turk_deal
-• IAP fiyatı: com.gulergamestudios.geceavcilari.story_turk_deal 1.39 USD
-• IAP ülkeleri: tümü com.gulergamestudios.geceavcilari.story_turk_deal
-• IAP inceleme görüntüsü yüklendi: com.gulergamestudios.geceavcilari.story_turk_deal
-• IAP oluşturuldu: com.gulergamestudios.geceavcilari.story_olum_deal
-• IAP fiyatı: com.gulergamestudios.geceavcilari.story_olum_deal 1.39 USD
-• IAP ülkeleri: tümü com.gulergamestudios.geceavcilari.story_olum_deal
-• IAP inceleme görüntüsü yüklendi: com.gulergamestudios.geceavcilari.story_olum_deal
-• IAP oluşturuldu: com.gulergamestudios.geceavcilari.story_anlasma_deal
-• IAP fiyatı: com.gulergamestudios.geceavcilari.story_anlasma_deal 1.39 USD
-• IAP ülkeleri: tümü com.gulergamestudios.geceavcilari.story_anlasma_deal
-• IAP inceleme görüntüsü yüklendi: com.gulergamestudios.geceavcilari.story_anlasma_deal
-• IAP oluşturuldu: com.gulergamestudios.geceavcilari.story_kayip_deal
-• IAP fiyatı: com.gulergamestudios.geceavcilari.story_kayip_deal 1.39 USD
-• IAP ülkeleri: tümü com.gulergamestudios.geceavcilari.story_kayip_deal
-• IAP inceleme görüntüsü yüklendi: com.gulergamestudios.geceavcilari.story_kayip_deal
-• IAP oluşturuldu: com.gulergamestudios.geceavcilari.story_muhur_deal
-• IAP fiyatı: com.gulergamestudios.geceavcilari.story_muhur_deal 1.39 USD
-• IAP ülkeleri: tümü com.gulergamestudios.geceavcilari.story_muhur_deal
-• IAP inceleme görüntüsü yüklendi: com.gulergamestudios.geceavcilari.story_muhur_deal
-• IAP oluşturuldu: com.gulergamestudios.geceavcilari.muska_3
-• IAP fiyatı: com.gulergamestudios.geceavcilari.muska_3 0.99 USD
-• IAP ülkeleri: tümü com.gulergamestudios.geceavcilari.muska_3
-• IAP inceleme görüntüsü yüklendi: com.gulergamestudios.geceavcilari.muska_3
-• IAP oluşturuldu: com.gulergamestudios.geceavcilari.muska_10
-• IAP fiyatı: com.gulergamestudios.geceavcilari.muska_10 2.49 USD
-• IAP ülkeleri: tümü com.gulergamestudios.geceavcilari.muska_10
-• IAP inceleme görüntüsü yüklendi: com.gulergamestudios.geceavcilari.muska_10
 HATA PATCH /v1/inAppPurchaseLocalizations/86e54177-a658-4f76-ac50-f4f4afd511b2 409 {
   "errors" : [ {
-    "id" : "78038add-2ade-4fdb-b2b9-7575e1e90e96",
+    "id" : "985d9baf-6a94-4fa5-a20e-7a5d07c9b53b",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -110,7 +74,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/86e54177-a658-4f76-ac50-f4f4afd511b2 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/40c305f6-d4c9-4b73-87e3-25e0751f90cb 409 {
   "errors" : [ {
-    "id" : "1e8112a7-5470-443d-b492-1a33b4c2066d",
+    "id" : "25efe657-3f67-4330-9e73-33ee083c5108",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -122,7 +86,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/40c305f6-d4c9-4b73-87e3-25e0751f90cb 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/df230d3e-8d8d-4578-8ba6-9586ea34d826 409 {
   "errors" : [ {
-    "id" : "55b4dcf2-5aa0-4db6-8b01-be642733bcf1",
+    "id" : "d671588f-e450-4d96-ab92-d099757f2d0a",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -134,7 +98,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/df230d3e-8d8d-4578-8ba6-9586ea34d826 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/6c46c45c-1904-4c6a-b740-8c90841ae97c 409 {
   "errors" : [ {
-    "id" : "b11cac30-4cef-4253-895f-aab43e8ee344",
+    "id" : "ce078b41-3967-4d19-b391-eb70e2c34d3b",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -146,7 +110,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/6c46c45c-1904-4c6a-b740-8c90841ae97c 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/50045382-f40e-4b90-aaee-0c88ae257233 409 {
   "errors" : [ {
-    "id" : "5bcbffd2-df1d-40e3-a959-5f036ac3ecd9",
+    "id" : "2691e204-57f0-46f1-b231-9d19cbe02031",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -158,7 +122,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/50045382-f40e-4b90-aaee-0c88ae257233 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/0bd201a5-d682-4380-9600-a4b663b4c9ec 409 {
   "errors" : [ {
-    "id" : "9b1c61a4-db62-4954-aaea-8f99d08ca6f8",
+    "id" : "30d93d8b-7b82-48d0-a523-2b5fc8cc95b1",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -170,7 +134,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/0bd201a5-d682-4380-9600-a4b663b4c9ec 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/0910ae77-6a7f-4591-8687-f0895401b10f 409 {
   "errors" : [ {
-    "id" : "4ed180f0-076c-4471-b479-835c99781497",
+    "id" : "0bdeca15-6785-43ad-af03-4bef8ba044f5",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -179,7 +143,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/0910ae77-6a7f-4591-8687-f0895401b10f 4
       "pointer" : "/data/id"
     }
   }, {
-    "id" : "ed9c5f03-106b-4114-af0a-9dc9809a1767",
+    "id" : "09906df4-4089-41e0-b4f2-387440a5358e",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -191,7 +155,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/0910ae77-6a7f-4591-8687-f0895401b10f 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/4dcc07e2-c445-484b-92a5-3ff4b3e54298 409 {
   "errors" : [ {
-    "id" : "fd1e23d8-6443-46ef-bb1c-3c3978577ce6",
+    "id" : "eeceadd9-6998-41cf-a8c4-b6b0b9ad02d0",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -200,7 +164,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/4dcc07e2-c445-484b-92a5-3ff4b3e54298 4
       "pointer" : "/data/id"
     }
   }, {
-    "id" : "03fdac83-da08-407b-aef0-2c896e1b058e",
+    "id" : "4f4b79e8-52e8-4c10-aedf-3a9d48e1e110",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -212,7 +176,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/4dcc07e2-c445-484b-92a5-3ff4b3e54298 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/7b91c01f-6fb4-423b-9c51-53e096c8312a 409 {
   "errors" : [ {
-    "id" : "af605d95-12d3-4d76-b014-02c9a13835da",
+    "id" : "eff47c84-550b-411e-a97f-f094182a4c81",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -224,7 +188,7 @@ HATA PATCH /v1/inAppPurchaseLocalizations/7b91c01f-6fb4-423b-9c51-53e096c8312a 4
 }
 HATA PATCH /v1/inAppPurchaseLocalizations/1bb19bf1-50e5-48c4-8890-a9c9cfad828b 409 {
   "errors" : [ {
-    "id" : "d1502729-62ea-416b-9e73-d4269dd13790",
+    "id" : "cacf8aa9-1e28-40a1-90e6-cf67d9a8fb22",
     "status" : "409",
     "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
     "title" : "The provided entity contains a field that can not be modified in the current state",
@@ -249,104 +213,51 @@ HATA PATCH /v1/inAppPurchaseLocalizations/1bb19bf1-50e5-48c4-8890-a9c9cfad828b 4
 • IAP durum: com.gulergamestudios.geceavcilari.story_kayip APPROVED
 • IAP durum: com.gulergamestudios.geceavcilari.story_all_intro WAITING_FOR_REVIEW
 • IAP durum: com.gulergamestudios.geceavcilari.story_muhur APPROVED
-• Abonelik grubu oluşturuldu
-• Abonelik oluşturuldu: com.gulergamestudios.geceavcilari.hunter_pass_month
-• Abonelik ülkeleri: tümü
-• Abonelik fiyatları eklendi: 175 ülke, 2.99 USD tabanlı
-• Abonelik inceleme görüntüsü yüklendi
 • Abonelik durum: READY_TO_SUBMIT
 • Abonelik incelemeye: This subscription cannot be reviewed, please check associated errors.
-[{"id": "70e1a8d9-4c86-4385-8464-9a554fb115dc", "status": "409", "code": "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID", "title": "This subscription is not in a valid state.", "detail": "This subscription cannot be reviewed, please check associated errors.", "meta": {"associatedErrors": {"/v1/subscriptions/6845541680": [{"id": "e0b3c557-2639-4ea8-baf0-6c192909f337", "status": "409", "code": "STATE_ERROR.FIRST_SUBSCRIPTION_MUST_BE_SUBMITTED_ON_VERSION", "title": "The first subscription for an app must be submitted for review at the same time that you submit an app version."}]}}}]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
-• Geçerli yapı yok: [('29', 'VALID')]
+[{"id": "018adfd8-f692-4429-8749-e3305b69d34e", "status": "409", "code": "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID", "title": "This subscription is not in a valid state.", "detail": "This subscription cannot be reviewed, please check associated errors.", "meta": {"associatedErrors": {"/v1/subscriptions/6845541680": [{"id": "0671481f-7243-4627-94fa-12d3e34d16dd", "status": "409", "code": "STATE_ERROR.FIRST_SUBSCRIPTION_MUST_BE_SUBMITTED_ON_VERSION", "title": "The first subscription for an app must be submitted for review at the same time that you submit an app version."}]}}}]
+• Yapı 1.0.13 ( 29 )
+• Mağaza metni: tr
+• Ekran görüntüleri zaten yüklü: tr
+• Önizleme videosu zaten var: tr
+• Mağaza metni: en-US
+• Ekran görüntüleri zaten yüklü: en-US
+• Önizleme videosu zaten var: en-US
+• İnceleme bilgileri: iletişim Büyük Yemin’den kopyalandı
+• Yapı sürüme bağlandı
+• GÖNDERİLDİ: sürüm 1.0.13 Apple incelemesine gitti
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_turk tamam
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_all_back tamam
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_turk_deal tamam
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_olum_deal tamam
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_anlasma_deal tamam
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_kayip_deal tamam
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_muhur_deal tamam
+• IAP incelemeye: com.gulergamestudios.geceavcilari.muska_3 This in-app purchase cannot be reviewed, please check associated errors.
+[{"id": "e31b788d-7e85-4060-af9f-373e06fa77fd", "status": "409", "code": "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID", "title": "This in-app purchase is not in a valid state.", "detail": "This in-app purchase cannot be reviewed, please check associated errors.", "meta": {"associatedErrors": {"/v2/inAppPurchases/6845541571": [{"id": "7376800e-d2fe-4a14-9ece-93872ada4bc1", "status": "409", "code": "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION", "title": "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."}]}}}]
+• IAP incelemeye: com.gulergamestudios.geceavcilari.muska_10 This in-app purchase cannot be reviewed, please check associated errors.
+[{"id": "830aa2c7-740e-4812-8365-a72a70b96ed4", "status": "409", "code": "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID", "title": "This in-app purchase is not in a valid state.", "detail": "This in-app purchase cannot be reviewed, please check associated errors.", "meta": {"associatedErrors": {"/v2/inAppPurchases/6845541756": [{"id": "da29252d-09e2-4bb4-b262-c18a4b3b5e6c", "status": "409", "code": "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION", "title": "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."}]}}}]
+• Abonelik incelemeye: This subscription cannot be reviewed, please check associated errors.
+[{"id": "a6d4993d-f125-4339-bc41-a56436626e00", "status": "409", "code": "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID", "title": "This subscription is not in a valid state.", "detail": "This subscription cannot be reviewed, please check associated errors.", "meta": {"associatedErrors": {"/v1/subscriptions/6845541680": [{"id": "2aefbcda-6446-4b01-a5de-7f92f5474685", "status": "409", "code": "STATE_ERROR.FIRST_SUBSCRIPTION_MUST_BE_SUBMITTED_ON_VERSION", "title": "The first subscription for an app must be submitted for review at the same time that you submit an app version."}]}}}]
+• Yaş: kumar(sim)= NONE kumar= False reklam= True korku= FREQUENT_OR_INTENSE
+• Uygulama Gece Avcıları: Doğaüstü Av com.gulergamestudios.geceavcilari
+• Sürüm 1.0.13 WAITING_FOR_REVIEW AFTER_APPROVAL
+• Sürüm 1.0.11 READY_FOR_SALE AFTER_APPROVAL
+• Sürüm 1.0.10 READY_FOR_SALE AFTER_APPROVAL
+• Sürüm 1.0.7 READY_FOR_SALE AFTER_APPROVAL
+• Sürüm 1.0.5 READY_FOR_SALE AFTER_APPROVAL
+• Yapı 29 VALID
+• Yapı 28 VALID
+• Yapı 26 VALID
+• Yapı 25 VALID
+• Yapı 24 VALID
+• İnceleme kaydı 1577dd20-1e1e-43b4-8b33-2c127041f140 WAITING_FOR_REVIEW 2026-12-10T13:28:07.841Z
+•    öğe MTU3N2RkMjAtMWUxZS00M2I0LThiMzMtMmMxMjcwNDFmMTQwfDZ8ODk3MzgzNzk4 READY_FOR_REVIEW
+• İnceleme kaydı 3aaade52-8ddc-4b01-b11c-ff59953cefa0 COMPLETE 2026-12-10T11:41:13.431Z
+•    öğe M2FhYWRlNTItOGRkYy00YjAxLWIxMWMtZmY1OTk1M2NlZmEwfDZ8ODk3MzgzNzk4 REMOVED
+• İnceleme kaydı 95441dd1-e915-4205-b9d3-d148a742c81b COMPLETE 2026-12-09T14:36:13.082Z
+•    öğe OTU0NDFkZDEtZTkxNS00MjA1LWI5ZDMtZDE0OGE3NDJjODFifDZ8ODk3Mjk4NzI5 APPROVED
+• İnceleme kaydı 4ccba9be-dd1c-4c28-a79e-003214784a6c COMPLETE 2026-12-09T14:12:37.011Z
+•    öğe NGNjYmE5YmUtZGQxYy00YzI4LWE3OWUtMDAzMjE0Nzg0YTZjfDZ8ODk3Mjk4NzI5 REMOVED
+• İnceleme kaydı 86b009b4-75b4-4ab7-ba02-5b205f0b1691 COMPLETE 2026-12-07T14:30:22.228Z
+•    öğe ODZiMDA5YjQtNzViNC00YWI3LWJhMDItNWIyMDVmMGIxNjkxfDZ8ODk3MDI0MDcz APPROVED
