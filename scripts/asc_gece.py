@@ -88,8 +88,8 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Hikâye modları baştan yenilendi: tüm sahneler sinematik, gerçekçi görsellerle\n• Kara Sefer, Lilit, Sariel, Azazel, Yaşlı Ruth ve tüm hikâye karakterleri artık gerçekçi portrelerle konuşuyor\n• Yeni diyalog ekranı ve görsel iyileştirmeler",
-    'en-US': "• Story modes rebuilt: every scene now has cinematic, realistic art\n• The Black Herald, Lilith, Sariel, Azazel, Old Ruth and every story character now speak with realistic portraits\n• New dialogue screen and visual improvements",
+    'tr': "• Yeni avcılara özel fırsat: Tüm Hikâyeler 48 saat boyunca %20 indirimli\n• Hikâye kartları yeni sinematik afişlerle\n• Satın alma ekranları küçük ekranlı iPhone'lar için iyileştirildi\n• Hata düzeltmeleri",
+    'en-US': "• New hunter deal: All Stories 20% off for 48 hours\n• Story cards with new cinematic posters\n• Purchase screens improved for smaller iPhones\n• Bug fixes",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
