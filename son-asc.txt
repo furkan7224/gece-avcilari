@@ -21,7 +21,7 @@ Collecting pycparser (from cffi>=2.0.0->cryptography)
   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 142.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 210.9 MB/s  0:00:00
 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
 Downloading idna-3.21-py3-none-any.whl (69 kB)
@@ -36,18 +36,166 @@ Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cr
 [notice] A new release of pip is available: 26.3 -> 26.3.1
 [notice] To update, run: pip install --upgrade pip
 • Uygulama kimliği: 6838212073
+HATA PATCH /v1/inAppPurchaseLocalizations/31eb64c1-71ec-4ae8-bc8b-9e8cb157d641 409 {
+  "errors" : [ {
+    "id" : "fc80b43c-45e7-43e8-9d74-0f502c015ea8",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/e82e2cf1-e196-4e27-b0fc-6297c50028f3 409 {
+  "errors" : [ {
+    "id" : "76eea594-650b-42e0-9392-f4f0461d35aa",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/86e54177-a658-4f76-ac50-f4f4afd511b2 409 {
+  "errors" : [ {
+    "id" : "debcd65e-8b6f-4520-8bc0-67c27a8b915e",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/40c305f6-d4c9-4b73-87e3-25e0751f90cb 409 {
+  "errors" : [ {
+    "id" : "a686b6bf-0638-48bb-abe5-b4a1925020e6",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/df230d3e-8d8d-4578-8ba6-9586ea34d826 409 {
+  "errors" : [ {
+    "id" : "64ed2dde-f60b-4c52-ad7d-f1fc621ccbc4",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/6c46c45c-1904-4c6a-b740-8c90841ae97c 409 {
+  "errors" : [ {
+    "id" : "0cf98137-dcf9-47be-945a-0e53df6e3045",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/50045382-f40e-4b90-aaee-0c88ae257233 409 {
+  "errors" : [ {
+    "id" : "d7820b42-57c7-4076-964b-7cf465ecdd38",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/0bd201a5-d682-4380-9600-a4b663b4c9ec 409 {
+  "errors" : [ {
+    "id" : "05b9682f-0488-4603-b83b-f8c932531a68",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+• IAP oluşturuldu: com.gulergamestudios.geceavcilari.story_all_intro
+• IAP fiyatı: com.gulergamestudios.geceavcilari.story_all_intro 4.79 USD
+• IAP ülkeleri: tümü com.gulergamestudios.geceavcilari.story_all_intro
+• IAP inceleme görüntüsü yüklendi: com.gulergamestudios.geceavcilari.story_all_intro
+HATA PATCH /v1/inAppPurchaseLocalizations/7b91c01f-6fb4-423b-9c51-53e096c8312a 409 {
+  "errors" : [ {
+    "id" : "4e39e664-0543-4c4e-88ca-66b6ae1fb471",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+HATA PATCH /v1/inAppPurchaseLocalizations/1bb19bf1-50e5-48c4-8890-a9c9cfad828b 409 {
+  "errors" : [ {
+    "id" : "79058bf4-de40-40c1-8dd5-d2bf244d2ab9",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
+    }
+  } ]
+}
+• IAP durum: com.gulergamestudios.geceavcilari.story_all APPROVED
+• IAP durum: com.gulergamestudios.geceavcilari.story_olum APPROVED
+• IAP durum: com.gulergamestudios.geceavcilari.story_anlasma APPROVED
+• IAP durum: com.gulergamestudios.geceavcilari.story_kayip APPROVED
+• IAP durum: com.gulergamestudios.geceavcilari.story_all_intro MISSING_METADATA
+• IAP durum: com.gulergamestudios.geceavcilari.story_muhur APPROVED
+• Geçerli yapı yok: []
+• Geçerli yapı yok: []
+• Geçerli yapı yok: []
+• Geçerli yapı yok: []
+• Yapı 1.0.12 ( 28 )
+• Sürüm oluşturuldu 1.0.12
+• Mağaza metni: tr
+• Ekran görüntüleri zaten yüklü: tr
+• Önizleme videosu zaten var: tr
+• Mağaza metni: en-US
+• Ekran görüntüleri zaten yüklü: en-US
+• Önizleme videosu zaten var: en-US
+• İnceleme bilgileri: iletişim Büyük Yemin’den kopyalandı
+• Yapı sürüme bağlandı
+• GÖNDERİLDİ: sürüm 1.0.12 Apple incelemesine gitti
+• IAP incelemeye: com.gulergamestudios.geceavcilari.story_all_intro tamam
 • Yaş: kumar(sim)= NONE kumar= False reklam= True korku= FREQUENT_OR_INTENSE
 • Uygulama Gece Avcıları: Doğaüstü Av com.gulergamestudios.geceavcilari
+• Sürüm 1.0.12 WAITING_FOR_REVIEW AFTER_APPROVAL
 • Sürüm 1.0.11 READY_FOR_SALE AFTER_APPROVAL
 • Sürüm 1.0.10 READY_FOR_SALE AFTER_APPROVAL
 • Sürüm 1.0.7 READY_FOR_SALE AFTER_APPROVAL
 • Sürüm 1.0.5 READY_FOR_SALE AFTER_APPROVAL
-• Sürüm 1.0.4 READY_FOR_SALE AFTER_APPROVAL
+• Yapı 28 VALID
 • Yapı 26 VALID
 • Yapı 25 VALID
 • Yapı 24 VALID
 • Yapı 23 VALID
-• Yapı 22 VALID
+• İnceleme kaydı 3aaade52-8ddc-4b01-b11c-ff59953cefa0 WAITING_FOR_REVIEW 2026-12-10T11:41:13.431Z
+•    öğe M2FhYWRlNTItOGRkYy00YjAxLWIxMWMtZmY1OTk1M2NlZmEwfDZ8ODk3MzgzNzk4 READY_FOR_REVIEW
 • İnceleme kaydı 95441dd1-e915-4205-b9d3-d148a742c81b COMPLETE 2026-12-09T14:36:13.082Z
 •    öğe OTU0NDFkZDEtZTkxNS00MjA1LWI5ZDMtZDE0OGE3NDJjODFifDZ8ODk3Mjk4NzI5 APPROVED
 • İnceleme kaydı 4ccba9be-dd1c-4c28-a79e-003214784a6c COMPLETE 2026-12-09T14:12:37.011Z
@@ -56,5 +204,3 @@ Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cr
 •    öğe ODZiMDA5YjQtNzViNC00YWI3LWJhMDItNWIyMDVmMGIxNjkxfDZ8ODk3MDI0MDcz APPROVED
 • İnceleme kaydı e2709005-92fe-47af-8270-4ba4498507c2 COMPLETE 2026-12-07T07:57:22.503Z
 •    öğe ZTI3MDkwMDUtOTJmZS00N2FmLTgyNzAtNGJhNDQ5ODUwN2MyfDZ8ODk3MDI0MDcz REMOVED
-• İnceleme kaydı 8ebf15b0-669e-4f81-8e69-f679e03a7f25 COMPLETE 2026-12-06T15:20:04.757Z
-•    öğe OGViZjE1YjAtNjY5ZS00ZjgxLThlNjktZjY3OWUwM2E3ZjI1fDZ8ODk3MDI0MDcz REMOVED
