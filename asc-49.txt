@@ -1,0 +1,60 @@
+durum: success
+adımlar: {"s01": "success", "s02": "success"}
+-----
+Collecting pyjwt
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting cryptography
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting requests
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting cffi>=2.0.0 (from cryptography)
+  Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 302.9 MB/s  0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: urllib3, pyjwt, pycparser, idna, charset_normalizer, certifi, requests, cffi, cryptography
+
+Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-51.0.1 idna-3.21 pycparser-3.12 pyjwt-2.15.1 requests-2.34.2 urllib3-2.8.0
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+• Uygulama kimliği: 6838212073
+• Yaş: kumar(sim)= NONE kumar= False reklam= True korku= FREQUENT_OR_INTENSE
+• Uygulama Gece Avcıları: Doğaüstü Av com.gulergamestudios.geceavcilari
+• Sürüm 1.0.12 WAITING_FOR_REVIEW AFTER_APPROVAL
+• Sürüm 1.0.11 READY_FOR_SALE AFTER_APPROVAL
+• Sürüm 1.0.10 READY_FOR_SALE AFTER_APPROVAL
+• Sürüm 1.0.7 READY_FOR_SALE AFTER_APPROVAL
+• Sürüm 1.0.5 READY_FOR_SALE AFTER_APPROVAL
+• Yapı 28 VALID
+• Yapı 26 VALID
+• Yapı 25 VALID
+• Yapı 24 VALID
+• Yapı 23 VALID
+• İnceleme kaydı 3aaade52-8ddc-4b01-b11c-ff59953cefa0 WAITING_FOR_REVIEW 2026-12-10T11:41:13.431Z
+•    öğe M2FhYWRlNTItOGRkYy00YjAxLWIxMWMtZmY1OTk1M2NlZmEwfDZ8ODk3MzgzNzk4 READY_FOR_REVIEW
+• İnceleme kaydı 95441dd1-e915-4205-b9d3-d148a742c81b COMPLETE 2026-12-09T14:36:13.082Z
+•    öğe OTU0NDFkZDEtZTkxNS00MjA1LWI5ZDMtZDE0OGE3NDJjODFifDZ8ODk3Mjk4NzI5 APPROVED
+• İnceleme kaydı 4ccba9be-dd1c-4c28-a79e-003214784a6c COMPLETE 2026-12-09T14:12:37.011Z
+•    öğe NGNjYmE5YmUtZGQxYy00YzI4LWE3OWUtMDAzMjE0Nzg0YTZjfDZ8ODk3Mjk4NzI5 REMOVED
+• İnceleme kaydı 86b009b4-75b4-4ab7-ba02-5b205f0b1691 COMPLETE 2026-12-07T14:30:22.228Z
+•    öğe ODZiMDA5YjQtNzViNC00YWI3LWJhMDItNWIyMDVmMGIxNjkxfDZ8ODk3MDI0MDcz APPROVED
+• İnceleme kaydı e2709005-92fe-47af-8270-4ba4498507c2 COMPLETE 2026-12-07T07:57:22.503Z
+•    öğe ZTI3MDkwMDUtOTJmZS00N2FmLTgyNzAtNGJhNDQ5ODUwN2MyfDZ8ODk3MDI0MDcz REMOVED
