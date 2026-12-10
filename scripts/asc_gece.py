@@ -38,7 +38,12 @@ ORTAĞINLA KONUŞ
 Telsizden ortağınla sohbet et: vakayı tartış, şaka yap, dertleş.
 
 PREMIUM HİKÂYE MODLARI
-Dört sinematik hikâye: Ölüm Meleği'nin Gölgesi, Kavşaktaki Anlaşma, Kayıp Ortak ve Mühürler Kırılıyor. Ara sahneler, kararlarına göre değişen sonlar ve hikâyeye özel boss savaşları. Herhangi bir hikâyeyi alınca reklamlar tamamen kalkar.
+Beş sinematik hikâye: Dede Korkut'un Mührü (Albastı, Karakoncolos, Gulyabani ve Tepegöz), Ölüm Meleği'nin Gölgesi, Kavşaktaki Anlaşma, Kayıp Ortak ve Mühürler Kırılıyor. Ara sahneler, kararlarına göre değişen sonlar ve hikâyeye özel boss savaşları. Herhangi bir hikâyeyi alınca reklamlar tamamen kalkar.
+
+AVCI BİLETİ (İSTEĞE BAĞLI ABONELİK)
+Aylık, otomatik yenilenen abonelik: bütün hikâyeler, reklamsız oyun, sınırsız Kutsal Muska ve her gün 300 altın. Ödeme, satın alma onaylandığında Apple hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir. Aboneliği App Store hesap ayarlarından yönetebilir ve iptal edebilirsin.
+Kullanım Koşulları (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Gizlilik Politikası: https://furkan7224.github.io/gece-avcilari/gizlilik.html
 
 AYRICA
 • Üç farklı ortak: Cole, Mara ve Kerem
@@ -66,7 +71,12 @@ TALK TO YOUR PARTNER
 Chat with your partner on the radio: discuss the case, joke around, share your worries.
 
 PREMIUM STORY MODES
-Four cinematic stories: Shadow of the Reaper, The Crossroads Deal, Lost Partner and The Seals Are Breaking. Cutscenes, endings shaped by your choices and exclusive boss fights. Buying any story removes all ads.
+Five cinematic stories: The Seal of Dede Korkut (Albasti, Karakoncolos, Gulyabani and Tepegoz), Shadow of the Reaper, The Crossroads Deal, Lost Partner and The Seals Are Breaking. Cutscenes, endings shaped by your choices and exclusive boss fights. Buying any story removes all ads.
+
+HUNTER PASS (OPTIONAL SUBSCRIPTION)
+A monthly auto-renewing subscription: all stories, no ads, unlimited Holy Charms and 300 gold every day. Payment is charged to your Apple account at confirmation of purchase. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel it anytime in your App Store account settings.
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://furkan7224.github.io/gece-avcilari/gizlilik.html#en
 
 ALSO
 • Three partners: Cole, Mara and Kerem
@@ -88,19 +98,29 @@ VERLOC = {
               'supportUrl': SITE + '#en', 'marketingUrl': SITE + '#en'},
 }
 WHATSNEW = {
-    'tr': "• Yeni avcılara özel fırsat: Tüm Hikâyeler 48 saat boyunca %20 indirimli\n• Hikâye kartları yeni sinematik afişlerle\n• Satın alma ekranları küçük ekranlı iPhone'lar için iyileştirildi\n• Hata düzeltmeleri",
-    'en-US': "• New hunter deal: All Stories 20% off for 48 hours\n• Story cards with new cinematic posters\n• Purchase screens improved for smaller iPhones\n• Bug fixes",
+    'tr': "• YENİ HİKÂYE: Dede Korkut'un Mührü! Albastı, Karakoncolos, Gulyabani ve Tepegöz'e karşı 5 bölümlük sinematik av\n• Kutsal Muska: avda düşersen son dövüşten devam et (günde 1 ücretsiz)\n• Avcı Bileti: bütün hikâyeler, reklamsız oyun ve sınırsız muska tek abonelikte\n• Günün fırsatı: her gün bir hikâye %30 indirimli\n• Yeni avcılara 48 saat %20 indirim\n• Hata düzeltmeleri",
+    'en-US': "• NEW STORY: The Seal of Dede Korkut! A 5-chapter cinematic hunt against Albasti, Karakoncolos, Gulyabani and Tepegoz\n• Holy Charm: fall in a hunt and continue from the final fight (1 free a day)\n• Hunter Pass: all stories, no ads and unlimited charms in one subscription\n• Deal of the day: one story 30% off every day\n• New hunters get 20% off for 48 hours\n• Bug fixes",
 }
 IAP_BASE = BUNDLE + '.'
 IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açıklama)
-    ('story_all', '5.99', 'Tüm Hikâyeler', '4 premium hikâyenin hepsi ve reklamsız oyun', 'All Stories', 'All 4 premium stories and no ads'),
+    ('story_all', '5.99', 'Tüm Hikâyeler', '5 premium hikâyenin hepsi ve reklamsız oyun', 'All Stories', 'All 5 premium stories and no ads'),
+    ('story_turk', '1.99', "Dede Korkut'un Mührü", '5 bölümlük Anadolu masalı hikâyesi + reklamsız', 'The Seal of Dede Korkut', '5-chapter Anatolian legend story + no ads'),
+    ('story_all_back', '4.19', 'Tüm Hikâyeler (Hoş Geldin)', '5 hikâyenin hepsi + reklamsız · %30 indirim', 'All Stories (Welcome Back)', 'All 5 stories + no ads · 30% off'),
+    ('story_turk_deal', '1.39', "Dede Korkut'un Mührü (Fırsat)", 'Günün fırsatı · %30 indirim + reklamsız', 'Seal of Dede Korkut (Deal)', 'Deal of the day · 30% off + no ads'),
+    ('story_olum_deal', '1.39', "Ölüm Meleği (Fırsat)", 'Günün fırsatı · %30 indirim + reklamsız', 'Shadow of the Reaper (Deal)', 'Deal of the day · 30% off + no ads'),
+    ('story_anlasma_deal', '1.39', 'Kavşaktaki Anlaşma (Fırsat)', 'Günün fırsatı · %30 indirim + reklamsız', 'The Crossroads Deal (Deal)', 'Deal of the day · 30% off + no ads'),
+    ('story_kayip_deal', '1.39', 'Kayıp Ortak (Fırsat)', 'Günün fırsatı · %30 indirim + reklamsız', 'Lost Partner (Deal)', 'Deal of the day · 30% off + no ads'),
+    ('story_muhur_deal', '1.39', 'Mühürler Kırılıyor (Fırsat)', 'Günün fırsatı · %30 indirim + reklamsız', 'The Seals Are Breaking (Deal)', 'Deal of the day · 30% off + no ads'),
+    ('muska_3', '0.99', '3 Kutsal Muska', 'Avda düşünce son dövüşten devam et', '3 Holy Charms', 'Continue from the final fight when you fall', 'CONSUMABLE'),
+    ('muska_10', '2.49', '10 Kutsal Muska', 'Avda düşünce son dövüşten devam et', '10 Holy Charms', 'Continue from the final fight when you fall', 'CONSUMABLE'),
     ('story_olum', '1.99', "Ölüm Meleği'nin Gölgesi", '5 bölümlük premium hikâye ve reklamsız oyun', 'Shadow of the Reaper', '5-chapter premium story and no ads'),
     ('story_anlasma', '1.99', 'Kavşaktaki Anlaşma', '5 bölümlük premium hikâye ve reklamsız oyun', 'The Crossroads Deal', '5-chapter premium story and no ads'),
     ('story_kayip', '1.99', 'Kayıp Ortak', '5 bölümlük premium hikâye ve reklamsız oyun', 'Lost Partner', '5-chapter premium story and no ads'),
-    ('story_all_intro', '4.79', 'Tüm Hikâyeler (İndirimli)', '4 hikâyenin hepsi + reklamsız · %20 indirim', 'All Stories (Intro Deal)', 'All 4 stories + no ads · 20% off'),
+    ('story_all_intro', '4.79', 'Tüm Hikâyeler (İndirimli)', '5 hikâyenin hepsi + reklamsız · %20 indirim', 'All Stories (Intro Deal)', 'All 5 stories + no ads · 20% off'),
     ('story_muhur', '1.99', 'Mühürler Kırılıyor', '5 bölümlük premium hikâye ve reklamsız oyun', 'The Seals Are Breaking', '5-chapter premium story and no ads'),
 ]
 IAP_SHOT = 'ci/iap-review.png'
+SUB_SHOT = 'ci/sub-review.png'
 SHOTS = {'tr': 'magaza/ios/tr/*.jpg', 'en-US': 'magaza/ios/en/*.jpg'}
 SHOT_TYPE = os.environ.get('SHOT_TYPE', 'APP_IPHONE_67')
 
@@ -109,7 +129,7 @@ REVIEW_NOTES = ("Gece Avcıları / Night Hunters is a single-player strategy gam
                 "Ads: Google AdMob. An interstitial ad may appear after a case ends (never during the first two cases). Rewarded ads are optional: "
                 "\"Watch an ad\" to heal heavy wounds, or to get a last chance when both hunters fall during a hunt.\n"
                 "App Tracking Transparency is requested on the first tap, before any ad is loaded.\n"
-                "In-app purchases (non-consumable): four premium story modes, sold one by one or together as \"All Stories\". They are shown on the main (Shelter) screen "
+                "In-app purchases: five premium story modes (non-consumable), sold one by one or together as \"All Stories\"; time-limited discounted versions of the same content (deal of the day, new-hunter and welcome-back offers); consumable \"Holy Charms\" that let the player continue the final fight of a hunt after falling (1 free per day via a rewarded ad); and the optional \"Hunter Pass\" monthly auto-renewing subscription (all stories, no ads, unlimited charms, daily gold) with Terms of Use and Privacy Policy links under the purchase button. They are shown on the main (Shelter) screen "
                 "under \"Book of Legends\" and in a one-time pop-up after the first case. Buying any story also removes all ads. "
                 "\"Restore purchases\" is in every purchase sheet.\n"
                 "The game contains no simulated gambling: the pool hall is a fixed-pay night shift with no wagering and no chance of losing money.")
@@ -378,13 +398,15 @@ def setup_iaps():
         have[x['attributes']['productId']] = x
     terr = None
     ids = []
-    for pid, usd, ntr, dtr, nen, den in IAPS:
+    for it in IAPS:
+        pid, usd, ntr, dtr, nen, den = it[:6]; typ = it[6] if len(it) > 6 else 'NON_CONSUMABLE'
         full = IAP_BASE + pid
         x = have.get(full)
         if not x:
             x = call('POST', '/v2/inAppPurchases', {'data': {'type': 'inAppPurchases', 'attributes': {
-                'name': nen, 'productId': full, 'inAppPurchaseType': 'NON_CONSUMABLE', 'familySharable': False,
-                'reviewNote': 'Unlocks premium story content (Book of Legends on the Shelter screen) and removes ads. Restore purchases is available in the purchase sheet.'},
+                'name': nen, 'productId': full, 'inAppPurchaseType': typ, 'familySharable': False,
+                'reviewNote': ('Holy Charms: when the player falls in the final fight of a hunt, the defeat screen offers to continue; each charm is used once. Tap the gold button on the defeat screen.' if typ == 'CONSUMABLE' else
+                               'Unlocks premium story content (Book of Legends on the Shelter screen) and removes ads. Discounted versions (deal of the day, welcome back) unlock the same content. Restore purchases is available in the purchase sheet.')},
                 'relationships': {'app': {'data': {'type': 'apps', 'id': APP_ID}}}}})['data']
             log('IAP oluşturuldu:', full)
         iid = x['id']; ids.append((full, iid))
@@ -449,6 +471,106 @@ def setup_iaps():
     return ids
 
 
+SUB_GROUP = 'Avcı Bileti'
+SUB_PID = IAP_BASE + 'hunter_pass_month'
+SUB_USD = '2.99'
+SUB_LOC = {'tr': ('Avcı Bileti', 'Tüm hikâyeler, reklamsız, sınırsız muska'), 'en-US': ('Hunter Pass', 'All stories, no ads, unlimited charms')}
+
+
+def setup_subs():
+    gs = call('GET', f'/v1/apps/{APP_ID}/subscriptionGroups?limit=50')['data']
+    g = next((x for x in gs if x['attributes'].get('referenceName') == SUB_GROUP), None)
+    if not g:
+        g = call('POST', '/v1/subscriptionGroups', {'data': {'type': 'subscriptionGroups', 'attributes': {'referenceName': SUB_GROUP},
+                 'relationships': {'app': {'data': {'type': 'apps', 'id': APP_ID}}}}})['data']
+        log('Abonelik grubu oluşturuldu')
+    gid = g['id']
+    gl = {l['attributes']['locale']: l for l in (call('GET', f'/v1/subscriptionGroups/{gid}/subscriptionGroupLocalizations', soft=True) or {}).get('data', [])}
+    for loc in ('tr', 'en-US'):
+        if loc not in gl:
+            call('POST', '/v1/subscriptionGroupLocalizations', {'data': {'type': 'subscriptionGroupLocalizations', 'attributes': {'locale': loc, 'name': SUB_LOC[loc][0]},
+                 'relationships': {'subscriptionGroup': {'data': {'type': 'subscriptionGroups', 'id': gid}}}}}, soft=True)
+    subs = call('GET', f'/v1/subscriptionGroups/{gid}/subscriptions?limit=50')['data']
+    x = next((q for q in subs if q['attributes'].get('productId') == SUB_PID), None)
+    if not x:
+        x = call('POST', '/v1/subscriptions', {'data': {'type': 'subscriptions', 'attributes': {
+            'name': 'Hunter Pass Monthly', 'productId': SUB_PID, 'subscriptionPeriod': 'ONE_MONTH', 'familySharable': False, 'groupLevel': 1,
+            'reviewNote': 'Hunter Pass unlocks all premium stories, removes ads, gives unlimited Holy Charms (continue after falling in a hunt) and 300 in-game gold per day. Offered in every purchase sheet (gold "HUNTER PASS" card) and on the Shelter screen banner. Terms of Use (Apple standard EULA) and Privacy Policy links are shown under the purchase button.'},
+            'relationships': {'group': {'data': {'type': 'subscriptionGroups', 'id': gid}}}}})['data']
+        log('Abonelik oluşturuldu:', SUB_PID)
+    sid = x['id']
+    ls = {l['attributes']['locale']: l for l in (call('GET', f'/v1/subscriptions/{sid}/subscriptionLocalizations', soft=True) or {}).get('data', [])}
+    for loc, (nm, ds) in SUB_LOC.items():
+        if loc in ls:
+            call('PATCH', f"/v1/subscriptionLocalizations/{ls[loc]['id']}", {'data': {'type': 'subscriptionLocalizations', 'id': ls[loc]['id'], 'attributes': {'name': nm, 'description': ds}}}, soft=True)
+        else:
+            call('POST', '/v1/subscriptionLocalizations', {'data': {'type': 'subscriptionLocalizations', 'attributes': {'locale': loc, 'name': nm, 'description': ds},
+                 'relationships': {'subscription': {'data': {'type': 'subscriptions', 'id': sid}}}}}, soft=True)
+    # ülkeler
+    av = call('GET', f'/v1/subscriptions/{sid}/subscriptionAvailability', ok=(200, 404), soft=True)
+    terr = []
+    nxt = '/v1/territories?limit=200'
+    while nxt:
+        r = call('GET', nxt); terr += [t['id'] for t in r['data']]; nxt = (r.get('links') or {}).get('next')
+    if not (av and av.get('data')):
+        call('POST', '/v1/subscriptionAvailabilities', {'data': {'type': 'subscriptionAvailabilities', 'attributes': {'availableInNewTerritories': True},
+             'relationships': {'subscription': {'data': {'type': 'subscriptions', 'id': sid}},
+                               'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in terr]}}}}, soft=True)
+        log('Abonelik ülkeleri: tümü')
+    # fiyatlar (ABD + eşdeğerleri)
+    have = call('GET', f'/v1/subscriptions/{sid}/prices?limit=200&include=territory', ok=(200, 404), soft=True)
+    priced = set()
+    for pr in (have or {}).get('data', []):
+        t = ((pr.get('relationships') or {}).get('territory') or {}).get('data') or {}
+        if t.get('id'): priced.add(t['id'])
+    if len(priced) < 100:
+        pp = None; nxt = f'/v1/subscriptions/{sid}/pricePoints?filter[territory]=USA&limit=200'; allp = []
+        while nxt and not pp:
+            r = call('GET', nxt); allp += r['data']
+            pp = next((q for q in r['data'] if q['attributes'].get('customerPrice') in (SUB_USD, SUB_USD + '0')), None)
+            nxt = (r.get('links') or {}).get('next')
+        if not pp and allp:
+            pp = min(allp, key=lambda q: abs(float(q['attributes'].get('customerPrice') or 0) - float(SUB_USD)))
+        pts = [('USA', pp['id'])]
+        nxt = f"/v1/subscriptionPricePoints/{pp['id']}/equalizations?limit=200&include=territory"
+        while nxt:
+            r = call('GET', nxt, soft=True) or {}
+            for q in r.get('data', []):
+                t = (((q.get('relationships') or {}).get('territory') or {}).get('data') or {}).get('id')
+                if t: pts.append((t, q['id']))
+            nxt = (r.get('links') or {}).get('next')
+        n = 0
+        for t, pid in pts:
+            if t in priced: continue
+            rr = call('POST', '/v1/subscriptionPrices', {'data': {'type': 'subscriptionPrices', 'attributes': {'startDate': None, 'preserveCurrentPrice': False},
+                 'relationships': {'subscription': {'data': {'type': 'subscriptions', 'id': sid}},
+                                   'subscriptionPricePoint': {'data': {'type': 'subscriptionPricePoints', 'id': pid}}}}}, ok=(200, 201, 409), soft=True)
+            if rr and not rr.get('errors'): n += 1
+        log('Abonelik fiyatları eklendi:', n, 'ülke,', SUB_USD, 'USD tabanlı')
+    rs = call('GET', f'/v1/subscriptions/{sid}/appStoreReviewScreenshot', ok=(200, 404), soft=True)
+    st = ((rs or {}).get('data') or {}).get('attributes', {}).get('assetDeliveryState') or {}
+    if not (rs and rs.get('data')) or st.get('state') == 'FAILED':
+        if rs and rs.get('data'):
+            call('DELETE', f"/v1/subscriptionAppStoreReviewScreenshots/{rs['data']['id']}", soft=True)
+        _upload_asset('/v1/subscriptionAppStoreReviewScreenshots', 'subscription', 'subscriptions', sid, SUB_SHOT, 'subscriptionAppStoreReviewScreenshots')
+        log('Abonelik inceleme görüntüsü yüklendi')
+    time.sleep(3)
+    x = call('GET', f'/v1/subscriptions/{sid}')['data']
+    log('Abonelik durum:', x['attributes'].get('state'))
+    return sid
+
+
+def submit_sub(sid):
+    if not sid: return
+    x = call('GET', f'/v1/subscriptions/{sid}')['data']
+    if x['attributes'].get('state') in ('READY_TO_SUBMIT', 'MISSING_METADATA', 'DEVELOPER_ACTION_NEEDED', 'REJECTED'):
+        r = call('POST', '/v1/subscriptionSubmissions', {'data': {'type': 'subscriptionSubmissions', 'relationships': {
+            'subscription': {'data': {'type': 'subscriptions', 'id': sid}}}}}, ok=(200, 201, 409), soft=True)
+        log('Abonelik incelemeye:', 'tamam' if r and not r.get('errors') else (r or {}).get('errors', [{}])[0].get('detail'))
+        if r and r.get('errors'):
+            import json as _j; print(_j.dumps(r['errors'], ensure_ascii=False)[:2000], flush=True)
+
+
 def submit_iaps(ids):
     for full, iid in ids:
         x = call('GET', f'/v2/inAppPurchases/{iid}')['data']
@@ -490,6 +612,12 @@ def submit(wait=False):
         if not cs: break
         log('Geri çekme sürüyor, bekleniyor...'); time.sleep(30)
     iap_ids = setup_iaps() if VERSION != '1.0.0' else []
+    sub_id = None
+    try:
+        sub_id = setup_subs()
+        submit_sub(sub_id)
+    except SystemExit:
+        log('Abonelik kurulumu hata verdi; sürüm yine de gönderiliyor')
     b = find_build(wait)
     v = find_or_create_version()
     setup_version(v)
@@ -522,6 +650,8 @@ def submit(wait=False):
     log('GÖNDERİLDİ: sürüm', VERSION, 'Apple incelemesine gitti')
     time.sleep(10)
     submit_iaps(iap_ids)
+    try: submit_sub(sub_id)
+    except SystemExit: pass
     status()
 
 
@@ -552,4 +682,4 @@ if not APP_ID:
     APP_ID = r[0]['id']
     log('Uygulama kimliği:', APP_ID)
 
-{'iapdiag': iapdiag, 'iap': setup_iaps, 'setup': setup, 'status': status, 'submit': submit, 'ship': lambda: submit(True), 'withdraw': withdraw}[MODE]()
+{'sub': setup_subs, 'iapdiag': iapdiag, 'iap': setup_iaps, 'setup': setup, 'status': status, 'submit': submit, 'ship': lambda: submit(True), 'withdraw': withdraw}[MODE]()

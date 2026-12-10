@@ -3,6 +3,22 @@ const t=(tr,en)=>({tr,en});
 const R=(a,b)=>["radio",t(a,b)], D=(a,b)=>["demon",t(a,b)];
 const o=(ar,ta,wi)=>({V:{arrive:ar,taunt:ta,win:wi}});
 window.HSTORY={
+ "turk:0":o(
+  R("Erzurum, dağ köyü. Gelin baygın, beşik soğuk. Albastı burada. Feneri gezdir.","Erzurum, a mountain village. The bride has fainted, the cradle is cold. The albasti is here. Sweep your light."),
+  D("Ocağın yaşlı kadını seni mi gönderdi? Kırk gün dolmadı daha.","Did the old woman of the hearth send you? The forty days aren't up yet."),
+  R("Albastı bağlandı. Gülsüm Nine ocağı yaktı. İlk mühür parçası bizde.","The albasti is bound. Grandma Gülsüm lit the hearth. The first shard is ours.")),
+ "turk:1":o(
+  R("Kars, zemheri. Biri adımı annemin sesiyle sesleniyor. Cevap verme. Feneri gezdir.","Kars, deep winter. Something calls my name in my mother's voice. Don't answer. Sweep your light."),
+  D("Kara kış mı, kara kazan mı? Cevap ver, avcı.","Black winter or black cauldron? Answer me, hunter."),
+  R("Karakoncolos eridi. İkinci parça buzun altındaydı. Sırada Bursa.","Karakoncolos melted. The second shard was under the ice. Bursa is next.")),
+ "turk:2":o(
+  R("Bursa, eski mezarlık. Selvilerin arasında bir ihtiyar yolunu kaybetmiş gibi. Kanma. Feneri gezdir.","Bursa, the old cemetery. An old man seems lost among the cypresses. Don't fall for it. Sweep your light."),
+  D("Yolumu kaybettim evladım… gel, elimi tut…","I've lost my way, child… come, hold my hand…"),
+  R("Gulyabani toprağa karıştı. Üçüncü parça mezar taşının dibinde.","The gulyabani sank into the earth. The third shard lay by the gravestone.")),
+ "turk:3":o(
+  R("Derinkuyu girişi, kazı ekibinin deposu. Cin burada; mührü kırdıran o. Feneri gezdir.","Derinkuyu's entrance, the dig team's warehouse. The djinn is here; it's the one that broke the seal. Sweep your light."),
+  D("Bir dilek, avcı. Sadece bir dilek… ve bir anı.","One wish, hunter. Just one wish… and one memory."),
+  R("Cin dağıldı. Defterde mağaranın haritası var. Tepegöz bekliyor.","The djinn is gone. The notebook has the cave map. Tepegoz awaits.")),
  "olum:0":o(
   R("Her saat durmuş, pencerede siyah tüy. Banshi'nin çığlığı ölümün habercisi. Feneri gezdir.","Every clock stopped, a black feather on the sill. The banshee's wail heralds death. Sweep your light."),
   D("Sayacın azalıyor. Çığlığım senin için, avcı.","Your counter is falling. My wail is for you, hunter."),

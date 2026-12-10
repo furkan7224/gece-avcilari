@@ -237,5 +237,87 @@ H.azazel={dem:1,
 };
 H.azazel.V.call=H.azazel.fin.call;
 
+H.albasti={
+ n:t("Albastı","Albasti"),
+ place:t("ERZURUM · DAĞ KÖYÜ","ERZURUM · MOUNTAIN VILLAGE"),
+ title:t("Al Karısı","The Red Hag"),
+ letter:t("“Gelinimiz kırk gün dolmadan solmaya başladı. Geceleri beşiğin başında uzun sarı saçlı bir kadın görüyor. Atların yeleleri sabaha örülmüş oluyor. Ocağımıza sahip çıkın.”","“Our bride began to wither before her forty days were up. At night she sees a woman with long yellow hair by the cradle. By morning the horses' manes are braided. Protect our hearth.”"),
+ from:t("— Hatice, köyün muhtarının karısı","— Hatice, the village headman's wife"),
+ locA:t("I · LOHUSA ODASI","I · THE NEW MOTHER'S ROOM"),
+ locB:t("II · KÖY AHIRI","II · VILLAGE STABLE"),
+ clues:[
+  c(200,880,"Beşiğin içinde bir tutam uzun, sarı saç. Saman gibi kuru ve buz gibi soğuk.","A tuft of long yellow hair in the cradle. Dry as straw and ice cold.","Sarı saç… Albastı. Lohusaların ciğerini çalan al karısı.","Yellow hair… Albasti. The red hag who steals the livers of new mothers."),
+  c(620,520,"Pencere pervazında ters dönmüş çıplak ayak izleri. Topuklar öne bakıyor.","Bare footprints on the windowsill, turned backward. The heels point forward.","Ayakları ters. Kaçarken izi bizi yanıltmaya çalışacak.","Its feet are backward. When it runs, the trail will try to fool us."),
+  c(230,720,"Beşiğe bağlı kırmızı kurdeleler kopmuş, nazar boncuğu çatlamış.","The red ribbons tied to the cradle are torn, the evil-eye bead cracked.","Al bağı kopmuş. Ahıra gidelim; atları örüyorsa oradadır.","The red charm is broken. To the stable; if it's braiding manes, it's there."),
+ ],
+ tool:"iron",toolN:t("Demir çivi","Iron nail"),
+ fin:{k:"stab",bladeN:t("Demir iğne","Iron needle")},
+ V:{
+  arrive:R("Lohusa odasındayım. Gelin bayılmış, bebek ağlıyor. Feneri gezdir.","I'm in the new mother's room. The bride has fainted, the baby is crying. Sweep your light."),
+  reveal:D("Kırk gün dolmadı. Ciğeri benim.","The forty days aren't up. Her liver is mine."),
+  chase:R("Ahıra kaçtı! Demir çiviyi hazır tut; albastı demirden korkar.","It fled to the stable! Keep the iron nail ready; albasti fear iron."),
+  stalk:R("Atlar kişniyor. Işıkta görünce demir çiviyle dokun ona.","The horses are screaming. When it's in the light, touch it with the iron nail."),
+  taunt:D("Demirin seni ne kadar korur, avcı?","How long will your iron protect you, hunter?"),
+  fin:R("Atılacak! Demir iğneyi eteğine sapla; saplanırsa bağlanır!","It's going to lunge! Pin the iron needle to its shift; once pinned, it's bound!"),
+  death:D("İğne… iğneyi çıkar… kulun olurum…","The needle… pull out the needle… I'll serve you…"),
+  win:R("Albastı küle döndü. Gelinin yüzüne renk geldi. Köy kadınları ocağı yaktı.","The albasti is ash. Color returns to the bride's face. The village women light the hearth.")
+ },
+ end:t("O gece köyde ilk kez bebek ağlaması ninniye döndü. Gülsüm Nine kapıya yeni bir al kurdele bağladı.","That night, for the first time, the baby's crying turned into a lullaby. Grandma Gülsüm tied a new red ribbon to the door.")
+};
+H.karakoncolos={
+ n:t("Karakoncolos","Karakoncolos"),
+ place:t("KARS · ZEMHERİ GECESİ","KARS · DEAD OF WINTER"),
+ title:t("Zemheri Sesi","The Voice in the Frost"),
+ letter:t("“Zemheri girdi girmez sokaklarda biri adımızı seslenmeye başladı. Annemin sesiyle. Cevap veren kapıyı açtı ve sabah donmuş bulundu. Şimdi sıra bizde.”","“As soon as the deep winter set in, someone began calling our names in the streets. In my mother's voice. Whoever answered opened the door and was found frozen by morning. Now it's our turn.”"),
+ from:t("— Ayaz, fırıncının oğlu","— Ayaz, the baker's son"),
+ locA:t("I · KARLI SOKAK","I · SNOWY STREET"),
+ locB:t("II · DONMUŞ DEĞİRMEN","II · FROZEN MILL"),
+ clues:[
+  c(400,1150,"Karda iri, pençeli izler. Her adımda kar erimiş, sonra yeniden donmuş.","Huge clawed tracks in the snow. At each step the snow melted, then froze again.","Pençe izi ama iki ayak üstünde. Karakoncolos bu.","Clawed tracks, but on two feet. It's Karakoncolos."),
+  c(150,650,"Bir kapının önünde yarım kalmış bir cümle karla yazılmış: “KARA…”","In front of a door, a half-finished word written in snow: “KARA…”","Sorusuna içinde “kara” geçen bir sözle cevap vermezsen seni götürür.","If you don't answer its question with a word containing “kara”, it takes you."),
+  c(650,800,"Çeşmenin buzunda tırnak izleri ve yünlü bir atkı. Sahibi yok.","Claw scratches in the fountain's ice and a woolen scarf. No owner.","Değirmene doğru sürüklenmiş. Meşaleyi hazırla; ateşten korkar.","Dragged toward the mill. Get the torch ready; it fears fire."),
+ ],
+ tool:"flare",toolN:t("Meşale","Torch"),
+ fin:{k:"burn",what:t("onu","it"),salt:false},
+ V:{
+  arrive:R("Kars, zemheri. Sokaklar bomboş, eksi otuz. Biri adımı fısıldıyor. Feneri gezdir.","Kars, dead of winter. Empty streets, thirty below. Something is whispering my name. Sweep your light."),
+  reveal:D("Kara kış mı, kara kazan mı? Cevap ver, avcı.","Black winter or black cauldron? Answer me, hunter."),
+  chase:R("Değirmene kaçtı! Cevap vermedin, iyi. Meşaleyi yak.","It ran to the mill! You didn't answer, good. Light the torch."),
+  stalk:R("Kar fırtınası lambayı söndürüyor. Işıkta görünce meşaleyle dokun.","The blizzard keeps killing the lamp. When it's in the light, touch it with the torch."),
+  taunt:D("Ateşin söner. Kar hep kalır.","Your fire dies. The snow always stays."),
+  fin:R("Yere düştü, buzu eriyor! Çakmağı yukarı fırlat, yak onu!","It's down, its frost is melting! Flick the lighter up, burn it!"),
+  death:D("Zemheri… biter… ama ben… dönerim…","The deep winter… ends… but I… return…"),
+  win:R("Karakoncolos buhar olup gitti. Kars'ta bacalar yeniden tütüyor.","Karakoncolos is steam. The chimneys of Kars are smoking again.")
+ },
+ end:t("Ertesi sabah çocuklar sokakta kardan adam yaptı. Kimse adını seslenen bir sesi duymadı.","The next morning children built snowmen in the street. Nobody heard a voice calling their name.")
+};
+H.tepegoz={
+ n:t("Tepegöz","Tepegoz"),
+ place:t("KAPADOKYA · PERİBACALARI","CAPPADOCIA · FAIRY CHIMNEYS"),
+ title:t("Tek Gözlü Dev","The One-Eyed Giant"),
+ letter:t("“Dede Korkut'ta yazan masal sanırdık. Ama sürülerimiz yok oluyor, çobanlarımız dönmüyor. Bekçimiz tepenin ardında tek bir kırmızı gözün parladığını gördü.”","“We thought the tale in Dede Korkut was just a story. But our flocks are vanishing and our shepherds don't come back. Our watchman saw a single red eye glowing beyond the hill.”"),
+ from:t("— Oğuz, Göreme'de çoban","— Oğuz, a shepherd in Göreme"),
+ locA:t("I · ÇOBAN KAMPI","I · SHEPHERD CAMP"),
+ locB:t("II · DEVİN MAĞARASI","II · THE GIANT'S CAVE"),
+ clues:[
+  c(620,1220,"Toprağa gömülmüş devasa bir ayak izi. İnsan ayağının dört katı.","A massive footprint pressed into the earth. Four times a man's foot.","Bu ayak dev bir şeyin. Tepegöz masal değilmiş.","This foot belongs to a giant. Tepegoz isn't a fairy tale."),
+  c(560,1050,"Devrilmiş kazanın içinde yarı kemirilmiş koyun kemikleri.","Half-gnawed sheep bones inside the overturned cauldron.","Günde iki koyun, iki adam isterdi. Masaldaki gibi.","Two sheep and two men a day, it demanded. Just like the tale."),
+  c(200,880,"Çadırın direğinde kanla çizilmiş bir ok işareti ve “GÖZ” kelimesi.","An arrow drawn in blood on the tent pole and the word “EYE”.","Basat gibi yapacağız: derisini hiçbir şey kesmez, tek zayıf yeri gözü.","We do it like Basat: nothing cuts its skin, its only weak spot is the eye."),
+ ],
+ tool:"fire",toolN:t("Kızgın şiş","Red-hot spit"),
+ fin:{k:"aim",wp:"head",gunN:t("Basat'ın oku","Basat's arrows"),need:2},
+ V:{
+  arrive:R("Çoban kampı. Ateş sönmek üzere, her yer kemik. Feneri gezdir.","The shepherd camp. The fire is dying, bones everywhere. Sweep your light."),
+  reveal:D("İnsancık. Sürüm azaldı. Sen tamamlarsın.","Little man. My flock grew thin. You'll fill it."),
+  chase:R("Mağarasına girdi! İçeride ateş var; şişi kızdır.","It went into its cave! There's a fire inside; heat the spit."),
+  stalk:R("Meşaleler sönüyor. Işıkta görünce kızgın şişle dokun ona.","The torches are dying. When it's in the light, touch it with the red-hot spit."),
+  taunt:D("Derimi kılıç kesmez. Neyin var avcı?","No sword cuts my skin. What do you have, hunter?"),
+  fin:R("Tek gözünü göreceksin! Basat'ın okuyla nişan al, iki kez gözüne!","You'll see its single eye! Aim with Basat's arrows, twice into the eye!"),
+  death:D("Gözüm… gözüm… Basat… yine mi sen…","My eye… my eye… Basat… you again…"),
+  win:R("Tepegöz yıkıldı. Mağaranın derinliklerinde yüz yıllık bir zincir koptu.","Tepegoz has fallen. Deep in the cave, a chain a hundred years old snapped.")
+ },
+ end:t("Göreme'de çobanlar sürülerini yeniden otlattı. Gülsüm Nine, Dede Korkut'un kitabını kapattı: “Masallar da bazen avcı ister.”","The shepherds of Göreme graze their flocks again. Grandma Gülsüm closes the Book of Dede Korkut: “Sometimes tales need hunters too.”")
+};
+
 Object.assign(window.HSC,H);
 })();

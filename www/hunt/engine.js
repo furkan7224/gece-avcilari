@@ -136,6 +136,7 @@ const CSS=`#hunt{position:fixed;inset:0;z-index:2147483000;background:#000;color
 #hunt .scr h1{margin:0;font:700 clamp(30px,9vw,46px)/1.05 Cinzel,serif;color:#f6e2b0;text-shadow:0 0 30px #b8262f99;text-wrap:balance}
 #hunt .scr p{margin:0;max-width:420px;color:#e9dcc6}
 #hunt .kick{font:600 12px Cinzel,serif;letter-spacing:.24em;color:#e0a0a0}
+#hunt .pri.rev{background:linear-gradient(180deg,#f0c860,#a8741a)!important;border-color:#ffe2a0aa!important;color:#1a0d02!important;text-shadow:none!important;box-shadow:0 10px 30px #e8b64a66;margin-bottom:10px;font-size:14px;line-height:1.25;padding:8px 22px;max-width:92%;animation:revp 1.6s ease-in-out infinite}#hunt .pri.rev small{display:block;font:600 11px system-ui;letter-spacing:0;opacity:.8}@keyframes revp{50%{box-shadow:0 10px 40px #ffd27aaa}}
 #hunt .pri{min-height:54px;padding:0 34px;border-radius:14px;border:1px solid #ff8a8a66;background:linear-gradient(180deg,#c3202d,#7c0d16);color:#fff;font:700 16px Cinzel,serif;letter-spacing:.06em;box-shadow:0 10px 26px #7c0d1688;cursor:pointer}
 #hunt .ghost{background:none;border:0;color:#e9dcc6;opacity:.8;font:16px Spectral,serif;min-height:44px;cursor:pointer}
 #hunt .stats{display:flex;gap:18px;justify-content:center;font-size:13px;color:#e9dcc6}#hunt .stats b{display:block;font:700 20px Cinzel,serif;color:#f6e2b0}
@@ -154,7 +155,7 @@ function build(){ROOT=document.createElement("div");ROOT.id="hunt";ROOT.innerHTM
 <div class="acts" id="h-acts"></div>
 <div class="scroll" id="h-scroll"><div class="paper"><h4>EXORCISMUS</h4><div class="sub">${U.exo}</div><div class="lines" id="h-lines"></div><div class="seal"><button class="oku" id="h-oku" disabled>${U.read}</button></div></div></div>
 <div class="scr" id="h-intro" hidden><div class="bg" id="h-ibg"></div><span class="kick" id="h-ik"></span><h1 id="h-it"></h1><div class="letter"><span id="h-il"></span><small id="h-if"></small></div><p>${U.sound}</p><button class="pri" id="h-start">${U.start}</button></div>
-<div class="scr" id="h-end" hidden><div class="bg" id="h-ebg"></div><span class="kick" id="h-ek"></span><h1 id="h-et"></h1><p id="h-ed"></p><div class="stats" id="h-es"></div><button class="pri" id="h-again"></button><button class="ghost" id="h-back"></button></div>`;
+<div class="scr" id="h-end" hidden><div class="bg" id="h-ebg"></div><span class="kick" id="h-ek"></span><h1 id="h-et"></h1><p id="h-ed"></p><div class="stats" id="h-es"></div><button class="pri rev" id="h-rev" hidden></button><button class="pri" id="h-again"></button><button class="ghost" id="h-back"></button></div>`;
  document.body.appendChild(ROOT);cv=$("c");ctx=cv.getContext("2d");dk=document.createElement("canvas");dctx=dk.getContext("2d");
  $("quit").onclick=()=>{if(confirmQuit())finish(false)};
  cv.addEventListener("pointerdown",pdown);cv.addEventListener("pointermove",pmove);addEventListener("pointerup",pup);addEventListener("pointercancel",pup);addEventListener("resize",resize);resize()}
@@ -222,7 +223,7 @@ function drawTrap(){const t=TRAP,pts=t.pts.map(p=>toS(p[0],p[1]));ctx.save();ctx
  ctx.restore()}
 
 /* ---------------- arayüz yardımcıları ---------------- */
-let TOKEN=0;const alive=t=>t===TOKEN&&!!ROOT;
+let TOKEN=0,RES=false,FINR=false;const alive=t=>t===TOKEN&&!!ROOT;
 const DEAD="__dead__";
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const until=(fn,tok)=>new Promise(res=>{const f=()=>{if(!alive(tok)){TICK.delete(f);return}if(fn()){TICK.delete(f);res()}};TICK.add(f)});
@@ -407,7 +408,7 @@ async function crackQTE(tok,EL){const cx=TRAP.cx,cy=TRAP.cy;D.pose=POSE("rage");
 
 /* ---------------- genel av akışı ---------------- */
 async function genericHunt(tok){
- await scExplore(tok,"a",tx(S0.locA));await scReveal(tok,"walk");await travel("b",{dark:.76});
+ if(!RES){await scExplore(tok,"a",tx(S0.locA));await scReveal(tok,"walk")}await travel("b",{dark:.76});FINR=true;if(RES){loc(tx(S0.locB));big(LANG==="en"?"BACK ON YOUR FEET":"AYAĞA KALKTIN",1200);await wait(900)}
  const F=S0.fin||{k:"aim"};
  if(F.k==="ritual"){loc(tx(S0.locB));EXTRA=[{px:384,py:560,r:300,a:.45}];await drawTrapStep(tok,384,965);obj(U.call);
   await say("trapok",1);await callIntoTrap(tok,"call",U.call,380,["walk","attack","weak"]);
@@ -417,7 +418,7 @@ async function genericHunt(tok){
    const rk="react"+i;if(S0.V[rk]){D.shake=.6;SFX.hiss();CAM.shake=.25;if(i===n-2){D.pose=POSE("attack");D.h*=1.25;SFX.roar();red()}await say(rk);await wait(400);D.pose=POSE("trap");}
    if(i===n-1){D.smokeMouth=1;D.aura=1;D.tremble=.8;SFX.scream();SFX.whoosh();big(U.out,1200);await wait(1800);D.smokeMouth=2;CAM.shake=1.2;await wait(800);const w=$("wht");w.classList.add("on");SFX.boom();buzz([200]);await wait(400);D.smokeMouth=0;D.aura=0;D.tremble=0;D.pose=POSE("dead");P.length=0;TRAP.glow=0;choirKill();w.classList.remove("on")}
   });return}
- await scStalk(tok);
+ if(!RES)await scStalk(tok);
  if(F.k==="aim")await finAim(tok);else if(F.k==="swipe")await finSwipe(tok);else if(F.k==="stab")await finStab(tok);else if(F.k==="burn")await finBurn(tok);else if(F.k==="smash")await finSmash(tok);
  if(!alive(tok))throw DEAD;
  /* ölüm */
@@ -425,12 +426,12 @@ async function genericHunt(tok){
  SFX.scream();CAM.shake=.6;await say("death");await tween(()=>D.vis,v=>D.vis=v,0,1600);D.fire=0;puff(D.gx,D.gy,14,D.h*.4)}
 /* iblis: özel akış (fabrika) */
 async function iblisHunt(tok){
- await scExplore(tok,"aisle",tx(S0.locA));
+ if(RES){await travel("hall",{dark:.74})}else{await scExplore(tok,"aisle",tx(S0.locA));
  SFX.heart();Object.assign(D,{pose:"stand",gx:388,gy:752,h:112,vis:1,aura:.4});obj(U.hold);say("spot",1);const hb=setInterval(SFX.heart,1100);
  await until(()=>{const b=dbox();return b&&lightAt(b.cx,b.cy)>.45},tok);clearInterval(hb);if(!alive(tok))throw DEAD;
  SFX.sting();CAM.shake=.25;buzz([30,30,60]);await wait(500);await say("reveal");await blackout(260);puff(D.gx,D.gy,18,90);D.vis=0;D.aura=0;await wait(500);
  await say("chase");obj(U.follow);await btnGo();if(!alive(tok))throw DEAD;await travel("corr",{dark:.78});
- await scStalk(tok);await say("chase2");obj(U.follow);await btnGo();if(!alive(tok))throw DEAD;await travel("hall",{dark:.74});
+ await scStalk(tok);await say("chase2");obj(U.follow);await btnGo();if(!alive(tok))throw DEAD;await travel("hall",{dark:.74})}FINR=true;
  loc(tx(S0.locC));EXTRA=[{px:384,py:560,r:300,a:.45},{px:384,py:1000,r:260,a:.18}];await drawTrapStep(tok,384,965);await say("trapok",1);
  await callIntoTrap(tok,"call",tx(S0.callB),380,["stand","rage","lurk"]);
  await ritual(tok,S0.fin.lines,async(i,EL,lines)=>{
@@ -454,8 +455,11 @@ function endScreen(win){if(!ROOT)return;$("top").hidden=true;acts([]);$("scroll"
  $("es").innerHTML=win?`<span><b>${ST.hp}</b>${U.hpS}</span><span><b>${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}</b>${U.time}</span>`:"";
  $("ebg").style.backgroundImage=`url(${OPT.base}${ID}/${ID==="iblis"?"hall":"b"}.webp)`;
  $("again").textContent=win?U.cont:U.retry;$("back").textContent=win?"":U.retreat;$("back").hidden=win;$("end").hidden=false;
- $("again").onclick=()=>{if(win)finish(true);else{$("end").hidden=true;run()}};$("back").onclick=()=>finish(false)}
-async function run(){const tok=++TOKEN;Object.assign(ST,{hp:100,used:0,t0:performance.now()});hp(0);$("top").hidden=false;$("end").hidden=true;
+ $("again").onclick=()=>{if(win)finish(true);else{$("end").hidden=true;run()}};$("back").onclick=()=>finish(false);
+ const rv=$("rev"),lbl=(!win&&OPT.reviveLabel)?OPT.reviveLabel():null,canR=!win&&FINR&&typeof OPT.revive==="function"&&lbl!=="";rv.hidden=!canR;
+ if(canR){rv.innerHTML=lbl||(LANG==="en"?"✚ Continue from the final fight":"✚ Son dövüşten devam et");rv.disabled=false;
+  rv.onclick=async()=>{rv.disabled=true;let ok=false;try{ok=await OPT.revive()}catch(e){}if(!ROOT)return;if(ok){$("end").hidden=true;run(true)}else{rv.disabled=false;if(OPT.reviveLabel)rv.innerHTML=OPT.reviveLabel()}}}}
+async function run(res){const tok=++TOKEN;RES=!!res;if(!RES)FINR=false;Object.assign(ST,{hp:100,used:0,t0:performance.now()});hp(0);$("top").hidden=false;$("end").hidden=true;
  TAPS.clear();DRAGS.clear();OVER.clear();TRAP=null;P.length=0;EXTRA=[];Object.assign(D,{pose:null,vis:0,lift:0,tremble:0,smokeMouth:0,aura:0,fire:0,shake:0});CAM.yoff=0;CAM.zoom=1;$("scroll").classList.remove("on");acts([]);
  ambience(true);
  try{if(ID==="iblis")await iblisHunt(tok);else await genericHunt(tok);if(!alive(tok))return;SFX.win();await say("win");await wait(900);if(alive(tok))endScreen(true)}
@@ -469,5 +473,5 @@ async function play(id,opt){if(ROOT)cleanup();OPT=Object.assign({lang:"tr",base:
   const ld=loadImgs(keys);au();
   if(OPT.skipIntro){$("intro").hidden=true;CAM.fade=1;await ld;if(ROOT)run();return}
   $("start").onclick=async()=>{au();$("start").disabled=true;await ld;if(!ROOT)return;$("intro").hidden=true;run()}})}
-window.HUNT={play,norm,C,has:id=>!!(window.HSC&&window.HSC[id]&&(!window.HUNT_READY||window.HUNT_READY.indexOf(id)>=0)),stop:()=>finish(false),_dbg:()=>({D,ST,TRAP,CAM,dbox,toS,toP,light:(x,y)=>{L.tx=L.x=x;L.ty=L.y=y}})};
+window.HUNT={play,norm,C,has:id=>!!(window.HSC&&window.HSC[id]&&(!window.HUNT_READY||window.HUNT_READY.indexOf(id)>=0)),stop:()=>finish(false),_dbg:()=>({D,ST,TRAP,CAM,dbox,toS,toP,setF:v=>FINR=v,end:endScreen,light:(x,y)=>{L.tx=L.x=x;L.ty=L.y=y}})};
 })();
