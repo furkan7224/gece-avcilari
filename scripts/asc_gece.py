@@ -97,6 +97,7 @@ IAPS = [  # (ürün kimliği, ABD fiyatı, tr ad, tr açıklama, en ad, en açı
     ('story_olum', '1.99', "Ölüm Meleği'nin Gölgesi", '5 bölümlük premium hikâye ve reklamsız oyun', 'Shadow of the Reaper', '5-chapter premium story and no ads'),
     ('story_anlasma', '1.99', 'Kavşaktaki Anlaşma', '5 bölümlük premium hikâye ve reklamsız oyun', 'The Crossroads Deal', '5-chapter premium story and no ads'),
     ('story_kayip', '1.99', 'Kayıp Ortak', '5 bölümlük premium hikâye ve reklamsız oyun', 'Lost Partner', '5-chapter premium story and no ads'),
+    ('story_all_intro', '4.79', 'Tüm Hikâyeler (İndirimli)', '4 hikâyenin hepsi + reklamsız · %20 indirim', 'All Stories (Intro Deal)', 'All 4 stories + no ads · 20% off'),
     ('story_muhur', '1.99', 'Mühürler Kırılıyor', '5 bölümlük premium hikâye ve reklamsız oyun', 'The Seals Are Breaking', '5-chapter premium story and no ads'),
 ]
 IAP_SHOT = 'ci/iap-review.png'
@@ -403,10 +404,15 @@ def setup_iaps():
             has_price = bool(mp and mp.get('data'))
         if not has_price:
             pp = None; nxt = f'/v2/inAppPurchases/{iid}/pricePoints?filter[territory]=USA&limit=200'
+            allp = []
             while nxt and not pp:
                 r = call('GET', nxt)
+                allp += r['data']
                 pp = next((q for q in r['data'] if q['attributes'].get('customerPrice') in (usd, usd + '0')), None)
                 nxt = (r.get('links') or {}).get('next')
+            if not pp and allp:
+                pp = min(allp, key=lambda q: abs(float(q['attributes'].get('customerPrice') or 0) - float(usd)))
+                log('Tam fiyat yok, en yakın:', pp['attributes'].get('customerPrice'))
             if pp:
                 call('POST', '/v1/inAppPurchasePriceSchedules', {'data': {'type': 'inAppPurchasePriceSchedules', 'relationships': {
                     'inAppPurchase': {'data': {'type': 'inAppPurchases', 'id': iid}},

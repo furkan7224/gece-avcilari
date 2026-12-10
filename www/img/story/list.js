@@ -1,1 +1,1 @@
-window.GA_ST=["bg_church", "bg_cross", "bg_grave", "bg_heaven", "bg_hell", "bg_hosp", "bg_motel", "bg_road", "bg_void", "f_azazel", "f_lilit", "f_pos", "f_ruth", "f_sariel", "f_sefer", "f_y"];
+window.GA_ST=["bg_church", "bg_cross", "bg_grave", "bg_heaven", "bg_hell", "bg_hosp", "bg_motel", "bg_road", "bg_void", "f_azazel", "f_lilit", "f_pos", "f_ruth", "f_sariel", "f_sefer", "f_y", "key_anlasma", "key_kayip", "key_muhur", "key_olum"];

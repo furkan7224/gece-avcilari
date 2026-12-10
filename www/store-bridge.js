@@ -9,7 +9,7 @@
 })();
 (function () {
   var BASE = "com.gulergamestudios.geceavcilari.";
-  var MAP = { olum: BASE + "story_olum", anlasma: BASE + "story_anlasma", kayip: BASE + "story_kayip", muhur: BASE + "story_muhur", all: BASE + "story_all" };
+  var MAP = { olum: BASE + "story_olum", anlasma: BASE + "story_anlasma", kayip: BASE + "story_kayip", muhur: BASE + "story_muhur", all: BASE + "story_all", all_intro: BASE + "story_all_intro" };
   var REV = {};
   Object.keys(MAP).forEach(function (k) { REV[MAP[k]] = k; });
   window.GA_PRICES = window.GA_PRICES || {};
@@ -27,7 +27,7 @@
   function unlockFrom(list, quiet) {
     var n = 0;
     (list || []).forEach(function (t) {
-      var id = t && REV[t.productIdentifier];
+      var id = t && REV[t.productIdentifier]; if (id === "all_intro") id = "all";
       if (!id || !okState(t)) return;
       if (window.GA_unlockStory) { window.GA_unlockStory(id, quiet); n++; }
     });
@@ -44,6 +44,7 @@
         window.GA_CUR = p.currencyCode;
       });
       if (window.GA_onPrices) window.GA_onPrices();
+      try { window.dispatchEvent(new Event("ga-prices")); } catch (e) {}
     } catch (e) {}
   }
   async function sync(quiet) {
@@ -62,7 +63,7 @@
       try {
         var t = await P.purchaseProduct({ productIdentifier: pid, productType: "inapp", quantity: 1, isConsumable: false, autoAcknowledgePurchases: true });
         if (!okState(t)) { msg(en ? "Payment pending. The story unlocks as soon as it completes." : "Ödeme beklemede. Tamamlanır tamamlanmaz hikâye açılacak."); }
-        else if (window.GA_unlockStory) window.GA_unlockStory(id);
+        else if (window.GA_unlockStory) window.GA_unlockStory(id === "all_intro" ? "all" : id);
         if (window.GA_rcSync) window.GA_rcSync();
       } catch (e) {
         var s = String((e && (e.message || e.code)) || e || "");
