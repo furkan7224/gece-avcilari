@@ -25,6 +25,7 @@
   var P = C.Plugins && C.Plugins.NativePurchases;
   if (!P) return;
   var android = C.getPlatform() === "android";
+  if (android) { SUBS.sub = "hunter_pass_month"; REV[SUBS.sub] = "sub"; }
   var en = window.GA_L === "en";
 
   function msg(t, c) { var m = document.getElementById("pmsg"); if (m) { m.textContent = t; m.style.color = c || ""; } }
