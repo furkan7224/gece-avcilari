@@ -93,7 +93,9 @@
       busy = true; var ok = false;
       msg(en ? "Opening the store…" : "Mağaza açılıyor…");
       try {
-        var t = await P.purchaseProduct({ productIdentifier: pid, productType: isSub ? "subs" : "inapp", quantity: 1, isConsumable: !!CONS[id], autoAcknowledgePurchases: true });
+        var req = { productIdentifier: pid, productType: isSub ? "subs" : "inapp", quantity: 1, isConsumable: !!CONS[id], autoAcknowledgePurchases: true };
+        if (isSub && android) req.planIdentifier = "aylik";
+        var t = await P.purchaseProduct(req);
         if (!okState(t)) { msg(en ? "Payment pending. It unlocks as soon as it completes." : "Ödeme beklemede. Tamamlanır tamamlanmaz açılacak."); }
         else if (isSub) { var exp = t && t.expirationDate ? Date.parse(t.expirationDate) : 0; setSub(exp > Date.now() ? exp : Date.now() + 31 * 86400000); ok = true; msg(""); if (window.GA_subWelcome) window.GA_subWelcome(); setTimeout(syncSub, 4000); }
         else if (CONS[id]) { ok = true; msg(""); if (window.GA_grant) window.GA_grant(id); }
