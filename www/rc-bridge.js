@@ -1,14 +1,23 @@
-/* Gece Avcıları · RevenueCat (yalnızca iOS)
-   Satın almayı @capgo/native-purchases tamamlar (StoreKit 2); RevenueCat sadece
-   işlemleri görür ve panele/bildirimlere yansıtır. */
+/* Gece Avcıları · RevenueCat (iOS + Android)
+   Satın almayı @capgo/native-purchases tamamlar (iOS'ta StoreKit 2, Android'de
+   Google Play Billing); RevenueCat sadece işlemleri görür ve panele/bildirimlere yansıtır. */
 (function () {
   var C = window.Capacitor;
-  if (!C || !C.isNativePlatform || !C.isNativePlatform() || C.getPlatform() !== "ios") return;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var platform = C.getPlatform();
+  var KEYS = {
+    ios: "appl_VmeVuvPElZxISwEyjDxFAiPnnin",
+    android: "goog_EOVfgTlHhLuDRMTLWIYqXMJIYOr"
+  };
+  if (!KEYS[platform]) return;
   var RC = C.Plugins && C.Plugins.Purchases;
   if (!RC) return;
+  var completedBy = platform === "ios"
+    ? { type: "MY_APP", storeKitVersion: "STOREKIT_2" }
+    : { type: "MY_APP" };
   var ready = RC.configure({
-    apiKey: "appl_VmeVuvPElZxISwEyjDxFAiPnnin",
-    purchasesAreCompletedBy: { type: "MY_APP", storeKitVersion: "STOREKIT_2" }
+    apiKey: KEYS[platform],
+    purchasesAreCompletedBy: completedBy
   }).catch(function () {});
   window.GA_rcSync = function () {
     return ready.then(function () { return RC.syncPurchases(); }).catch(function () {});

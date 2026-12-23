@@ -11,7 +11,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <!-- AdMob: TEST uygulama kimliği. Yayından önce kendi AdMob Android uygulama kimliğinle değiştir. -->
+        <!-- AdMob: Gece Avcıları Android uygulama kimliği (canlı) -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-4370898434583301~8282383803"/>
